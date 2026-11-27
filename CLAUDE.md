@@ -26,6 +26,10 @@ from each evaluator's `summary()` method.  Layer 5 (Advise) is the council
 advisor layer in `ck3/advisors/`, which interprets evaluator output and
 produces strategic briefs structured around the five CK3 council roles.
 
+**Planning docs:** `ROADMAP.md` (phased long-term plan and working agreement),
+`VALIDATION.md` (running list of in-game checks; add items as you ship changes,
+raise only blocking ones to the user), `ideas/ideas.txt` (idea cupboard).
+
 ---
 
 ## DLC Coverage
