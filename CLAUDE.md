@@ -166,6 +166,10 @@ ck3/
                             RELIGION_FAMILY_LABELS
   maa_data.py               Static MaA type definitions loader: MaaDef, maa_class_label(),
                             load_maa_definitions() — reads game/common/men_at_arms_types/
+  game_data.py              Key vocabularies derived from game/ files (contract groups, scripted
+                            relations, governments) + bond/background relation classification
+  unknowns.py               Registry of save data met but not modelled; run_report.py prints
+                            its summary as a final "Data coverage notes" block
   trait_data.py             Static trait loader: _parse_traits() single-pass → categories +
                             skill bonuses; load_trait_categories(), load_trait_skill_bonuses(),
                             trait_category(key), trait_skill_bonus(key)

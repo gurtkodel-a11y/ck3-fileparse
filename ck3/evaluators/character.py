@@ -16,6 +16,8 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from ck3.gamestate import GameState
+from ck3 import unknowns
+from ck3.game_data import BOND_RELATIONS, relation_category
 from ck3.names import decode_name
 from ck3.trait_data import trait_category, trait_skill_bonus
 from ck3.evaluators.base import title_full_label, title_place
@@ -76,12 +78,7 @@ _COUNCIL_TASK_PREFIXES: list[tuple[str, str]] = [
     ("task_spouse",     "Consort (Council)"),
 ]
 
-_PERSONAL_RELATION_TYPES = frozenset({
-    "friend", "best_friend", "rival", "nemesis", "lover", "soulmate",
-    "crush", "old_flame", "mentor", "student", "intrigue_mentor",
-    "intrigue_student", "guardian", "ward", "soldier_friend",
-    "oaf", "bully", "grudge", "victim",
-})
+_PERSONAL_RELATION_TYPES = BOND_RELATIONS  # shared with relationships.py; see ck3/game_data.py
 
 
 # --------------------------------------------------------------------------- #
@@ -843,6 +840,9 @@ def character_profile(gs: GameState, char_id: int) -> CharacterProfile:
             other_name = decode_name(other_c.get("first_name", str(other_id)))
             for rel_type in sr:
                 if rel_type not in _PERSONAL_RELATION_TYPES:
+                    if relation_category(rel_type) == "unknown":
+                        unknowns.note("relation_type", rel_type,
+                                      f"char {char_id} <-> {other_id}")
                     continue
                 key = (other_id, rel_type)
                 if key in _seen_relations:

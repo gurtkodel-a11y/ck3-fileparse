@@ -27,6 +27,8 @@ from dataclasses import dataclass, field, asdict
 from typing import Any
 
 from ck3.gamestate import GameState
+from ck3 import unknowns
+from ck3.game_data import BOND_RELATIONS, relation_category
 from ck3.names import decode_name, char_label, house_prefix_name, title_ruler_label
 from ck3.evaluators.base import (
     _ensure_list, _tier_order, _contract_label, title_full_label,
@@ -388,12 +390,7 @@ class RelationshipsReport:
 # "potential_*" types (potential_friend, potential_rival, potential_lover,
 # potential_hook, wedding_good_fertility) are deliberately excluded — they
 # indicate pending relationship formation, not established bonds.
-_PERSONAL_RELATION_TYPES = {
-    "friend", "best_friend", "rival", "nemesis", "lover", "soulmate",
-    "crush", "old_flame", "mentor", "student", "intrigue_mentor",
-    "intrigue_student", "guardian", "ward", "soldier_friend",
-    "oaf", "bully", "grudge", "victim",
-}
+_PERSONAL_RELATION_TYPES = BOND_RELATIONS  # shared; see ck3/game_data.py
 
 # Minimum abs(total opinion value) to surface in notable opinions
 _OPINION_THRESHOLD = 10
@@ -899,6 +896,9 @@ class RelationshipsEvaluator:
 
             for rel_type in sr:
                 if rel_type not in _PERSONAL_RELATION_TYPES:
+                    if relation_category(rel_type) == "unknown":
+                        unknowns.note("relation_type", rel_type,
+                                      f"char {self.char_id} <-> {other_id}")
                     continue
                 other_titles = self._all_title_keys(other_id)
                 results.append(PersonalRelationRecord(

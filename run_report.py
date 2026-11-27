@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 from parse_gamestate import parse
 from ck3.gamestate import GameState
+from ck3 import unknowns
 
 ALL_MODULES = ["military", "culture", "relationships", "terrain"]
 
@@ -67,6 +68,7 @@ def main():
         sys.exit(1)
 
     modules = args.modules or ALL_MODULES
+    unknowns.reset()
 
     print(f"Reading {path.name} …", file=sys.stderr)
     text = path.read_text(encoding="utf-8", errors="ignore")
@@ -109,6 +111,7 @@ def main():
         print(TerrainEvaluator(gs, char_id).report().summary())
 
     print(divider)
+    print(unknowns.summary())
 
 
 if __name__ == "__main__":

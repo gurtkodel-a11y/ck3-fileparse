@@ -9,6 +9,8 @@ from __future__ import annotations
 
 # Re-export from gamestate so evaluators have a single import point.
 from ck3.gamestate import _ensure_list  # noqa: F401
+from ck3 import unknowns
+from ck3.game_data import contract_group_keys, contract_group_label
 from ck3.names import decode_name
 
 
@@ -29,12 +31,15 @@ def _tier_order(tier: str) -> int:
 # --------------------------------------------------------------------------- #
 
 def _contract_label(contract_group: str) -> str:
-    return {
-        "feudal_vassal":   "Feudal vassals",
-        "tribal_vassal":   "Tribal vassals",
-        "clan_vassal":     "Clan vassals",
-        "republic_vassal": "Republic vassals",
-    }.get(contract_group, contract_group.replace("_", " ").title())
+    """Display label for a vassal_contracts `contract_group`.
+
+    Groups are validated against game/common/subject_contracts/groups; one the
+    installed game doesn't define is still labelled readably but registered in
+    ck3.unknowns so it shows up in the report's coverage notes.
+    """
+    if contract_group not in contract_group_keys():
+        unknowns.note("contract_group", contract_group)
+    return contract_group_label(contract_group)
 
 
 # --------------------------------------------------------------------------- #
