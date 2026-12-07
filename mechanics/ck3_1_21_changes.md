@@ -254,4 +254,15 @@ worldliness, holy_order_type, tenet}` (holy orders belong to a *rite*, and have 
 
 ## 8. Developer Diary notes (user to add)
 
-_(links / key points from Silk and Silver, By God Alone, and the 1.21 patch diaries go here)_
+Digested 2026-12-07 from the 19 dev-diary PDFs the user added:
+
+- `mechanics/dev_diaries/silk_and_silver_digest.md` — trade, tolls, monopolies, distribution routes, roads,
+  prosperity/settlement size/control baselines, 11 tax categories, districts, merchants, usury.
+- `mechanics/dev_diaries/by_god_alone_digest.md` — rites/tenets/divergence, spiritual fulfillment tiers,
+  clerical regions, puppets, Christian Church Situation chapters, holy orders, saints, cardinals.
+- `mechanics/changelogs/1.21_changelog_digest.md` — shipped 1.21 / Silk & Silver changelog (final behaviour; **§A corrects
+  the diaries**: control/opinion are level scales, 10 tax types, Company Direction, etc.).
+- `mechanics/dev_diaries/README.md` — extraction gaps (three PDFs are image-only; #8 starts mid-article).
+
+Open save-vs-diary questions raised by the digests are tagged `[check]` there (e.g. `company_purpose_family`
+not in the diary's purpose list; category key names differ from diary names; per-category income fields).

@@ -1,0 +1,366 @@
+…from every route trading there, not just the ones whose day it is.
+Step 4: The Route Settles
+Every planned trade is then capped to the route's share of the pool, and the route can never sell more of a
+good than it bought. Last month's trades are removed from both Markets' books and this month's are
+written in.
+Step 5: Payday
+The route doesn't pay you directly. Its income lands with the rest of your income on your own monthly
+income day, after your trade income modifiers and your liege's cut. Acumen, on the other hand, is credited
+on the route's update day.
+Step 6: The Buildings Get Their Wine
+On Market B's update day, the destination Market merges in what the routes deliver and hands it to its
+buildings in Market Priority order. It does this in two rounds: ordinary needs first, then Category Needs, and
+finally entrepôts get the leftovers. Buildings whose needs changed have their modifiers refreshed.
+Put steps 2 and 6 together and you get two clocks: up to a month can pass between a route selling the wine
+and the tavern actually enjoying it.
+If you remember one formula from this diary, make it this one:
+where the pool is the Surplus on the buying side and the Deficit on the selling side.
+When two merchants want the same wine, who gets it? Cue Competitiveness.
+The Number
+Competitiveness is calculated in two layers: Characters have a base amount of Competitiveness based on
+their own modifiers, but they also have situational Competitiveness where we include modifiers from other
+relevant sources, like the Market and Trade Route.
+The second layer depends on where you are. Trade posts and market-specific modifiers only count in their
+own Market, so your Competitiveness is different in every Market you trade in. Routes can also get
+Competitiveness modifiers, so each route has its own calculation.
+Let’s look at the Doge of Venice as an example: his Character Competitiveness calculates to about 60 based
+on modifiers from his Laws, Domicile, Domain size, and skills. In this Market, however, he has a Trade Post, so
+he gets an additional +2.
+Now, on a Trade Route going through this Market, he may assign a Trader with high Intrigue and Martial
+skills and assign them the Manage Competition task, thus providing a +10% bonus, bringing the total
+number to 66, since the trader’s task bonus is calculated together with the other mult modifiers.
+Your Market Share
+Your share of a Market is proportional to your Competitiveness, but shares a route doesn't use are made
+available to the routes that do.
+Each route keeps a record of how much it wants from each Market. On its monthly update day, it plans the
+month as if it could take everything the other routes leave, up to its Capacity, and that plan becomes its
+“record,” with a zero at any stop where it plans to trade nothing. A brand-new or freshly edited route starts
+with its Route Planner projection as its record. A route that wants less than its share takes what it wants, and
+the rest is divided among everyone else by Competitiveness.
+Say Market A has a wine surplus of 40. You show up with 30 Competitiveness and a brand-new route whose
+projection says it can use everything. A rival with 20 Competitiveness only wanted a quarter of the pool last
+month (10 wine). A plain proportional split would give you 60%, which is 24 wine, and your rival 16 wine, 6
+more than they can use. Instead, your rival takes their 10 wine and you get the rest (30 wine). If
+circumstances change and you later only manage to sell, say, 19 of it, your route will record that, and the
+next month the wine nobody wants simply stays in Market A as surplus.
+A few consequences:
+If nobody else trades the good, your share is 100%.
+Two of your own routes in the same Market split your share between them.
+A suspended route (i.e. any route that has been invalidated for some reason) claims nothing, so it
+never dilutes anyone else’s share.
+Profit Routes
+These are the bread and butter for Merchants and Patricians. A Profit Route must always stop in one of your
+home Markets: the Market of your capital (for a Merchant, wherever your company is based), any Market
+where you hold land (Republics), or, for Patricians, any Market where your family has a Trade Post.
+Distribution Routes
+These changed the most since May. In the vision diary, Acquisition Routes were "incredibly limited" and
+expected to lose out to merchants. Distribution Routes now trade reach and variety for priority:
+Only dukes and above can create them: 1 for a duke, 2 for a king, 3 for an emperor, 4 for a hegemon,
+plus modifiers.
+A route connects exactly two Markets, and both must be owned by you or a vassal. In practice you
+need two Markets in your realm, so they're a tool for large dukes and up.
+It carries every Basic Good that these two markets can supply to one another, chosen automatically.
+It has no Capacity limit and no Route Length limit.
+It doesn't compete. Distribution Routes are served before any Profit Route, the higher title tier first.
+Merchants compete for what is left.
+It earns no gold and pays no tolls. It exists only to keep your buildings supplied.
+Commission Routes
+This is the "hire a merchant" loop the vision diary hinted at. A landed Patron uses the Commission Trade
+Route interaction on one of their Merchant Clients, picks one of their Markets and a good, and the merchant
+is contracted to deliver it there for 10 years.
+No government can use both Profit and Distribution Routes. Feudal, Clan, Tribal, and Administrative rulers
+get Distribution; Merchants and Republics get Profit.
+Stops
+Once you've picked a starting Market, the map shades everything still within your remaining Route Length.
+New stops can join anywhere along the roads your route already uses.
+You don't choose the order of the stops. The game puts them in logical order for you along the Roads that
+connect Markets. That sounds restrictive but it doesn't matter for trading: every month the route buys at its
+cheapest stops and sells at its best-paying ones, whatever order they're in. Trade in CK3 is about balances.
+Route Length
+Route Length is measured along the roads your route uses. The game connects your stops one at a time:
+each round it attaches the unconnected Market with the cheapest road path to anything already on the
+route. The result is a tree that can branch. A road through N provinces costs N - 1.
+There's a nice loop in there: roads give a percentage bonus to Max Route Length (+5% at tier 1 up to +25%
+at tier 5), so a route on good roads can reach further than the same route on dirt tracks.
+Goods and the Primary Good
+The first good in the list is the route's Primary Good. You can drag another one to the front to change it. The
+Primary Good earns Trade Expertise, gets first call on Capacity, and gives the route its name (e.g. The
+Venetian Silk Route).
+Capacity
+Capacity bonuses come from you, the route itself (its trader, its roads, temporary modifiers), and from every
+stop's Market, including all its baronies and counties. Roads count once, at the average tier of the roads the
+route follows. So adding a stop in a well-connected Market can raise your Capacity.
+When Routes Stop
+A Profit Route doesn't get deleted when something goes wrong but it does get suspended. That happens
+when it no longer stops in one of your home Markets, for example, or when it's too long (you lost a length
+bonus, or its roads lost a tier). A suspended route trades nothing and claims no share, and waits for you to fix
+it.
+On succession, the primary heir inherits the routes, up to their own route limit; anything beyond that is lost.
+A Distribution Route ends the moment one of its Markets leaves your realm. And moving your company
+destroys every route you have, so choose where you settle with care.
+Monopolies are granted by the Market Owner, through one of three requests: "Monopolize Trade" for a
+merchant, or the Republic and Trade League versions. Each Monopoly covers either one Need Category or
+the whole Market (a Complete Monopoly), and is either Normal or Exploitative.
+Normal Monopolies lock out the competition. They don't change prices. A Normal Monopoly decides
+who gets to trade, period.
+Exploitative Monopolies go one step further. Their holder can buy from the Market's total production,
+not just its Surplus, and next month that amount is taken out before local buildings are fed. The
+Holding view tells you how much the Monopoly took out of local production last month, before these
+needs were served.
+A Market can have one Complete Monopoly, or one monopoly per Need Category. Granting a Complete
+Monopoly wipes out every category monopoly in that Market on the spot, including the new holder's own.
+Monopolies don't expire. They're inherited and they survive the Market changing hands. They end when the
+Market Owner uses Rescind Monopoly (which can't be refused, but costs prestige), when a Trade League
+holding one falls apart, or through war: a Trade League at 70 Cohesion can take one with the Enforce a
+Monopoly casus belli. Competitors' routes stop trading that category in that Market when a Monopoly takes
+effect.
+The AI is very reluctant to grant monopolies since they lock out any other trade for the specified Category
+Need, making the Market rely solely on one source for those goods. Complete Monopolies are even tougher
+to acquire since they cover all goods in the Market, and Exploitative Monopolies tougher still.
+Monopolies never lock out Distribution Routes and never benefit them, but an Exploitative Monopoly can
+still shrink the available surplus they draw from.
+Market Tolls allow landed rulers to benefit from the trade happening in their realms. They may not run the
+caravans, but they do own the Market that merchants must sell in.
+There are six levels:
+None (0%)
+Minimal (1%)
+Low (2%)
+Medium (3%)
+High (4%)
+Very High (5%)
+Every Market starts at Medium.
+Tolls are taken only from sales on Profit Routes, as a percentage of the gross sale price. Buying is never
+tolled.
+The Market Owner doesn't pay, and neither do their direct vassals or their merchant clients.
+The Market Owner's toll income counts as commerce tax, so commerce tax modifiers boost it, and
+their liege can also tax it.
+Each level has two rates: what the merchant pays, and what the owner earns. In the base game they're
+equal, but they're separate in the data, so modders can make tolls leaky or subsidized.
+Changing tolls has a 36-month cooldown, and the cooldown belongs to the person who made the
+change, not to the Market. If you inherit or conquer a Market, you can change its tolls on day one.
+Merchants can ask for a Toll Exception, which sets their personal toll level for 10 years. It disappears if
+the Market's tolls drop to that level or lower, and all of them are wiped when the Market changes
+hands.
+Since tolls are part of the sell price, merchants tend to route around Markets with steep tolls. AI Market
+Owners review their tolls every five years. A neutral ruler sits at Medium. Greedy, indebted or warlike ones
+tend to hike their rates up toward Very High. Generous ones typically drop to Low. Those preferences are
+script values, so modders can retune the AI’s behavior.
+Roads are a network across the map specifically built to connect Trade Markets. A road is defined as a
+connection point between two Provinces. There are 4,119 of them, 2,060 on land and 2,059 at sea. At game
+start, several are already established, including stretches of the Via Appia and the Late Tang road between
+south and north China. While playing you’ll see roads emerge on the map, meaning they increase in tier as
+more trade happens along them, which thus increases the modifiers they provide.
+Each month a road checks how many routes use it. Any route counts, of any type; how much they carry
+doesn't matter.
+If enough routes use it for the next tier, it upgrades straight away.
+Otherwise it upgrades on a timer: 5, 10, 20, 30 or 40 months at each tier.
+A road with no routes at all loses a tier every 24 months, along with any progress it had toward the
+next tier.
+So a single route turns a dirt road into a tier-5 highway in a little over eight years, and a super busy trade
+corridor gets there almost immediately. On the other hand, a historical road that nobody trades along fades
+away within a couple of years. A province only takes the bonus of the best road running through it. A route
+takes road bonuses from the average tier of all the roads it follows.
+In the vision dev diary, we said that we aimed for AI characters who are "real participants in the economic
+world instead of background scenery." Under the hood, the trade AI has three jobs:
+Once a month, an AI ruler can create at most one new route.
+Every so often it re-plans its existing routes: merchants roughly every three years, dukes every two,
+and kings and above every year.
+And once, at game start, it fills the world with trade.
+Picking a Good
+The AI ranks the goods in its home Market by how much it could move multiplied by the good's base price,
+not by the price difference between Markets. Goods nobody in its home Market trades yet get a x3 bonus,
+so a busy market fills out its goods instead of stacking onto the dearest few. It then looks for the best
+counterpart Market for the top 8. Finally it holds a lottery: every good that scores at least 60% of the best
+goes into a weighted draw, so merchants with the same markets do not all choose the same setup. The
+result is checked with the same projection the Route Planner uses.
+Leaving Well Enough Alone
+The AI only rewrites a route if the new plan is more than 10% better, and only edits one route per check, to
+allow the new trade route to settle. A min-maxing player can out-plan it on margin, and that's intentional.
+We want Merchants in the game who trade sensibly without min-maxing. That doesn’t mean they won’t give
+you a run for your money though.
+Landed Rulers
+AI characters build Distribution Routes linking their capital's Market to the best partner in their realm. They
+also commission merchants through a yearly check: a 50% chance for a duke, rising to 80% for a hegemon,
+minus 10 for every commission still running. They prioritize food and merchants with high expertise in the
+chosen good.
+Game Start
+We have about 430 historical Merchant Companies scripted for each start date. Before anyone has picked a
+character, the game seeds trade routes for every AI ruler in batches. Then the whole world sets road tiers
+from the new traffic. If you pick a character who was given routes during seeding, those routes are removed
+when the game starts, so you begin with a clean slate.
+Way back in May we described a system where buildings, characters, geography, and politics push against
+each other. We hope to have delivered that and then some.
+See you in the comments.
+Hello everyone, I am @Trin Tragula and now I will talk a bit about the holding rework in Silk and Silver and
+the thinking that has gone into the revamp of the economy.
+We will cover examples of many of the new districts as well as the thinking of how the intention is that you
+can use them to build your domain.
+As always: Numbers are not final and things can still change all the way up until you get the new update in
+your hands.
+These changes work hand in hand with the trade changes described by @chaddling but our focus now is
+going to be more directly on landed rulers and less on how trade itself happens.
+So as you may recall from the very first Diary about the Design Vision we have reworked some central
+concepts of the provincial economy, which are in many ways corner stones in how you can now build up
+your lands. We will quickly go over these below but we do also recommend quickly looking at the county
+economy section of that diary if you want to remind yourself about how things will work.
+Control
+One of the most important changes in the new patch is that control now has a variable baseline that it trends
+towards. At below 50 control you will suffer penalties (primarily to your economy) and above 50 your county
+receives benefits (primarily military ones).
+Control baseline is primarily impacted by stationing troops and by building fortifications. This means you
+have reasons beyond military ones to have a military presence in your counties.
+Popular Opinion
+Popular opinion is another county value that has undergone a similar transformation. Opinion now has a
+local baseline, dependent primarily on buildings. A positive popular opinion confers economic benefits, a
+negative one reduces your taxes and levies. As before a low popular opinion can also lead to uprisings.
+Settlement Size & Food Needs
+[Screenshots of Settlement size for Morum in Sweden and Kaifeng in China, two very different holdings]
+Unlike Control and Popular opinion Settlement Size is a holding value. Every holding in a game has a size
+between 1 and 10. The primary benefit of a high settlement size is that it is the only way to unlock more
+district slots. At settlement size 1 you can build 2 Regular Districts, at Settlement Size 9 you have 6.
+Districts are what allows you to grow your holdings and make them give you more things. Settlement size
+also comes with substantial penalties to Popular Opinion and control however and a size 10 city is going to
+need to devote many of its buildings to keeping the peace and keeping your people happy.
+When it comes to needs and trade a high settlement size holding is going to have many needs in its market,
+whereas a low settlement size holding is likely to be a simple exporter of goods. Big settlements relies on
+smaller ones to “feed” them so to speak.
+Food
+This is also true in a more literal sense. Holdings now have a need for food, how much depends on the
+settlement size level. If a holding does not manage to get enough food from its market it will lose settlement
+size baseline and popular opinion.
+[another screenshot from Morum, this time showing its popular opinion which is being harmed by not having
+enough food]
+Taxes
+What was once a single type of income, monthly taxes, has now been broken into multiple specialized tax
+types. These are all money that you collect just as before but they come from different sources and are
+multiplied by different things. General holding tax multipliers are now a thing of the past, instead you will
+acquire things that boost or harm specifically agricultural taxes, mining taxes, and so on.
+Hopefully how these will work is going to become clearer as we walk you through some of the districts but
+I’ll still use two examples here:
+Religious Taxes
+These come from religious buildings and holy sites. For most feudal realms it is going to be a rather niche
+type of income compared to something like Agricultural Taxes, but if you are sitting on a holy site, or for that
+matter if you are playing a Mandala, that could be very different.
+Commerce Taxes
+These are generated and multiplied by market buildings and roads. More importantly though tolls are paid
+to the market owner in the form of Commerce taxes, and that means any buildings that multiply commerce
+taxes will also increase how much you gain from your tolls.
+Now these are a lot of changes, something that might be good to say here is also that while the new systems
+are meant to reward you if you want to plan ahead, the intention is also that it should be hard to shoot
+yourself in the foot.
+The game should now reward you more for playing like a medieval ruler, stationing your troops and building
+castles to control the countryside in your realm. And while there are many tax types, some more niche than
+others, you should get a very good idea of what will pay off by looking at the resource districts at your
+disposal (more on that below).
+The fact that there is now an economic benefit also to man at arms and fortifications, and that you can no
+longer ignore these things while you build your economy, should also benefit the AI, since it has always
+played that way.
+With all that said, We will now move on to describe some of the basic districts you can build. This is not
+meant to be an exhaustive go-through but more of an overview of how the pieces of the new systems fit
+together
+The resource district is in many ways one of the most important in the game. As a landed ruler this is where
+you can get your easiest money with no requirements on planning around it in your other districts.
+It is also instrumental to the trade system as this is where most basic goods get made, feeding into the trade
+system where Merchants make money from fulfilling needs.
+[The top production map mode does not show the only good made in a county, but the one that is dominant, so
+all of these places also produce other things]
+Every county capital has a resource district and every resource district (with one exception) is geared towards
+producing 1 main trade good. The owner of the district receives taxes and the market receives the
+production of a trade good. Inside the district the owner can also build supporting buildings, often
+increasing their taxes further. These can generally do 3 things:
+Refine the trade good (grain can be used to make beer for instance)
+Buildings that need a second good in order to increase the production of the main good
+Buildings that use some of the trade good the district produces in exchange for more taxes to the
+owner.
+If you want to you can regard the trade good that your resource district produces as a secondary concern. As
+the owner you get paid taxes either way. The fact that you might yourself have other buildings that need
+what the district produces however means that you might have an interest in what the district produces, and
+how much.
+That is why it can also be good to know that you can change what your resource districts produce. Every
+county in the game has a list of 3-5 potential trade goods that they could make, this means you are not
+locked to what the game has assigned on start for your entire game. Changing your resource district type
+does mean losing any buildings it contains, so it is a choice that has a certain cost to it. Still it can be good
+to, for instance, be able to make more of your lands produce food if you have a big city nearby.
+Even if you don’t want to change your resource district you can choose to use your resource district building
+slots to make a small amount of an unutilized potential trade good in the county.
+Example Resource Districts:
+An example of a very common resource district is the fishing district. Vital for food needs, but perhaps not
+the wealthiest of resource districts otherwise. In this case you can also build a building to produce Ivory here
+due to a local modifier.
+Another example of a resource district is the Ivory district. Where the fish district generates maritime taxes
+this one gives you Hinterland taxes.
+The mining district is a bit special in that it is a resource district that will produce any minable resources there
+is potential for in the county, instead of specializing in just one of them. In this case this mine in the county
+of Gömör is producing quite a few different things.
+Tribes are limited in how many of the side buildings they can actually construct in resource districts, as well
+as in how much taxes they get from them. Wanuas will also have buildings here to convert some of your
+produced trade goods into barter goods.
+Regular districts are where your choices play a bigger part in a holding’s economy. Unlike resource districts
+these can be built in any holding and where you only ever have 1 resource district, and 1 holding district you
+can have up to 6 regular districts. They take up the entire bottom row of the County Interface.
+Rural and Urban Holdings
+Since high settlement size holdings are high maintenance, with penalties that need to be handled to control
+and popular opinion, and low settlement size holdings have low needs and few penalties, the new economy
+naturally caters to two main ways to develop a holding.
+Rural districts will generally help a holding prosper if it belongs to the second category. They increase the
+output of Agricultural, Mining or Hinterland taxes, while also reducing your settlement size baseline so that
+you can be sure that the holding does not grow to cause trouble and consume more food. These represent
+the majority of humanity in the middle ages, in Medieval Europe these are the farming villages, local rural
+nobles and land owning monasteries.
+Urban districts on the other hand come in many forms and shapes. The basic one is the Housing district,
+which has one main purpose, to increase your settlement size, giving you more district slots in your holding.
+Since this is more or less required to start the journey of a small hamlet towards something greater, it also
+unlocks further urban districts with other niches.
+High settlement size means there are more possibilities, both for money and other modifiers, but it also
+means you will have to likely spend some of those openings to keep the peace in your county.
+Speaking of opportunities, one of the main money making ones is the ability to build a Guild District. This
+district needs high amounts of raw materials that it then turns into more refined and expensive trade goods.
+In the process it generates artisan taxes for the owner.
+Unlike the resource district the guild district does not make anything without a need being filled, so it relies
+on either local production or trade to bring in what it needs.
+The market district is the only district that really generates commerce taxes for its owner, but it’s main draw
+is perhaps that it increases the prices merchants get for _selling_ trade goods in this Trade Market. As a
+companion to the Guild district it can help to make it attractive for Merchants to sell the trade goods your
+guilds need. The commerce tax multipliers in this district can also be useful if you are the market owner since
+they will apply to your toll income.
+The walls district is quite different from the two economic districts we’ve just looked at. The main purpose of
+the wall district is to push up the control baseline. It does so both directly, through its needs and by
+increasing how much control stationed troops provide in the county. Like the name implies it also increases
+the local fort level.
+What the walls do for control the Entertainment district does for popular opinion. A secondary effect that is
+perhaps as useful is that this is where the people of your holding spend their free time (and their money).
+The entertainment district has many needs for things like Comforts, Spices, and other goods that Merchants
+can provide. When filled these needs generate Urban taxes for the owner of the holding.
+I won’t walk you through the remaining districts now, hopefully these give an insight into how a basic urban
+holding could be built up, with the different districts that offset the penalties of the high settlement size itself
+as well as those that will simply grow your economy.
+MILITARY DISTRICTS
+Not all districts need to be sorted into rural or urban, some do just as well in the countryside as they do in
+the cities. The military district and its more specialized siege weapon district will provide more traditional
+military benefits to stationed man at arms in the county.
+The new update also adds a number of new innovations in each era. Part of the reason for this is that we
+now model things in the game on the economic side more and so some genuinely medieval developments
+can actually be portrayed and be given a place.
+Another reason however is that with over 300 new buildings tying them all to the same few unlocking
+innovations in each era started to feel very silly. Now different districts will get their levels unlocked from
+different innovations.
+Duchy Districts, Holding Districts, Special Districts
+I am running out of space here, but we have of course kept the concept of duchy buildings. Where there was
+once a duchy capital buildings slot we now have a duchy capital district slot. Here you will be able to chose
+districts that give you the traditional military bonuses that you could previously obtain, as well as a few
+different districts that will cater to specific economic profiles in a duchy.
+For instance you might build a Bailiwick district which increases Agricultural taxes and Trade goods
+production, or the Assay District that instead focuses on Civic Tax, Mining and Control.
+While not a choice you make yourself in the same way the holding itself is now a district with buildings
+inside it, this is also where you can see your current food needs. In this screenshot we are viewing a Jain
+holding, which needs Comforts instead of Meat for its food.
+Special buildings are also still around, unlike the other districts these do not have buildings beyond the
+special buildings itself.
+And that was all we had for today. We hope this was enlightening, there is much more that could be said but
+we have already gone on for some time. We look forward to your reactions as you get to explore the new
+province economy.
+There are many more districts, some are only buildable in realm capitals, some associated with specific
+governments like Mandalas or Wanuas, but in this diary I’ve tried to keep my focus on the general loop for
+building up your lands rather than showing _all_ the choices.
+It is also worth saying that during development we’ve kept tuning this quite a lot. It would not be surprising
+if we will keep doing so based on feedback after release.

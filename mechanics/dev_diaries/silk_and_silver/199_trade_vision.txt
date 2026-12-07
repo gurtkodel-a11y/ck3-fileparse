@@ -1,0 +1,158 @@
+"Silk & Silver" Dev Diary #2 - Trade Vision
+chaddling ·   May 12, 2026
+Greetings!
+I’ll be following up on the overall vision dev diary with a deeper dive into our design for the Trade System.
+We’re starting our feature-specific dev diaries with Trade because, as you’ll see, it is connected to nearly
+every other feature we’re developing for Silk & Silver. But before we get into it, remember that all
+screenshots are work-in-progress and we are in the middle of development. Everything is subject to change.
+Trade is a new layer that not only provides a new mechanic primarily used by Mercantile Governments, but
+more importantly, makes economic play more strategic for all characters and connects buildings on the map
+to actual gameplay. It’s where the other features in Silk & Silver meet and clash, where mercantile empires
+and trade leagues are born.
+When you start your first Trade Route in Silk & Silver, the economic engines of the medieval world will
+already be turning. Your job is to muscle your way in and carve out your niche.
+Before we get into how Trade plays out moment-to-moment, let's lay out all the levers we will have at our
+disposal. The Trade system is built from a handful of core concepts: Markets, Goods, Categories, Routes, and
+Monopolies. Each has a clear function, but they interact constantly. We'll take each in turn.
+Trade Markets
+The world is filled with over 900 Trade Markets, one for each de jure duchy on the map. Each Market is
+located in the capital barony of its de jure duchy and serves all of its constituent holdings inside that duchy
+area. These are defined on game start and do not move.
+Trade Markets track the overall Trade Good Productions and Needs of their constituent holdings. They are
+the mercantile hub of the area. Holding the de jure duchy capital where the Market is located provides you
+with some bonuses like being able to hand out Monopolies (discussed below).
+Trade Goods
+At time of writing, there are over 40 types of Trade Goods scripted in the game. These are entirely defined by
+script, so yes, modders, you can go wild.
+Trade Goods are primarily produced in Resource Production Districts and their associated Buildings. We track
+Production via modifiers on provinces. The system is designed to be quite flexible to allow for content and
+other systems to affect production, buy/sell price, and other factors.
+Trade Categories
+When a building needs grain to feed its workers, it doesn't really care whether it gets grain, millet, or rice.
+What it really wants is cereals. Cue Trade Categories.
+Trade Categories group related goods together so the system can express needs at the right level of
+abstraction. Some categories are simple: Salt is a single-good category. Others, like Cereals or Meats, can be
+filled by any of several substitutable goods. This becomes important in two places: when buildings broadcast
+what they want, and when monopolies claim an entire slice of the market, but more on those below.
+Trade Routes
+Trade Stats
+Max Routes — how many routes you can run simultaneously.
+Max Markets per Route — how many stops a single route can string together.
+Range — how far from your home market a route can reach.
+Capacity — how much a single route can carry in terms of Trade Good quantity.
+Competitiveness — how aggressively the route claims its share when contested. (Big enough topic
+that we'll come back to it below.)
+Most of these grow as you invest in the trader assigned to the Route, your Domicile buildings, and your
+route history. Specialization and commitment compound.
+Primary Goods & Trade Expertise
+Every Trade Route designates one of its goods as the route's Primary Good. This is the route's specialty, the
+thing it gets better at over time. Trading a Primary Good earns Trade Expertise in that good's category, and
+as a category levels up, the merchant gains stacking bonuses to how well they trade goods in that category.
+A merchant who's mongered cheese for forty years isn't just a simple cheese trader. They're the
+Cheesemonger of Europe, and the system is built to reward exactly that kind of patience. Pick a good, stick
+with it, and let the years compound.
+Trade Expertise lives on the merchant's title rather than directly on the character, so progression survives
+succession. Your heir inherits the family's hard-won reputation and resumes the work.
+Acumen
+Acumen represents a Merchant's business savvy. It grows month by month based on the profit they actually
+pull in, not the volume they move or how many routes they run. At higher levels, Acumen unlocks personal
+bonuses that lift every Trade Route the Merchant owns. The intent is a subtle pressure to stay profitable and
+reward sharp deals.
+Traders
+The quotidian tasks of a Trade Route are managed by a Trader. Traders are characters you assign from your
+Associates or family members. A Trader's skills shape what their route is good at, affecting things like
+Competitiveness, for example. A well-rounded Merchant Company means you can maximize the
+effectiveness of all your Trade Routes
+Competitiveness
+When more than one merchant tries to sell salt in the same market, who wins? Cue Competitiveness. Each
+route's share of a market's trade is determined by its Competitiveness relative to the Competitiveness of
+other Trade Routes trading that same good.
+You don't get exclusivity without a Monopoly (discussed below). Instead, you get a slice proportional to your
+Competitiveness score. That makes Competitiveness the single most contested stat in the system. Investing
+in your Competitiveness is a key way to garner success as a Merchant and ensure that you are able to buy
+and sell up to your maximum potential.
+Monopolies
+A Monopoly is the ultimate version of Competitiveness. Where Competitiveness lets you compete for a
+share, a Monopoly locks the market down entirely. Other traders simply cannot move that category of goods
+through a market you have monopolized.
+Monopolies are granted by the holder of the market's capital, and they can be granted to a specific
+merchant, to a republic, or to an entire Trade League whose members all share the privilege. Two types exist:
+Normal monopolies respect local needs and claim the entire surplus.
+Exploitative monopolies pull goods from local demand too, enriching the monopoly holder at the
+expense of the markets.
+Both of these types can be on a single Category, or extended over an entire Market, making it a complete
+market monopoly.
+The Trade Loop Overview
+Trade connects Trade Markets and balances their surplus productions with needed goods. Once a month,
+every market in the world calculates what it produces and what its buildings need. Routes then look at those
+balances and propose trades: buy up some surplus from one market, sell it for a tidy profit (if you have a
+Mercantile government) in a market with a deficit. The system resolves all of these proposals, adjusts
+balances across all the markets, settles the profit accumulated, and marks which Buildings' Needs are
+fulfilled.
+Needs & Productions
+Needs come from buildings. Many buildings require certain trade good types or categories: grain, leather,
+iron, dyes, etc. That demand is rolled into its market's monthly Needs.
+Production comes from Resource Production Districts and their associated Buildings.
+When Production exceeds Need, the market has a Surplus available to export. When Need exceeds
+Production, the market has a Deficit waiting to be filled. Buildings sit at the heart of the new economy and
+your decisions about which buildings to construct directly shape how markets behave and, consequently,
+what the trade landscape looks like from game to game.
+Trade for Landed Rulers
+If you're playing a settled ruler with land to manage, Trade is mostly something that happens to you. You
+don't profit from trade routes, and you can't really go toe-to-toe with merchants for market share. What you
+can do is run what we're currently calling Acquisition Routes (the name is still in flux): routes that exist purely
+to move goods into your lands so your buildings get what they need.
+These are incredibly limited, though, and you'll rely on Merchants to fulfill the vast majority of your Needs.
+They're the ones who'll actually fill your markets at scale. So you build relationships: invite merchants to your
+court, grant them concessions, contract them to fulfill a certain Need, etc. How you interact with them is
+entirely up to you, but remember that the carrot usually works better than the stick.
+Trade For Merchants & Republics
+If you're a Merchant or a Republic, Trade is your whole world. You run Profit Routes with the goal of buying
+low in surplus markets, selling high in deficit markets, and most importantly, profiting. You compete with
+market rivals, lobby for Monopolies, level up Trader skills, build Acumen, and stitch together a network of
+Markets that compounds over generations.
+Setting up a Trade Route
+Setting up a route is the central action of mercantile gameplay. You pick a chain of markets you want to
+connect, choose which goods you'll move, designate one as your Primary Good (the route's specialty, and
+the category for which you'll earn experience in), and assign a Trader to run it. The route then becomes a
+persistent thing in the world, visible on the map, generating gold (only for mercantile characters), aging,
+leveling, and over time perhaps even paving roads as it goes.
+Routes require a certain level of commitment. You can edit them, sure, but you can't shuffle them around
+entirely or replace a route so completely that it becomes the Route of Theseus. A route's defining
+characteristics matter.
+Monthly Recurring Trade
+Once a route is running, it's largely self-driving. Each month, every active route ticks: it buys from its source
+markets, sells in its destination markets, settles the books, and credits your treasury. You don't need to
+micromanage, though you very well can and should if you want to squeeze every last piece of gold out of
+the economy.
+Wars, plagues, building changes, and competitor pressure all shift the numbers month-to-month. A
+perspicacious merchant will notice when a profitable route starts slipping and intervene before it breaks; one
+who doesn't may simply wonder why their income is quietly eroding as the months pass by.
+Trade Posts
+Trade Posts are the long arm of a Republic. A Republic ruler can establish Trade Posts in county capitals
+across the world. Trade Posts host their own buildings (which benefit the Republic owner, not the local ruler)
+and let a Republic project economic power into territories it doesn't actually control. You'll hear more about
+these in a future dev diary.
+Roads
+Trade leaves marks on the map. Where routes run consistently between two Markets year after year, roads
+emerge: first as worn paths, then proper roads, climbing through tiers as the routes hold their course. Each
+tier moves armies a bit faster, makes travel a bit safer, and adds a variety of modifiers along the way. Stop
+trading, and the road decays. We'll dig into roads further in a future dev diary.
+One question we know we'll get is: How will the AI handle all this? This, along with economy balancing, is
+something we are seriously iterating on as we develop the expansion. Merchant and Republic AI characters
+create routes, pick goods, assign Traders, lobby for monopolies, and compete with you for market share.
+Currently, the new system feels populated: markets aren't empty until you show up to trade in them; they're
+already busy, and your job is to muscle in.
+We're still tuning, and will continue to do so until release. The AI doesn't yet do everything we want it to, and
+we'll keep iterating through the rest of the production cycle. But the foundation, i.e. AI characters being real
+participants in the economic world instead of background scenery, is in.
+Other areas we have a keen eye on are ensuring the AI has competitive strategies for determining building
+chains to construct and, on the flip side, that AI Merchants make smart trades without min/maxing like some
+players might.
+That's the vision. Trade in Silk & Silver is the layer where buildings, characters, geography, and politics all
+push against each other. It's a system that wants you to build empires of cheese, medicaments, salami, and
+silk; one that rewards specialization and patience; and one that makes the world feel populated with
+economic competitors and allies.
+We've left out some detail here on purpose. A more technical dev diary will follow closer to release where
+we'll dig into the mechanics, modifiers, script, etc. For now, we wanted to give you the shape of the system
+and a sense of how it'll feel to play. See you in the comments.

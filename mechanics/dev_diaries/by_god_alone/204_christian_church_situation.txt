@@ -1,0 +1,162 @@
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+"By God Alone" Dev Diary #4 - Christian
+Church Situation
+hattusa ·   Jun 23, 2026
+Greetings! You may remember me from the days of Khans of the Steppe, but today I am here to welcome you
+to another By God Alone dev diary.
+When we set out to rework how Christianity feels in Crusader Kings III, we kept returning to the same
+question: how do you make a thousand years of Church history feel alive in a sandbox, without turning every
+playthrough into the same timeline? Our answer is The Christian Church; a new Situation that tracks the
+spiritual health of Christendom across seven different Chapters.
+Today we will walk you through how the Situation works: who participates, how Chapters change, what
+Catalysts push the Church forward, and what each era means for your ruler, both as a ecclesiastical
+government or not.
+[Please note that all images are Work in Progress and do not reflect the final result.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+The Situation's sub-region is Christendom: the sum of every independent Christian realm whose lands fall
+within an archdiocese. The Church may become bigger or smaller as archdioceses are created, expanded, or
+split.
+[A map of all Clerical Titles (archdioceses, patriarchates and metropolitanates) in 1066.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Not every Christian ruler experiences a Chapter (Situation Phase) the same way. Six participant groups split
+Christendom along three axes:
+Clerical vs. Secular: are you an ecclesiastical or lay ruler?
+Main Power vs. Secondary Powers: do you follow the Christian faith that currently holds the most
+counties in the world?
+Ecumenical vs. Heretic: does your faith carry the ecumenical Christian doctrine, or are you a heretic?
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+The Main Power faith is dynamic. It is recalculated whenever county faith changes across Christendom,
+stored as a Situation variable and refreshed automatically. When the Main Power changes (say, if Catholic
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+counties are overtaken by Orthodox ones) that shift can itself become a Catalyst, and it can instantly push
+the Church into the Reform Phase.
+Orthodox, in this case, would become the Main Power in the Christian Church, and obtain all the benefits
+that rulers in that group have.
+We call the Church's phases Chapters. There are seven in total, each named after a recognizable era of
+Church history. Every Chapter belongs to one of four Chapter Types, which tell you the broad tone of the era:
+Instability. Rulers are easier to sway to rites, excommunications fly, and gold has a way of leaving the
+treasury.
+Crisis. The Church at its most scorched. Indulgences are cheaper, Ecumenical Councils more frequent,
+taxes suffer and (depending on the phase) even clergy may be able to marry.
+Zeal. Mass conversion, cheaper bulls (more on that later), holy wars, and easier faith conversion.
+Stability. Grand Cathedrals rise faster, characters take vows more readily, and emperors may even try
+to mend the Great Schism.
+Fragile Unity (Instability)
+The 867 opening Chapter. Secular rulers sway more easily between rites; Main Power secular rulers gain a
+free Humiliation casus belli and easier claim requests from their Head of Faith.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Clergy siphon treasury more effectively, and secular rulers of both Main and Secondary groups may Levy the
+Tithes through a dedicated decision to extract wealth from their ecclesiastical vassals (at risk of annoying the
+archbishop of your diocese).
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Saeculum Obscurum (Crisis)
+Crisis deepens. Ecumenical councils and indulgences are cheaper.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[Secular rulers can appoint their own Court Chaplains during Saeculum Obscurum.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[Clergy may marry, and they even get a seduction scheme bonus during this phase.]
+Unless players have already resolved the schism through dedicated decisions, the Great Schism is created
+automatically at this Chapter's close, cementing the east–west fracture that will define later centuries.
+Conversion Phase (Zeal)
+The Main Power faith converts counties 50% faster and finds character conversion easier; everyone else
+converts 25% slower.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Clergy gain an extra personal and hostile scheme slot; bulls are also half price.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[The Mass Rite Conversion great project becomes available as a coordinated push to bring borderlands into the
+faith.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Reform Phase (Instability)
+Excommunications are cheaper. Main Power secular rulers gain cultural head fascination.
+[Clergy may send legatine missions to increase the development and control of their lands.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[Monastic Order patrons may invest in their orders to increase their Piety and Spiritual Fulfillment, as well as
+their relationship with their head.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Investiture Controversy (Crisis)
+As in Saeculum Obscurum, secular rulers may appoint Court Chaplains without papal approval, but they're
+not the only ones willing to abuse their power…
+[The head of faith refuses to host anointments.]
+Clerical appointment interactions are cheaper, secular rulers suffer accelerating county control decline and
+clerical rulers see reduced feudal tax contributions.
+Crusade Phase (Zeal)
+When this Chapter begins, every Christian faith's great holy war cooldown is cleared. Holy site pilgrimages
+grant learning experience. Hiring Holy Orders is cheaper, and so are bulls; secular rulers gain access to
+cheaper religious wars and cheaper men-at-arms recruitment.
+And…
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[The Pope can now proclaim the Kingdom of Heaven!]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Concord (Stability)
+Grand Cathedral construction is faster, characters accept taking vows more readily. Church and domicile
+building costs fall across the board.
+Christian kings or emperors may try to mend the Great Schism, heretics may seek communion. Theocratic
+heir candidacy is boosted; heads of faith lift excommunications more willingly.
+From any current Chapter, only a limited set of future Chapters is available, which are shown as clickable
+books in the Situation window. Each future Chapter accumulates progress through Catalysts. When a
+Chapter reaches 1,000 points, it takes over.
+Catalysts can be triggered by any eligible Christian ruler, with no limit on how many times each one fires.
+They are wired into the everyday fabric of CK3: marriages, murders, wars, county conversions, ecumenical
+councils, pilgrimages, great project contributions, heresy outbreaks, and more.
+Some specially important events can also accelerate the pace dramatically.
+If the Catholic head of faith does not control the de jure capital of the Papal States while Christendom is in
+Fragile Unity, Saeculum Obscurum triggers immediately.
+Likewise, a change in Main Power faith during Saeculum Obscurum can snap the Church straight into the
+Reform Phase.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Examples of Catalysts by theme:
+Clerical scandal: simony, embezzlement, clergy marrying or having children, head of faith murdered or
+marrying.
+Secular interference: imprisoning a head of faith, ecclesiastical grant claims, replacing realm priests, lay
+investiture disputes.
+Religious changes in the land: county conversions to or from Christianity, new or divergent rites,
+heresy outbreaks, clerical regions created or split.
+War and holy sites: Jerusalem lost or reclaimed, great holy wars won or declared against Christians,
+humiliation wars, excommunication wars.
+Shows of devotion: pilgrimages completed, cathedrals built, ecumenical councils hosted, mass rite
+conversion great projects.
+Deliberate steering: the Guide the Christian Church decision is available to pious, learned, or powerful
+rulers every ten years at major piety cost. Choose which future Chapter you wish to push toward, and
+fire a massive Catalyst (+75 points) in that direction.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[Examples of catalyst towards Fragile Unity.]
+Bulls are the formal instrument by which the Bishop of Rome reshapes the faith without waiting for a council,
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+a war, or a century of drift. They are one of the most direct ways a Catholic head of faith can steer the
+Church.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[The four bull options.]
+Servant of the Servants of God
+Only the Catholic head of faith may take the Enact a Bull decision. You must hold your head-of-faith title and
+have at least Limited Church Authority (or higher) as a realm law. The decision costs a major amount of piety
+and carries a five-year cooldown, so each bull should feel deliberate.
+When you enact a bull, you first choose its purpose from four options. Each leads into a follow-up step:
+picking a crusade target on the map, selecting a rite to condemn, or choosing a tenet to permit or forbid.
+Every ruler of the faith then receives a letter notification, so the realm knows what Rome has decreed.
+Call a Crusade
+The most dramatic bull. The Pope selects a hostile kingdom on the map as the target of a Great Holy War,
+then proclaims the crusade. The faith must already allow great holy wars, have a spiritual head, hold at least
+60 fervor, and have no GHW already in progress. Of course, there must also be a valid hostile kingdom to
+target.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[Any valid hostile kingdom may be selected as a crusade target.]
+Normally, calling a crusade by bull requires High Church Authority or better. During the Crusade Phase of
+the Christian Church Situation, that requirement is waived: when Christendom is already ablaze with
+crusading fervor, the Pope may call the cross even under looser church authority.
+[The Pope calls a crusade for Lithuania.]
+Declare a Heresy
+When a rite within Catholicism has diverged far enough from the main rite, the Pope may issue a bull
+condemning it. The condemned rite becomes a new heretical faith, its head is branded a Heresiarch, and
+ecumenical status is stripped.
+Catholic fervor rises; rulers of the condemned rite receive a letter and may choose to convert to the Pope’s
+rite rather than remain under anathema.
+Permit a Tenet
+The Pope may elevate a known tenet from obscurity to permitted status within the rite, opening new
+doctrinal room for the faithful. The faith pays for flexibility with a significant fervor loss.
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+[The list showcases all tenets personally known to the Pope.]
+"By God Alone" Dev Diary #4 - Christian Church Situation | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/by-god-alone-de...
+Forbid a Tenet
+The reverse: a tenet is declared prohibited, tightening doctrine and granting a notable fervor gain as the
+Church reaffirms its boundaries.

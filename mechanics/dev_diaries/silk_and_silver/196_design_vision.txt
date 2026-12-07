@@ -1,0 +1,252 @@
+"Silk & Silver" Dev Diary #1 - Design Vision
+Snow Crystal ·     Apr 16, 2026
+Hello there,
+Today I have the honor of telling you a little bit about what is coming in this year’s major expansion, Silk &
+Silver. I talked a little bit about it in the announcement video, but this is the moment to put it all out here in a
+bit more detail for your enjoyment. Strap in, because we have a whole lot of different things to go through!
+Unlike this beautiful illustration we got from one of our artists, there will be a number of unfinished things
+pictured in this thread, as the expansion is still in the middle of its development. Keep that in mind as you
+read through the dev diary.
+The Vision of Silk & Silver
+In the High Middle Ages, Flanders imported high-quality wool from England and transformed it into fine
+clothing sought after across Europe. Silk came from the Far East through the Silk Roads. You saw the rise of
+numerous republics and free cities, signaling the emergence of a new class. The burghers, the merchants, not
+people who had the right background or dynastic blood, but the ones who knew how to make money and
+use it well.
+For Silk & Silver, we wanted to really showcase the period's growth, as it was, in many ways, a very
+transformative time in history. Small villages and hamlets would become flourishing cities, and already
+notable cities would grow into historical metropolises. From the 11th to the 14th centuries, Paris grew from
+20,000 to 30,000 people to over 200,000, and we want this to be something one could experience in the
+game in some capacity.
+So what were our goals going into this expansion?
+Rework the economy of the entire game
+Make trade, merchants, and republics an integral part of the economic simulation of the game
+Distinguish between different cities and areas of the map, e.g., Paris is not the same as any other
+French city
+Make the map visualize the growth and change of the world over time
+These are the main pillars of this DLC and the accompanying patch:
+Merchants
+Republics
+Trade
+Economy Rework
+Before we look at anything else, we will start by taking a look at trade. As an entirely new feature that
+connects everything else in the expansion, it’s good to get everyone on the same page with what it is and
+what it isn’t, before we move on to the other features.
+Trade is a new feature that allows merchants and republics to move trade goods around the world to meet
+demand in different markets. At its core, it is about finding areas that produce a trade good and supplying it
+to areas that need it. It will primarily be done by mercantile governments (merchants & republics), but
+landed rulers may be able to move goods within their lands to a lesser extent.
+Every duchy in the world counts as its own separate market, and every province will have a new set of
+buildings (this will be discussed later) that will produce or require trade goods for its market, meaning we
+have just over 900 separate markets in the world of CK3 come Silk & Silver. For trade goods produced within
+a market, they will be available for local consumption before they are available for purchase by foreign
+traders.
+As for trade goods, they are special goods created in provinces across the whole world. You will build farms,
+mines, or workshops that will create, grow, or mine different types of trade goods that can, in turn, be used
+or repurposed in other buildings. Every county now has a new type of slot focused on crafting/making these
+trade goods, which we call the “resource district” (more about districts later).
+I won’t give you a full list of all our new trade goods right now, but you can see a selection below (we have
+just short of 50 trade goods in total).
+These trade goods will then, in turn, be consumed by new “building needs”. A need is effectively an optional
+modifier on a building that will only be active if it is regularly supplied with the trade good (or goods) it
+needs. For example, a fishing hut may produce more fish if it is regularly supplied with salt, and a port may
+produce more taxes if it is supplied with wood for its ships. For landed rulers, this means trade goods will be
+necessary to make the most of their lands, whereas for mercantile rulers, it means an opportunity to profit
+from bringing goods over.
+When establishing a trade route, you have a fair number of limitations that decide what you can do with a
+trade route:
+Number of trade goods on the route
+Number of markets on the route
+Length of the route
+How many goods can be moved on the route in total
+How competitive the route is
+As a newly minted merchant setting up your first trade route, you are fairly limited in both scope and
+potential for what you can do with your trade route. You will find some key goods you can work with in your
+vicinity, and then trade relatively close by (think up to a couple of markets away at most).
+At first, it will be a small trickle of gold that comes in regularly as you are still finding your footing, before
+your trade company and family become better known for your mercantile endeavors. As you continue
+trading a specific trade good, your family will slowly become better at handling it and will gain some boons
+for that trade route, as well as gain experience with that good in general (improving the sell price for that
+good and other small boons).
+As your company and family continue to grow their power and prestige, they will slowly be able to dominate
+the trade of specific trade goods and specific areas, gaining monopolies and squeezing out the competition.
+In the expansion, we have two new playable government forms, the republics and the merchants. The two of
+them share some similarities, as both are based on the trade system in some ways, but they also have
+distinct differences. To make it simple, the merchants are landless, whereas the republic and its patricians are
+focused on the competition for a landed title (the republic city).
+They both focus on building their family-owned company and share a domicile. For the domicile this time
+around, it is a big focus of ours to make it really feel like you are settled in a city and part of it, rather than
+creating your own little villa area like the administrative government types do. It is a key component in the
+progression of the mercantile governments, as they can improve their trade capabilities with many of their
+domicile buildings.
+The new merchant government form is inspired by the many important mercantile families that existed
+throughout the medieval world, and these were not necessarily tied to a specific piece of land or state. Think
+of the Jewish families in Cairo that traded goods far and wide, or the trade guilds of southern India.
+While as a merchant, you do not own land, unlike your republic peers, you are still situated in and around a
+city. You are a landless character with a domicile in your home city and the local ruler as your patron. It will
+be possible to change the location of your domicile, but it is not supposed to be a regular occurrence, as it is
+going to be the heart of your little budding trade empire. All trade routes you establish as a merchant will
+use the domicile location as their starting point.
+One thing to mention is that merchants are essential for the new trade system to work. In many ways, they
+are the roots of the new system that connects everything in the world. They are the main caretakers and
+providers who fulfill needs across all markets. In other words, they are important enough for landed rulers to
+engage with at times to ensure that their provinces are actually getting the goods they need, and they give
+merchants some power in relation to their landed patrons.
+Merchants have a gameplay loop focused on making gold, which can be turned into prestige. Prestige, in
+turn, will open up opportunities for improving how much gold you can make. As merchants, similar to their
+landless adventure peers, aren’t blue-blooded, they have a bit of a harder time making prestige than regular
+landed rulers, and they need it to be taken seriously if they are to engage with the nobility for trade deals
+and the like.
+In their day-to-day, the merchants have a couple of things to focus on. They have new “trade opportunity”
+contracts they can engage with, which will allow them to oversee their trade routes, temporarily improve
+their trade capability, and gain luxury artifacts to add to their domicile.
+The merchant starts off as a small-time trader in their local area, and as they improve their trade capabilities,
+they will have the opportunity to increase their Company Size, a set of laws that reflect how well-known your
+trade company is worldwide. You go from being an unknown to becoming a prominent merchant family,
+something akin to the famous banking families of Italy and the HRE of the late Middle Ages and early
+Renaissance.
+In addition, the merchant companies offer several purposes to choose from, so you can decide which kind of
+interactions you excel at and what kind of focus you want. You can be a creditor, a war profiteer, or perhaps
+a caravaneer who has an easier time engaging in longer trade routes. These exist for the company as a
+whole, but also as a trait for merchant characters to improve over time, if they so wish.
+And I am not here to tell you how to spend your mercantile wealth, be that investing it into domicile
+artifacts, controlling the markets, bending the local rulers to your will, or investing it in the land you live in
+and becoming a republic. Say, speaking of republics…
+The republics of Silk & Silver are inspired by their namesakes from the Middle Ages, but unlike Crusader
+Kings 2, we are not limiting ourselves only to the maritime republics of Genoa, Venice, Amalfi, and Pisa. We
+are going for the whole spectrum, from the many republics of Italy to the free cities of the Holy Roman
+Empire to the Hanseatic League in the Baltic Sea. The goal is to serve you no matter where you are: in
+Florence, Venice, or even in the Commune of Rome.
+The people of the republic are all focused on holding the city in which they are settled, and they have regular
+elections to determine just that. We have the doges and podestas who hold temporary leadership titles, and
+the patricians who vie for power and authority beneath them.
+Whereas merchants are fulfilling needs across all markets, republics tend to create a small nucleus of trade
+focused around their capital, which stretches outwards. And as the republic grows stronger, this trade power
+becomes larger and larger. In addition, since republican rulers also have land, they can create synergies
+between what they want to trade and what is happening in the republic at any given time.
+For the republics, we have added a new system we call “assembly”, which is a law-focused voting mechanic.
+Basically, it allows anyone in the republic to propose laws for a vote, and then gives every member of the
+assembly time to vote. And this includes laws on who is even allowed to vote in the assembly in the first
+place, be that all the patricians, patricians and city vassals, or perhaps just your council.
+For us, the goal was to simulate a real-life situation in which many of these republics originally started as
+quite communal and often ended up as signorias, effectively ruled by a single lord. So you will see the
+republics start out with many laws that favor all the patricians, but you will have opportunities to limit your
+opponents over time.
+Unlike their landless peers, the people of the republic have access to trade leagues and trade posts. Trade
+posts will be small districts that can be built in other people’s lands, where you can effectively impact your
+ability to trade in that province, and you can nudge things you are interested in. They are inspired by the
+factories and the kontors of the late Middle Ages, basically.
+Trade leagues, on the other hand, are effectively confederations of republics that come together to form a
+stronger trade group and protect one another. Think the Hanseatic League or the Swiss Confederation. They
+protect one another and improve the trade capabilities of all league members. Think of the Hanseatic cities
+coming together to form a strong trade bloc that can effectively bully all of Scandinavia into submission.
+This part of the dev diary will most likely be the most immediately visible thing for anyone who opens the
+game after we release this DLC and its accompanying patch. All of the changes discussed in this section of
+the dev diary will be coming free with the patch, as they are essential for the rebalancing of the game’s
+economy.
+Districts & Buildings
+Before anything else, we should discuss buildings and districts. I have already mentioned districts a couple of
+times throughout the dev diary, so it is time for a clarification. We often found it weird that, as a ruler, you
+would build a brewery or a windmill. It always felt a bit underwhelming, and with few building slots, it was
+hard to dig deeper into the system, as there wasn’t a lot of room to add anything.
+As part of our rework, we have removed every single regular building in the game (note, we have mostly
+kept all the special buildings that existed, but they will all see tweaks to their effects). Instead of having
+building slots, we will now have district slots instead, with districts in them. A district is effectively a thematic
+folder for buildings, where you will build a district (which will have some effects by itself), and then you will
+be able to build buildings within the district afterward. Instead of building an e.g., a smithy, you will be able
+to build a district for artisans that you can then fill with different buildings like a smithy.
+The goal is that a district is an investment, whereas the buildings are more easily switched and cheaper to
+replace if need be, and they will be flavorful and thematic. So you will see districts focused on the military,
+markets, urban life, or even on keeping the city small so it can remain an effective rural location. Speaking of
+size…
+Development Changes
+Development was always meant to symbolize both how wealthy an area is and how many people live there.
+It could lead to some weird results, where one would be conflated with the other, and vice versa. So, for Silk
+& Silver, we are splitting development into two: “Settlement Size” and “Prosperity”.
+Prosperity is a measure of how rich and prosperous a county is, and it will affect how likely traders are to
+drop by (as they will make more money there), as well as multiplying the amount of tax obtained from the
+county.
+Settlement Size is a measure of how many people live in the city in the barony (a county capital will differ
+from other holdings, for example). We will use a 1-10 scale to track size in a somewhat abstract way. Size will
+directly affect how many district slots are available in the province, so you will, for example, see a whole lot
+more districts in Constantinople than you would in, e.g., the capital of Sweden. But in turn, we have added
+new rural districts that will benefit from smaller sizes, while counties with larger settlements face challenges
+to both county control and popular opinion within the county.
+Control Changes
+County control will no longer always max out at 100, as it used to before. We will now have a new baseline
+system, where different things will add to the baseline control you can have, to showcase that different
+counties and districts work differently.
+Your capital will always have relatively high control, as this is where you are situated and live, but your other
+titles will need a bit of… encouragement to actually pay taxes and the like. You will be able to gain control
+from stationing Men-at-Arms, building castles and fortifications in the area, from different eras, and most
+likely, some more districts will give bonuses to control as well.
+Since this system works a bit like, e.g., Court Grandeur, you can gain effects that temporarily increase it
+beyond the baseline. For example, let us say your current baseline is 40; that is now the number control will
+always trickle towards. Then you can gain effects that could bump up your current control to 60 or 80, but it
+would then trickle down towards 40 again, as that is only a temporary boon to the area.
+The goal is that it will take a bit more investment to ensure that a county is worthwhile conquering, and that
+holding more land in itself is not useful if the people who live there aren’t incentivized to give you any taxes.
+Popular Opinion changes
+For Popular Opinion, we are using the same baseline changes we have for control, but instead, it is now a bar
+from -100 to 100. Similarly to control, it means you can now gain a temporary popular opinion that will
+bump the current opinion up or down, but it will trickle back towards what the popular opinion is at any
+given time.
+Unlike before, there will now also be positive effects from having a positive level of popular support. Higher
+levels of popular opinion will have a direct effect on control in an area, which means that you will, in turn,
+gain more from the county as a whole.
+Below is an early mock-up of how we plan to make the county view going forward.
+Economy
+All of the things mentioned above will, of course, have a large impact on the economy. In addition to these
+sweeping changes, we will also take a look at every single part of the game where we interact with the
+economy in the game. Meaning that we will go over all the costs and all gold gains in the game.
+The goal is to significantly slow the snowballing economy in the game and make the player and AI
+economies more in line, so it is not as easy to overpower all your neighbors. As part of this rebalancing
+effort, we are exploring splitting modifiers. Instead of getting a general income bonus, you may gain
+“maritime income” bonuses instead. Instead of gaining a bonus to building speed in general, you would get
+a bonus to military district building speed instead, etc. Our goal is to minimize the places where we have
+been very liberal in handing out modifiers to players before, and to flavorize them into smaller boons
+instead.
+The goal and hope are that, with more interesting levers to pull, we can do more interesting things with less,
+and in turn affect the snowball effect across the game with plenty of tweaks all over.
+As a fun little side note, here’s a picture from one of our whiteboard sessions, trying to make a good visual
+map of what affects what. I am sorry for our terrible handwriting. But not sorry enough not to share the
+picture. Note that these are, of course, not the only things interacting with these different values, but it is
+rather about how these specific values interact with each other.
+While it is not the main focus of the DLC, we also want to take the opportunity to add some flavor to the
+Italian region. It is home to many historical republics and at the heart of the mercantile transformation I
+described earlier in the diary.
+Guelphs & Ghibellines
+The Guelphs & Ghibellines conflict was a conflict between the Kaiser and his supporters on one side, and the
+Pope and his supporters on the other. It is related to the investiture crisis, but it also spun into a bit of a local
+conflict in Italy on its own about how much power the Kaiser should have over the area. This latter bit is what
+we are focused on for Silk & Silver.
+We are representing the conflict through one (kinda two) new situations situated around Northern Italy. At
+the 1066 start date, it hasn’t properly started yet, so you have a prelude situation that will slowly grow into
+the proper one, whereas in 1178, it is already in full swing.
+I am not going to go too deep into how it works just yet, so here’s a picture for now.
+Miscellaneous Italian Flavor
+Just so they are mentioned, we are also looking into some other pieces of content for Italy in this DLC.
+A new Carnival activity
+Redrawing the Italian map (welcome back, Amalfi)
+Looking into Italian cultures cultural traditions, and historical setup
+A work-in-progress picture for the carnival.
+Now, I want to be clear that Italy is one of the things we are looking at in the DLC, but unlike All Under
+Heaven, which focused solely on fleshing out regional flavor and mechanics, it is not a main focus here.
+This update will be focused quite a bit on mechanics, on trade, and in doing so will also touch Italy, but this
+is not for Italy what All Under Heaven was for East Asia, and it is also not what Roads to Power was for
+Byzantium (where the main government mechanics were all centered on one empire).
+Since this will be a topic both asked about and discussed, if we do not bring it up ourselves, I will rip off this
+band-aid sooner rather than later. There will be no naval warfare or naval battles in this DLC. We know this is
+a topic people care about and relate to the republics strongly, but between a whole lot of balancing and a
+whole lot of new systems that we are adding to the game, we chose not to spend time and energy on trying
+to pack in another large feature that we would not be able to give it enough love and time to do well.
+To put it lightly, even the most minimal of minimum viable product implementations of naval warfare would
+blow our schedule out of water, and there are a lot of other changes in the expansion that carry a fair
+amount of risk, which we want to make sure can do as well as possible.
+There will be trading across the water, but we will not engage in naval warfare.
+Thank you for taking the time to read everything. I know we have covered a fair amount of topics, and not
+necessarily in great detail. Moving forward, we will alternate dev diaries for By God Alone and Silk & Silver,
+so you’ll hear more from us in the Silk & Silver team in a couple of weeks.
+We hope you are as excited about this expansion as we are about bringing it to life. Please leave comments
+and questions below, and I will do my best to answer them. Though I want to stress that we won’t go into
+detail on everything quite yet, even in the responses, as there’s still a lot of work left to do.
