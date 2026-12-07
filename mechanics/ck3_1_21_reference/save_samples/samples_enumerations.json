@@ -1,0 +1,495 @@
+{
+ "route_modes": {
+  "distribution": 171,
+  "profit": 578,
+  "commission": 136
+ },
+ "route_focus_types": {
+  "null": 171,
+  "trade_good_silk": 15,
+  "trade_good_incense": 48,
+  "trade_good_leather": 35,
+  "trade_good_gold": 10,
+  "trade_good_cattle": 20,
+  "trade_good_sugar": 18,
+  "trade_good_ivory": 5,
+  "trade_good_fruit": 10,
+  "trade_good_meat": 34,
+  "trade_good_stone": 8,
+  "trade_good_fish": 13,
+  "trade_good_iron": 16,
+  "trade_good_textiles": 52,
+  "trade_good_salt": 88,
+  "trade_good_dyes": 23,
+  "trade_good_hemp": 12,
+  "trade_good_rice": 24,
+  "trade_good_spices": 15,
+  "trade_good_tea": 15,
+  "trade_good_medicaments": 18,
+  "trade_good_alum": 8,
+  "trade_good_millet": 9,
+  "trade_good_cotton": 8,
+  "trade_good_furs": 29,
+  "trade_good_wood": 33,
+  "trade_good_grain": 28,
+  "trade_good_silver": 7,
+  "trade_good_horses": 19,
+  "trade_good_honey": 6,
+  "trade_good_cheese": 7,
+  "trade_good_gems": 7,
+  "trade_good_jewelry": 4,
+  "trade_good_ceramics": 7,
+  "trade_good_oil": 7,
+  "trade_good_books_paper": 8,
+  "trade_good_amber": 13,
+  "trade_good_wine": 10,
+  "trade_good_wool": 9,
+  "trade_good_glass": 5,
+  "trade_good_copper": 4,
+  "trade_good_jade": 4,
+  "trade_good_beer": 1,
+  "trade_good_flax": 2
+ },
+ "trader_tasks": {
+  "null": 315,
+  "oversee_caravans": 420,
+  "negotiate_deals": 77,
+  "manage_competition": 73
+ },
+ "route_n_with_trader": 570,
+ "route_n_with_commissioner": 136,
+ "route_transaction_types": {
+  "buy": 1634,
+  "sell": 2239
+ },
+ "n_trade_goods_in_transactions": 43,
+ "trade_goods_in_transactions": [
+  "trade_good_alum",
+  "trade_good_amber",
+  "trade_good_beer",
+  "trade_good_books_paper",
+  "trade_good_cattle",
+  "trade_good_ceramics",
+  "trade_good_cheese",
+  "trade_good_copper",
+  "trade_good_cotton",
+  "trade_good_dyes",
+  "trade_good_fish",
+  "trade_good_flax",
+  "trade_good_fruit",
+  "trade_good_furs",
+  "trade_good_gems",
+  "trade_good_glass",
+  "trade_good_gold",
+  "trade_good_grain",
+  "trade_good_hemp",
+  "trade_good_honey",
+  "trade_good_horses",
+  "trade_good_incense",
+  "trade_good_iron",
+  "trade_good_ivory",
+  "trade_good_jade",
+  "trade_good_jewelry",
+  "trade_good_leather",
+  "trade_good_meat",
+  "trade_good_medicaments",
+  "trade_good_millet",
+  "trade_good_oil",
+  "trade_good_rice",
+  "trade_good_salt",
+  "trade_good_silk",
+  "trade_good_silver",
+  "trade_good_spices",
+  "trade_good_stone",
+  "trade_good_sugar",
+  "trade_good_tea",
+  "trade_good_textiles",
+  "trade_good_wine",
+  "trade_good_wood",
+  "trade_good_wool"
+ ],
+ "route_with_trader_sample": {
+  "33554437": {
+   "owner": 17924,
+   "mode": "profit",
+   "created": "883.5.11",
+   "path": [
+    3375,
+    8682,
+    1399,
+    1400
+   ],
+   "trade_goods": [
+    "trade_good_silk",
+    "trade_good_textiles",
+    "trade_good_incense"
+   ],
+   "trade_markets": [
+    610,
+    666,
+    633,
+    631
+   ],
+   "roads": [
+    3868,
+    2910,
+    4196
+   ],
+   "focus_type": "trade_good_silk",
+   "trader": {
+    "character": 49855,
+    "trade_route": 33554437,
+    "task": "oversee_caravans",
+    "aptitude": [
+     {
+      "level": "average"
+     },
+     {
+      "level": "poor"
+     },
+     {
+      "level": "excellent"
+     }
+    ]
+   },
+   "gold": 1.34988,
+   "transactions": [
+    {
+     "trade_market": 631,
+     "trade_good": "trade_good_silk",
+     "type": "buy",
+     "amount": 25,
+     "price_per_unit": 0.09108
+    },
+    {
+     "trade_market": 610,
+     "trade_good": "trade_good_textiles",
+     "type": "buy",
+     "amount": 9.23054,
+     "price_per_unit": 0.08359
+    }
+   ],
+   "demand": [
+    {
+     "trade_market": 610,
+     "trade_good": "trade_good_silk",
+     "type": "sell",
+     "amount": 25
+    },
+    {
+     "trade_market": 610,
+     "type": "sell",
+     "amount": 0,
+     "fulfilled_category": "trade_category_luxury_items"
+    },
+    {
+     "trade_market": 666,
+     "trade_good": "trade_good_silk",
+     "type": "buy",
+     "amount": 0
+    },
+    {
+     "trade_market": 633,
+     "trade_good": "trade_good_silk",
+     "type": "buy",
+     "amount": 0
+    },
+    {
+     "trade_market": 631,
+     "trade_good": "trade_good_silk",
+     "type": "buy",
+     "amount": 25
+    },
+    {
+     "trade_market": 666,
+     "trade_good": "trade_good_textiles",
+     "type": "sell",
+     "amount": 9
+    },
+    {
+     "trade_market": 666,
+     "type": "sell",
+     "amount": 5,
+     "fulfilled_category": "trade_category_clothes"
+    },
+    {
+     "trade_market": 633,
+     "trade_good": "trade_good_textiles",
+     "type": "sell",
+     "amount": 9.59668
+    },
+    {
+     "trade_market": 633,
+     "type": "sell",
+     "amount": 0,
+     "fulfilled_category": "trade_category_clothes"
+    },
+    {
+     "trade_market": 610,
+     "trade_good": "trade_good_textiles",
+     "type": "buy",
+     "amount": 9.23054
+    },
+    {
+     "trade_market": 631,
+     "trade_good": "trade_good_textiles",
+     "type": "buy",
+     "amount": 14.36614
+    },
+    {
+     "trade_market": 666,
+     "trade_good": "trade_good_incense",
+     "type": "sell",
+     "amount": 0
+    },
+    {
+     "trade_market": 666,
+     "type": "sell",
+     "amount": 0,
+     "fulfilled_category": "trade_category_incense"
+    },
+    {
+     "trade_market": 610,
+     "trade_good": "trade_good_incense",
+     "type": "sell",
+     "amount": 0
+    },
+    {
+     "trade_market": 610,
+     "type": "sell",
+     "amount": 0,
+     "fulfilled_category": "trade_category_incense"
+    },
+    {
+     "trade_market": 631,
+     "trade_good": "trade_good_incense",
+     "type": "sell",
+     "amount": 0
+    },
+    {
+     "trade_market": 631,
+     "type": "sell",
+     "amount": 0,
+     "fulfilled_category": "trade_category_incense"
+    },
+    {
+     "trade_market": 633,
+     "trade_good": "trade_good_incense",
+     "type": "buy",
+     "amount": 0
+    }
+   ],
+   "primary_good": "trade_good_silk",
+   "variables": {
+    "data": [
+     {
+      "flag": "gdp_trade_route_maturity_stacks",
+      "data": {
+       "type": "value"
+      }
+     }
+    ],
+    "list": [
+     {
+      "name": "route_relation_cooldown"
+     }
+    ]
+   }
+  }
+ },
+ "market_keys": [
+  "location",
+  "duchy",
+  "titles",
+  "trade_routes",
+  "good_balances",
+  "category_balances_by_key",
+  "imported_category_sources",
+  "modifiers",
+  "toll_level",
+  "next_toll_change_date",
+  "last_toll_change_enactor",
+  "toll_exceptions"
+ ],
+ "market_good_balance_ids": [
+  0,
+  1,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43
+ ],
+ "market_categories": [
+  "trade_category_alcohol",
+  "trade_category_base_metals",
+  "trade_category_beasts_of_burden",
+  "trade_category_carpentry_supplies",
+  "trade_category_cereals",
+  "trade_category_clothes",
+  "trade_category_comforts",
+  "trade_category_fabrics",
+  "trade_category_incense",
+  "trade_category_jewelry_materials",
+  "trade_category_luxury_consumption",
+  "trade_category_luxury_items",
+  "trade_category_meat",
+  "trade_category_precious_metals"
+ ],
+ "monopoly_categories": {
+  "trade_category_luxury_items": 9,
+  "trade_category_luxury_consumption": 5,
+  "trade_category_beasts_of_burden": 1,
+  "trade_category_stone": 1,
+  "trade_category_incense": 6,
+  "trade_category_jewelry_materials": 7,
+  "trade_category_clothes": 1,
+  "trade_category_dyes": 3,
+  "trade_category_medicaments": 1,
+  "trade_category_cereals": 1,
+  "trade_category_alcohol": 1
+ },
+ "roads": {
+  "keys": [
+   "database"
+  ],
+  "n": 4201,
+  "sample": "{\"0\": {\"type\": \"aachen_to_brabant_road\", \"tier\": 1, \"trade_routes\": [205, 520], \"upgrade_start_date\": \"872.1.21\", \"decay_start_date\": \"-1.1.1\"}, \"1\": {\"type\": \"aachen_to_cologne_road\", \"tier\": 1, \"trade_routes\": [141, 470, 201, 211], \"upgrade_start_date\": \"872.1.22\", \"decay_start_date\": \"-1.1.1\"}}"
+ },
+ "holy_orders": "{\"holy_orders\": {\"0\": {\"rite\": 0, \"title\": 103, \"titles\": [2496, 2538, 2640, 2317, 2634, 7596, 2351, 8200, 7695, 7659, 8248, 7479, 2638, 1184, 1025, 945, 889, 7420], \"founder\": 18278, \"worldliness\": 0, \"holy_order_type\": \"ho_christian_benedictine_order\", \"tenet\": \"tenet_ora_et_labora\"}, \"1\": {\"rite\": 5, \"title\": 107, \"titles\": [1265, 7897, 2502, 2590, 3650, 7401, 7575, 1120, 7643, 7790, 981, 2410, 7774, 1202, 1229, 1036, 976, 1111, 956], \"founder",
+ "domiciles": "{\"database\": {\"0\": {\"domicile_type\": \"ecclesiastical_domicile\", \"owner_title\": 18225, \"buildings\": [\"ecclesiastical_domicile_main_01\", \"baptistery_01\", \"church_guard_tower_01\", \"church_archives_01\", \"cathedral_crypt_02\", \"cathedral_cantoria_01\", \"baptistery_chrismarium_02\", \"baptistery_neophytes_hostel_02\", \"guard_tower_armory_02\", \"guard_tower_drill_yard_02\", \"archives_scriptorium_02\", \"archives_chronicle_hall_01\"], \"domicile_building_slots\": [{",
+ "great_projects": "{\"database\": {\"0\": {\"great_project_type\": \"grand_canals\", \"province\": 8826, \"founder\": 18080, \"founder_heir\": 18080, \"owner_title\": 4294967295, \"constructions\": {\"start_time\": \"1.1.1\", \"last_available_date\": \"1.1.1\", \"contributor_cooldown\": \"867.10.13\", \"days\": 0, \"status\": \"planned\", \"refund_cost\": {\"treasury_or_gold\": 750}}, \"completed\": \"no\", \"project_contributions\": [{\"contributor\": 4294967295, \"great_project\": 0, \"project_contribution\": \"mat",
+ "clerical_region_manager": "{\"database\": {\"0\": {\"counties\": [1383, 1386, 1392, 1399, 1405, 1412, 1417, 1423, 1427, 1430, 1436, 1441, 1446, 1453, 1458, 1462, 1467, 1474, 1479, 1485, 1489, 1495, 1498, 1503, 1507, 1513, 1517, 1520, 1524, 1528, 1532, 1537, 1542, 1547, 1552, 1558, 1562, 1620, 1632, 1643, 1647, 1685, 1690, 1694, 1698, 1705, 1712, 1717, 1742, 1748, 1753, 1758, 1764, 1769, 1776, 1781, 1786, 1791, 1796, 1801, 1806, 1810, 1813, 1818, 1825, 1832, 1837, 1842, 1846, 185",
+ "task_contracts": "{\"database\": {\"201326592\": {\"location\": 4805, \"name\": \"Promote Goods\", \"tier\": 2, \"employer\": 48756, \"type\": \"promote_goods\", \"owner\": 15859, \"completed_contract_reward_desc\": \"\", \"status\": \"accepted\", \"acceptance_date\": \"883.7.22\", \"variables\": {\"data\": [{\"flag\": \"had_event_gdp_merchant_trade_opportunity_1101\", \"data\": {\"type\": \"boolean\", \"identity\": 1}}, {\"flag\": \"had_event_gdp_merchant_trade_opportunity_1061\", \"data\": {\"type\": \"boolean\", \"iden",
+ "level_families_examples": {
+  "grain_resource_building_2": 127,
+  "grain_resource_building_1": 68,
+  "market_fairs_1": 1663,
+  "grain_resource_building_4": 2,
+  "grain_resource_building_3": 9,
+  "market_fairs_2": 1
+ },
+ "top_level_keys": [
+  "meta_data",
+  "playthrough_id",
+  "playthrough_timer",
+  "random_seed",
+  "random_count",
+  "speed",
+  "date",
+  "bookmark_date",
+  "first_start",
+  "variables",
+  "traits_lookup",
+  "provinces",
+  "landed_titles",
+  "dynasties",
+  "character_lookup",
+  "deleted_characters",
+  "living",
+  "dead_unprunable",
+  "characters",
+  "units",
+  "triggered_event",
+  "played_character",
+  "currently_played_characters",
+  "armies",
+  "activity_manager",
+  "opinions",
+  "relations",
+  "schemes",
+  "stories",
+  "combats",
+  "pending_character_interactions",
+  "secrets",
+  "mercenary_company_manager",
+  "vassal_contracts",
+  "religion",
+  "faiths",
+  "rites",
+  "wars",
+  "sieges",
+  "succession",
+  "holdings",
+  "districts",
+  "buildings",
+  "county_manager",
+  "fleet_manager",
+  "council_task_manager",
+  "important_action_manager",
+  "faction_manager",
+  "culture_manager",
+  "holy_orders",
+  "ai",
+  "game_rules",
+  "raid",
+  "barter_missions",
+  "ironman_manager",
+  "coat_of_arms",
+  "next_player_event_id",
+  "artifacts",
+  "inspirations_manager",
+  "court_positions",
+  "struggle_manager",
+  "character_memory_manager",
+  "diarchies",
+  "travel_plans",
+  "accolades",
+  "tax_slot_manager",
+  "epidemics",
+  "legends",
+  "domiciles",
+  "task_contracts",
+  "situation_manager",
+  "situation_sub_region_manager",
+  "situation_participant_group_manager",
+  "migration_manager",
+  "confederation_manager",
+  "house_relations",
+  "voting_sessions",
+  "great_projects",
+  "title_and_vassal_change_manager",
+  "clerical_region_manager",
+  "roads",
+  "trade_markets",
+  "trade_routes",
+  "trade_monopolies",
+  "theocracy_lease_manager",
+  "organization_manager",
+  "build_queue_item_manager"
+ ]
+}

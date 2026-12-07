@@ -1,0 +1,494 @@
+{
+ "trade_markets": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 922,
+  "sample": "{\"0\": {\"location\": 208, \"duchy\": 206, \"titles\": [208, 209, 210, 211, 212, 214, 215, 216, 217, 219, 220, 221, 223, 224, 225, 227, 228, 229, 230], \"trade_routes\": [16778001, 16777394, 16777806], \"good_balances\": {\"0\": {\"need\": 0, \"import_only_need\": 0, \"production\": 459.75, \"surplus\": 459.75, \"import\": 0, \"export\": 136, \"distribution_import\": 0, \"exploitative_exports\": 0, \"total_production\": 576.75, \"entrepot_production\": 0}, \"3\": {\"need\": 0, \"import_only_need\": 0, \"production\": 0, \"surplus\": 0, \"import\": 0, \"export\": 0, \"distribution_import\": 0, \"exploitative_exports\": 0, \"total_production\": 15, \"entrepot_production\": 0}, \"4\": {\"need\": 0, \"import_only_need\": 0, \"production\": 0, \"surplus\": 0, \"import\": 0, \"export\": 0, \"distribution_import\": 0, \"exploitative_exports\": 0, \"total_production\": 10, \"entrepot_production\": 0}, \"5\": {\"need\": 0, \"import_only_need\": 0, \"production\": 7, \"surplus\": 7,…"
+ },
+ "trade_routes": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 890,
+  "sample": "{\"0\": {\"owner\": 17008, \"mode\": \"distribution\", \"created\": \"867.1.1\", \"path\": [11828, 11825, 11818, 11819, 11813], \"trade_goods\": [\"trade_good_grain\", \"trade_good_millet\", \"trade_good_rice\", \"trade_good_meat\", \"trade_good_fish\", \"trade_good_horses\", \"trade_good_cattle\", \"trade_good_iron\", \"trade_good_wood\", \"trade_good_hemp\", \"trade_good_stone\"], \"trade_markets\": [711, 712], \"roads\": [210], \"transactions\": [{\"trade_market\": 712, \"trade_good\": \"trade_good_grain\", \"type\": \"buy\", \"amount\": 47, \"price_per_unit\": 0.03254}, {\"trade_market\": 711, \"trade_good\": \"trade_good_meat\", \"type\": \"buy\", \"amount\": 2, \"price_per_unit\": 0.04945}, {\"trade_market\": 711, \"trade_good\": \"trade_good_cattle\", \"type\": \"buy\", \"amount\": 15, \"price_per_unit\": 0.0329}, {\"trade_market\": 712, \"trade_good\": \"trade_good_iron\", \"type\": \"buy\", \"amount\": 3, \"price_per_unit\": 0.06127}, {\"trade_market\": 712, \"trade_good\": \"trade…"
+ },
+ "trade_monopolies": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 36,
+  "sample": "{\"0\": {\"owning_character\": 45617, \"trade_market\": 748, \"trade_good_category\": \"trade_category_luxury_items\", \"name\": \"Bendahara Luxury Items Monopoly\"}, \"33554433\": {\"owning_character\": 17941, \"trade_market\": 99, \"trade_good_category\": \"trade_category_luxury_consumption\", \"name\": \"Ghanemid Luxury Consumables Monopoly\"}}"
+ },
+ "districts": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 18559,
+  "sample": "{\"0\": {\"buildings\": [0, 4294967295], \"type\": \"castle_holding_district\", \"owner\": 8289}, \"1\": {\"buildings\": [1, 4294967295], \"type\": \"city_holding_district\", \"owner\": 8290}}"
+ },
+ "buildings": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 34199,
+  "sample": "{\"0\": {\"type\": \"castle_01\", \"fulfilled_trade_good_needs\": [{\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"completely_met_building_need\", \"trade_good_fullfilment_instances\": 2}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_instances\": 0}, {\"fulfilled_trade_good_needs\": \"unmet_building_need\", \"trade_good_fullfilment_in…"
+ },
+ "holdings": {
+  "top_keys": [
+   "holding_last_razed_date"
+  ],
+  "sample": "{\"holding_last_razed_date\": {\"555\": 51517608, \"5196\": 51519816, \"6150\": 51542928, \"6214\": 51406968, \"6276\": 51538224, \"6284\": 51537216, \"6287\": 51545976, \"6291\": 51501888, \"6292\": 51545688, \"6294\": 51528168, \"7368\": 51545736, \"8469\": 51521328}}"
+ },
+ "rites": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 152,
+  "sample": "{\"0\": {\"rite_type\": \"roman_rite\", \"faith\": 13, \"founder\": 4294967295, \"head_of_rite\": 15637, \"origin_rite\": 4294967295, \"data\": {\"tag\": \"roman_rite\", \"name\": \"Roman Rite\", \"adjective\": \"Roman Rite\", \"adherent\": \"Roman Christian\", \"adherent_plural\": \"Roman Christians\", \"desc\": \"The Roman rite is the liturgical tradition of the Church of Rome, shaped by Latin theology, juridical authority, and an emphasis on sacramental discipline, clerical hierarchy, and institutional unity.\", \"color\": \"rgb\", \"icon\": \"\", \"texticon\": \"\", \"graphical_faith\": \"\", \"piety_icon_group\": \"\", \"tenet_background_icon\": \"\", \"tenet_heretical_background_icon\": \"\", \"tenet_neutral_background_icon\": \"\", \"tenet_unknown_background_icon\": \"\", \"fervor\": 50, \"religious_head\": 4294967295, \"tenets\": [{\"tenet\": \"tenet_peace_of_god\", \"status\": \"permitted\"}, {\"tenet\": \"tenet_dulia\", \"status\": \"core\"}, {\"tenet\": \"tenet_transubstantia…"
+ },
+ "faiths": {
+  "top_keys": [
+   "database",
+   "saints"
+  ],
+  "n": 104,
+  "sample": "{\"0\": {\"faith_type\": \"akom_pagan\", \"religion\": 0, \"main_rite\": 84, \"organization\": 0, \"holy_sites\": [172, 173, 174, 175, 159], \"eminent_holy_sites\": [172, 173, 174], \"changes\": [], \"historical\": \"yes\", \"tag\": \"akom_pagan\", \"name\": \"Akom\", \"adjective\": \"Akom\", \"adherent\": \"Akomist\", \"adherent_plural\": \"Akomists\", \"color\": \"rgb\", \"icon\": \"akanism\", \"texticon\": \"\\u0016akanism_icon!\", \"graphical_faith\": \"pagan_gfx\", \"piety_icon_group\": \"\", \"tenet_background_icon\": \"\", \"tenet_heretical_background_icon\": \"\", \"tenet_neutral_background_icon\": \"\", \"tenet_unknown_background_icon\": \"\", \"fervor\": 67.05, \"religious_head\": 4294967295, \"tenets\": [{\"tenet\": \"tenet_adorcism\", \"status\": \"core\"}, {\"tenet\": \"tenet_ancestor_worship\", \"status\": \"core\"}, {\"tenet\": \"tenet_ritual_celebrations\", \"status\": \"core\"}], \"tenet\": [\"tenet_adorcism\", \"tenet_ancestor_worship\", \"tenet_ritual_celebrations\"], \"doctrine\": [\"p…"
+ },
+ "confederation_manager": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 25,
+  "sample": "{\"0\": {\"type\": \"house_bloc_ceremony\", \"name\": \"Hok-ke Bloc\", \"cohesion\": 78.44415, \"leader\": 5455, \"houses\": [5455, 12291, 12299, 12306, 12312, 5503, 5597, 5465, 15878, 15883, 16791527, 16790694, 5469, 16331], \"color\": \"rgb\", \"coat_of_arms\": 4419, \"strong\": 18465, \"\": [[255, 100, 255]]}, \"1\": {\"type\": \"house_bloc_service\", \"name\": \"Yamato Bloc\", \"cohesion\": 55.94232, \"leader\": 5454, \"houses\": [5477, 5473, 5496, 5501, 5594, 5472, 5554, 5454, 5450, 5609, 15954, 16791955, 5488, 16175, 15588, 5565, 5566], \"color\": \"rgb\", \"coat_of_arms\": 32404, \"strong\": 20620, \"variables\": {\"data\": [{\"flag\": \"recent_leader_change\", \"tick\": 403, \"data\": {\"type\": \"dyn_house\", \"identity\": 5477}}]}, \"\": [[208, 150, 169]]}}"
+ },
+ "situation_manager": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 10,
+  "sample": "{\"0\": {\"type\": \"dynastic_cycle\", \"start_date\": \"-221.1.1\", \"is_valid_custom\": \"no\", \"sub_region_refs\": [0], \"history\": [{\"catalyst\": {\"value\": 0, \"phase\": \"situation_dynastic_cycle_phase_stability_advancement\", \"date\": \"-221.1.1\", \"character\": 4294967295}, \"custom_description\": \"cycle_history_key_rise_of_the_qin\"}, {\"catalyst\": {\"value\": 0, \"phase\": \"situation_dynastic_cycle_phase_chaos\", \"date\": \"-206.10.1\", \"character\": 4294967295}, \"custom_description\": \"cycle_history_key_collapse_of_the_qin\"}, {\"catalyst\": {\"value\": 0, \"phase\": \"situation_dynastic_cycle_phase_stability_advancement\", \"date\": \"-201.2.28\", \"character\": 4294967295}, \"custom_description\": \"cycle_history_key_rise_of_the_han\"}, {\"catalyst\": {\"value\": 0, \"phase\": \"situation_dynastic_cycle_phase_instability\", \"date\": \"184.3.1\", \"character\": 4294967295}, \"custom_description\": \"cycle_history_key_yellow_turban_rebellion\"}, {\"cat…"
+ },
+ "mercenary_company_manager": {
+  "top_keys": [
+   "mercenary_companies"
+  ],
+  "sample": "{\"mercenary_companies\": {\"0\": {\"culture\": 0, \"county\": 10573, \"size\": 1, \"title\": 19698, \"regiments\": [13160, 13161, 13162]}, \"1\": {\"culture\": 0, \"county\": 10550, \"size\": 0, \"title\": 19699, \"regiments\": [13163, 13164]}, \"2\": {\"culture\": 1, \"county\": 10468, \"size\": 1, \"title\": 19700, \"regiments\": [13165, 13166, 13167]}, \"3\": {\"culture\": 1, \"county\": 10507, \"size\": 0, \"title\": 19701, \"regiments\": [13168, 13169]}, \"4\": {\"culture\": 2, \"county\": 10541, \"size\": 1, \"title\": 19702, \"regiments\": [13170, 13171, 13172]}, \"5\": {\"culture\": 2, \"county\": 10616, \"size\": 0, \"title\": 19703, \"regiments\": [13173,…"
+ },
+ "legends": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 7,
+  "sample": "{\"0\": {\"type\": \"holy\", \"chronicle\": \"saintly_life\", \"chronicle_properties\": {\"religion\": {\"type\": \"religion\", \"identity\": 19}}, \"chronicle_chapters\": {\"opening\": \"legend_chapter_opening_saintly_life\", \"motivation\": \"legend_chapter_motivation_saintly_life\", \"famous_deed\": \"legend_chapter_famous_deed_saintly_deed\", \"extra_deed\": \"legend_chapter_extra_deed_saintly_deed\", \"conclusion\": \"legend_chapter_conclusion_saintly_deed\"}, \"quality\": \"famed\", \"creation_date\": \"869.7.10\", \"downgrade_countdown_start_date\": \"1.1.1\", \"name\": \"The Most Devout Life of Caliph al-Mutawakkil\", \"protagonist\": 16321, \"provinces\": [4794, 4795, 4796, 4797, 4798, 4804, 4805, 4821, 4825, 4827, 4828, 4832, 4834, 6021, 6022, 6023], \"completion_date\": \"871.1.23\", \"last_owner\": {\"unowned_date\": \"871.1.23\", \"capital_province\": 6163, \"character\": 20207, \"promoters\": [19742]}, \"variables\": {\"data\": [{\"flag\": \"my_legend_var\",…"
+ },
+ "organization_manager": {
+  "top_keys": [
+   "database"
+  ],
+  "n": 104,
+  "sample": "{\"0\": {\"coat_of_arms_id\": 3643, \"faith\": 0}, \"1\": {\"coat_of_arms_id\": 3664, \"faith\": 1}}"
+ },
+ "n_building_types": 756,
+ "building_type_examples": [
+  "pb_villages_01",
+  "castle_01",
+  "market_fairs_1",
+  "city_01",
+  "temple_01",
+  "pb_religious_community_01",
+  "farming_fields_1",
+  "meadowlands_pastures_1",
+  "village_militia_1",
+  "tribe_01",
+  "communal_woodland_1",
+  "pb_manor_houses_01",
+  "communal_plantations_1",
+  "pb_military_01",
+  "pit_mining_1",
+  "herbal_gardens_1",
+  "hostelry_1",
+  "nomadic_camp_01",
+  "village_butcher_1",
+  "pb_tribal_economy_prestige_01",
+  "pb_walls_01",
+  "pb_urban_housing_02",
+  "pb_tribal_military_01",
+  "pb_border_forts_01",
+  "pb_urban_housing_01",
+  "workers_camps_1",
+  "minor_forestry_1",
+  "cattle_resource_building_2",
+  "bowyers_workshop_1",
+  "communal_wells_1",
+  "city_watch_1",
+  "manor_hunting_grounds_1",
+  "castle_02",
+  "butchery_1",
+  "burgage_plots_1",
+  "forestry_resource_building_2",
+  "cattle_resource_building_1",
+  "forestry_resource_building_1",
+  "manor_kitchens_1",
+  "mine_tier_2"
+ ],
+ "building_trailing_level_census": {
+  "1": 30419,
+  "2": 3608,
+  "3": 127,
+  "4": 19
+ },
+ "n_district_types": 226,
+ "district_type_census": {
+  "villages_district": 3994,
+  "castle_holding_district": 2131,
+  "city_holding_district": 1595,
+  "temple_holding_district": 1299,
+  "religious_community_district": 1072,
+  "tribal_holding_district": 971,
+  "manor_houses_district": 629,
+  "urban_housing_district": 536,
+  "military_district": 534,
+  "walls_district": 404,
+  "nomad_holding_district": 391,
+  "cattle_district": 380,
+  "tribal_economy_prestige_district": 362,
+  "forestry_district": 324,
+  "tribal_military_district": 275,
+  "border_forts_district": 272,
+  "wool_district": 260,
+  "fish_district": 233,
+  "mine_district": 206,
+  "grain_district": 206,
+  "stone_district": 187,
+  "honey_district": 157,
+  "millet_district": 141,
+  "herder_holding_district": 118,
+  "market_district": 118,
+  "temple_district": 105,
+  "temple_citadel_holding_district": 103,
+  "guild_district": 99,
+  "rice_district": 92,
+  "fruit_district": 79,
+  "furs_district": 77,
+  "horses_district": 73,
+  "dyes_district": 63,
+  "wine_district": 61,
+  "salt_district": 52,
+  "incense_district": 47,
+  "ivory_district": 47,
+  "tribal_wanua_district": 47,
+  "hemp_district": 43,
+  "entrepot_location_district": 42,
+  "ceramics_district": 42,
+  "entertainment_district": 42,
+  "tea_district": 40,
+  "trade_post_location_district": 40,
+  "cotton_district": 38,
+  "flax_district": 36,
+  "the_great_wall_01_district": 35,
+  "mandala_district": 32,
+  "spices_district": 31,
+  "medicaments_district": 30,
+  "oil_district": 29,
+  "household_district": 28,
+  "port_district": 28,
+  "silk_district": 27,
+  "amber_district": 20,
+  "sugar_district": 16,
+  "bureaucratic_district": 12,
+  "generic_university_district": 11,
+  "governance_district": 8,
+  "mandala_capital_01_district": 7
+ },
+ "title_type_census": {
+  "title_type_default_static": 16389,
+  "title_type_holy_order": 115,
+  "title_type_noble_family": 1396,
+  "title_type_landless_adventurer": 129,
+  "title_type_merchant_family": 1777,
+  "title_type_cardinal": 54,
+  "title_type_ecclesiastical": 78,
+  "title_type_mercenary_company": 559,
+  "title_type_nomad": 378,
+  "title_type_default_dynamic": 34
+ },
+ "government_census": {
+  "republic_government": 1420,
+  "feudal_government": 613,
+  "tribal_government": 578,
+  "mercenary_government": 546,
+  "merchant_government": 487,
+  "celestial_government": 394,
+  "clan_government": 389,
+  "nomad_government": 299,
+  "herder_government": 118,
+  "meritocratic_government": 111,
+  "japan_administrative_government": 110,
+  "ecclesiastical_government": 105,
+  "wanua_government": 90,
+  "landless_adventurer_government": 80,
+  "mandala_government": 75,
+  "administrative_government": 58,
+  "monastic_holy_order_government": 16,
+  "theocracy_government": 12,
+  "holy_order_government": 3
+ },
+ "contract_group_census": {
+  "tributary_merchant": 485,
+  "celestial_vassal": 352,
+  "tributary_mandala_tribal": 17,
+  "clan_vassal": 337,
+  "feudal_vassal": 459,
+  "republic_vassal": 1416,
+  "tributary_nomadic": 183,
+  "tribal_vassal": 285,
+  "tributary_subjugated": 81,
+  "japan_administrative_vassal": 109,
+  "mandala_vassal": 16,
+  "theocracy_vassal": 69,
+  "nomad_vassal": 113,
+  "admin_vassal": 57,
+  "meritocratic_vassal": 105,
+  "tributary_settled": 15,
+  "tributary_mandala": 42,
+  "wanua_vassal": 1
+ },
+ "me_alive_data_keys": [
+  "variables",
+  "income",
+  "modifier",
+  "stress",
+  "fertility",
+  "health",
+  "gold",
+  "piety",
+  "prestige",
+  "influence",
+  "focus",
+  "stories",
+  "claim",
+  "lifestyle_xp",
+  "perk",
+  "wars",
+  "inventory",
+  "languages",
+  "activity_data",
+  "location",
+  "memories",
+  "visited_points_of_interest"
+ ],
+ "me_playable_data": {
+  "knights": "[19941, 39735, 47519, 18769, 50597, 18623]",
+  "diarchy_successor": "19941",
+  "was_player": "\"yes\"",
+  "legitimacy": "396",
+  "legitimacy_type": "\"duke_legitimacy\"",
+  "tenets": "[\"tenet_warmonger\", \"tenet_legalism\"]",
+  "current_spiritual_fulfillment": "90",
+  "known_tenets": "[\"tenet_bhakti\", \"tenet_warmonger\", \"tenet_gruesome_festivals\", \"tenet_legalism\", \"tenet_religious_legal_pronouncements\", \"tenet_dulia\"]"
+ },
+ "me_landed_data_keys": [
+  "domain",
+  "vassal_contracts",
+  "tributary_contracts",
+  "last_war_finish_date",
+  "last_raid",
+  "became_ruler_date",
+  "laws",
+  "current_strength",
+  "strength",
+  "strength_for_liege",
+  "strength_without_hires",
+  "power",
+  "max_power",
+  "levy",
+  "liege_tax",
+  "balance",
+  "gold_expenses",
+  "dread",
+  "succession_result_type",
+  "succession",
+  "vassal_power_value",
+  "domain_limit",
+  "vassal_limit",
+  "vassals_towards_limit",
+  "government",
+  "realm_capital",
+  "ai_allowed_to_marry",
+  "council",
+  "at_peace_penalty",
+  "diplo_centers",
+  "election_titles",
+  "court_positions",
+  "barter_goods",
+  "trade_competitiveness",
+  "law_proposal_date"
+ ],
+ "me_trade_fields": {
+  "trade_competitiveness": "10",
+  "barter_goods": "[]",
+  "diplo_centers": "[1589, 3555, 1712, 3605, 1571, 3827]",
+  "tributary_contracts": "[16777219, 16777220]"
+ },
+ "rite_100": {
+  "outer": {
+   "rite_type": "norse_pagan",
+   "faith": 41,
+   "founder": 4294967295,
+   "head_of_rite": 17482,
+   "origin_rite": 4294967295,
+   "convert": "yes",
+   "enabled": "yes",
+   "override_name": "no",
+   "source": "historical",
+   "variables": {
+    "data": [
+     {
+      "flag": "converted_prosperity",
+      "data": {
+       "type": "value",
+       "identity": 200000
+      }
+     },
+     {
+      "flag": "associated_culture",
+      "data": {
+       "type": "culture",
+       "identity": 168
+      }
+     },
+     {
+      "flag": "associated_county",
+      "data": {
+       "type": "lt",
+       "identity": 3045
+      }
+     }
+    ]
+   }
+  },
+  "data_keys": [
+   "tag",
+   "name",
+   "adjective",
+   "adherent",
+   "adherent_plural",
+   "color",
+   "icon",
+   "texticon",
+   "graphical_faith",
+   "piety_icon_group",
+   "tenet_background_icon",
+   "tenet_heretical_background_icon",
+   "tenet_neutral_background_icon",
+   "tenet_unknown_background_icon",
+   "fervor",
+   "religious_head",
+   "tenets",
+   "tenet",
+   "doctrine",
+   ""
+  ],
+  "data_tenet_related": {
+   "tenet_background_icon": "\"\"",
+   "tenet_heretical_background_icon": "\"\"",
+   "tenet_neutral_background_icon": "\"\"",
+   "tenet_unknown_background_icon": "\"\"",
+   "tenets": "[{\"tenet\": \"tenet_legalism\", \"status\": \"known\"}, {\"tenet\": \"tenet_religious_legal_pronouncements\", \"status\": \"known\"}, {\"tenet\": \"tenet_bhakti\", \"status\": \"core\"}, {\"tenet\": \"tenet_warmonger\", \"status\": \"core\"}, {\"tenet\": \"tenet_gruesome_festivals\", \"status\": \"core\"}]",
+   "tenet": "[\"tenet_bhakti\", \"tenet_warmonger\", \"tenet_gruesome_festivals\"]",
+   "doctrine": "[\"pagan_hostility_doctrine\", \"doctrine_concubines\", \"doctrine_divorce_allowed\", \"doctrine_bastardry_legitimization\", \"doctrine_homosexuality_crime\", \"doctrine_deviancy_crime\", \"doctrine_adultery_men_crime\", \"doctrine_adultery_women_crime\", \"doctrine_kinslaying_close_kin_crime\", \"doctrine_witchcraft_crime\", \"doctrine_gender_male_dominated\", \"doctrine_consanguinity_cousins\", \"doctrine_pluralism_plur…"
+  }
+ },
+ "faith_41": {
+  "faith_type": "\"norse_pagan\"",
+  "religion": "14",
+  "main_rite": "100",
+  "organization": "41",
+  "holy_sites": "[115, 117, 118, 116, 119]",
+  "eminent_holy_sites": "[115, 117]",
+  "changes": "[]",
+  "historical": "\"yes\"",
+  "variables": "{\"data\": [{\"flag\": \"converted_prosperity\", \"data\": {\"type\": \"value\", \"identity\": 200000}}, {\"flag\": \"associated_culture\", \"data\": {\"type\": \"culture\", \"identity\": 168}}, {\"flag\": \"associated_county\", \"data\": {\"type\": \"lt\", \"identity\": 3045}}]}",
+  "tag": "\"norse_pagan\"",
+  "name": "\"Ásatrú\"",
+  "adjective": "\"Ásatrú\"",
+  "adherent": "\"Ásatrúan\"",
+  "adherent_plural": "\"Ásatrúans\"",
+  "color": "\"rgb\"",
+  "icon": "\"germanic\"",
+  "texticon": "\"\\u0016germanic_icon!\"",
+  "graphical_faith": "\"\"",
+  "piety_icon_group": "\"\"",
+  "tenet_background_icon": "\"\"",
+  "tenet_heretical_background_icon": "\"\"",
+  "tenet_neutral_background_icon": "\"\"",
+  "tenet_unknown_background_icon": "\"\"",
+  "fervor": "67.6",
+  "religious_head": "4294967295",
+  "tenets": "[{\"tenet\": \"tenet_warmonger\", \"status\": \"core\"}]",
+  "tenet": "\"tenet_warmonger\"",
+  "": "[[102, 102, 102]]"
+ },
+ "merchant_title_sample": "{\"type\": \"title_type_merchant_family\", \"key\": \"c_merchant_ibn_jarada\", \"date\": \"9999.1.1\", \"capital\": 6913, \"coat_of_arms_id\": 1503, \"title_name_data\": {\"name\": \"Jaradaid Company\", \"article\": \"the \"}, \"treasury\": [], \"nomad_name_type\": \"default\", \"confederation\": 4294967295, \"voting_session_ended\": \"-5000.1.1\"}",
+ "tributary_merchant_contract": {
+  "vassal": 48613,
+  "liege": 19160,
+  "date": "1.1.1",
+  "liege_dynasty_date": "867.1.1",
+  "levels": {
+   "0": 1,
+   "": [
+    4
+   ]
+  },
+  "contract_group": "tributary_merchant"
+ },
+ "merchant_char_keys": {
+  "first_name": "\"HrE_rekr\"",
+  "culture": "168",
+  "rite": "100",
+  "traits": "[78, 70, 64, 12, 283, 309, 125, 123]",
+  "family_data": "{\"primary_spouse\": 50347, \"spouse\": 50347, \"child\": [53671]}"
+ },
+ "merchant_landed": {
+  "domain": "[20459]",
+  "became_ruler_date": "\"867.1.1\"",
+  "laws": "[\"company_size_medium\", \"company_purpose_family\", \"merchant_succession_law\", \"male_preference_law\"]",
+  "current_strength": "2",
+  "strength": "2",
+  "strength_without_hires": "2",
+  "power": "1200",
+  "max_power": "1200",
+  "liege_tax": "0.08274",
+  "balance": "2.84408",
+  "gold_expenses": "0.69862",
+  "succession_result_type": "\"inheritance_child_line\"",
+  "succession": "[53671]",
+  "domain_limit": "4",
+  "government": "\"merchant_government\"",
+  "ai_allowed_to_marry": "\"yes\"",
+  "council": "[12798]",
+  "at_peace_penalty": "30",
+  "court_positions": "[33557543, 5494, 3047]",
+  "barter_goods": "[]",
+  "trade_routes": "[16777751, 16777951]",
+  "trade_competitiveness": "10",
+  "law_proposal_date": "\"-5000.1.1\""
+ },
+ "county_sample": {
+  "prosperity": 3,
+  "prosperity_progress": 2.7196,
+  "opinion_of_liege": 13.5,
+  "popular_opinion_level": 4,
+  "timed_modifier": {
+   "modifier": "governance_1054_upset_peasants_modifier",
+   "expiration_date": "889.8.23"
+  },
+  "county_control": 33,
+  "county_control_level": 6,
+  "culture": 168,
+  "rite": 100
+ },
+ "province_63": "{\"holding\": {\"type\": \"tribal_holding\", \"districts\": [4294967295, 4294967295], \"regular_district_slot_limit\": 2, \"holding_district\": 1514, \"resource_district\": 8851, \"entrepot_district\": 8850, \"entrepot_district_type\": \"entrepot_location_district\", \"holding_construction\": {\"building\": \"tribe_craftsmens_lodge_1\", \"district_index\": -1, \"building_index\": 1, \"start_time\": \"884.6.8\", \"days\": 88.00138, \"cost\": {\"gold\": 27, \"prestige\": 30}, \"character\": 19160, \"owning_title\": 4294967295}, \"levy\": 5794, \"garrison\": 5795, \"income\": 0.69391, \"barter_goods\": 0}, \"province_size_value\": 238.52, \"province_size_level\": 2, \"timed_modifier\": {\"modifier\": \"great_mason_investment_modifier\", \"expiration_date\": \"…"
+}
