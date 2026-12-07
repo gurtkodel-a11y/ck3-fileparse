@@ -1,5 +1,10 @@
 # By God Alone — dev diary digest (for Councilor work)
 
+> **Note:** the 1.21 changelog (`mechanics/changelogs/1.21_changelog_digest.md` §C) adds shipped details: a new
+> *Precepts* doctrine category (dietary, alcohol, **usury**), tenet trade effects, rite-drift rebalancing, and
+> "prohibited tenets lose popularity".  It does **not** contain the original By God Alone release notes, so SF tier
+> thresholds and chapter effects below remain diary-sourced (`[check]`).
+
 Condensed from the 9 diaries in `fullpdf_by_god_alone/` (full text extracts in `by_god_alone/*.txt`).
 Diary numbers: #0 "Salve in Domino" overview (Mar 31 2026), #1 Tenets & Spiritual Fulfillment (Apr 27),
 #2 Ecclesiastical Power & Rites (May 5), #3 Puppets & Theocratic Play (May 19; **image-only PDF — pages 1–5 read

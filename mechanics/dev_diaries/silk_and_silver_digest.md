@@ -1,5 +1,11 @@
 # Silk & Silver — dev diary digest (for Steward work)
 
+> **SUPERSEDED IN PLACES — read `mechanics/changelogs/1.21_changelog_digest.md` §A first.** The shipped 1.21 changelog
+> corrects several numbers below: control is levels −10…+10 and popular opinion −4…+4 (not 0–100 / −100…+100);
+> there are 10 tax types (Hinterland, not generic/woodland); merchants use **Company Direction** (Ennobled…Rapacious),
+> not House Unity; purposes are Trader/Artisan/Creditor/Caravaneer (no Reputable/War Profiteer); a merchant holds only
+> one commission route; road tier/decay timings differ.
+
 Condensed from the 10 diaries in `fullpdf_silk_and_silver/` (full text extracts in `silk_and_silver/*.txt`).
 Diary numbers: #1 Design Vision (Apr 16 2026), #2 Trade Vision (May 12), #3 Merchants Vision (May 26),
 #4 Republics Vision (**image-only PDF, not extracted**), #5 Iteration (Sep 1), #6 Merchants/Republics/Silk Road

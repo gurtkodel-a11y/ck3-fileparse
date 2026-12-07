@@ -8,8 +8,10 @@
 |---|---|
 | Latest assessments (playtest 4 and 5 incl. `plans/2026-07-05.txt`) | Read; needs below drawn from them |
 | `mechanics/ck3_1_21_changes.md` + `ck3_1_21_reference/` | Read; **the main source for save structure** |
+| 1.21 changelog (RTF → `mechanics/changelogs/1.21_changelog.txt`) | **Read and digested** (`1.21_changelog_digest.md`). It is the *shipped* behaviour and corrects the diaries (§A there). Covers Silk & Silver + free update; not the original By God Alone release notes |
 | Developer diaries (Silk and Silver, By God Alone) | **Read and digested** (2026-12-07, after you added the PDFs): `mechanics/dev_diaries/silk_and_silver_digest.md`, `by_god_alone_digest.md`, `README.md`. Gaps: 3 PDFs are image-only (S&S #4 Republics, #203 Adventurers, BGA #3 Puppets pp. 6-10) and S&S #8 begins mid-article. |
 
+Where diary and changelog disagree, **changelog wins** (control/opinion levels, 10 tax types, Company Direction, one commission route per merchant).
 Items tagged **[diary]** are now backed by the digests; items tagged **[check]** mean the diary and our
 1.21 save/game data disagree or the save field is unconfirmed, so verify before writing judgement logic.
 
@@ -19,10 +21,10 @@ past their bot challenge, so you can delete it in Settings.)
 ## What the diaries add (design inputs, details in the digests)
 
 **Steward — the economy rework hits every landed ruler, not just merchants:**
-- Development became **prosperity** (wealth) + **settlement size** (1-10, gates district slots); control and popular
-  opinion now trend to **baselines** (stationed troops/fortifications raise control baseline). This is the likely
+- Development became **prosperity** (wealth) + **settlement size** (1-10, gates district slots); control (levels −10…+10) and popular
+  opinion (−4…+4) now trend to **baselines** (stationed troops/fortifications raise control baseline). This is the likely
   mechanism behind recurring "Berlin 7% control" style problems, so the Steward should report current-vs-baseline.
-- **11 tax categories** replace the single tax; **tolls are commerce tax** (market owner = holder of the duchy-capital market).
+- **10 tax types** (changelog; diary said 11) replace the single tax; **tolls are commerce tax** (market owner = holder of the duchy-capital market).
 - **Distribution routes** (duke+: 1/2/3/4 by tier; two markets you or a vassal own; carry basic goods; served before
   merchants) are the landed ruler's own trade tool; merchants fill the rest. Commission routes hire merchants for 10 years.
 - Building **needs** can be faith-conditional (alcohol forbidden, Jain food needs) -> a Steward x Councilor cross-link.
@@ -70,9 +72,10 @@ past their bot challenge, so you can delete it in Settings.)
 - **Decision B:** which save do we validate against? Need a 1.21 save with (i) a player on the council
   era you care about and (ii) a merchant-heavy region. The 1.21 sample is a multiplayer Scandinavia
   save (884); playtest saves are 1.19. Ideal: a fresh playtest 4 or 5 save on 1.21.
-- ~~Land the diary text~~ done 2026-12-07 (digests + §8 pointer). **Decision C (new):** which of the
-  `[check]` discrepancies in the digests you can settle from in-game knowledge (e.g. company purpose names,
-  per-category tax display).
+- ~~Land the diary text~~ done 2026-12-07 (digests + §8 pointer). **Decision C (new):** which remaining
+  `[check]` items you can settle in-game: changelog digest §E (good/bad control levels to quote, road decay timing,
+  whether `company_purpose_family` is "Trader", tax-type fields). Company purposes/House-Unity question is
+  already settled by the changelog.
 
 ### Tue — Steward groundwork: trade data layer **[save]**
 - New `ck3/trade_data.py` (static: trade goods, categories, trader tasks, toll levels) — mirrors
@@ -101,9 +104,9 @@ past their bot challenge, so you can delete it in Settings.)
   - landed-ruler framing ("trade happens to you"): distribution-route eligibility/allowance by title tier
     (duke 1 / king 2 / emperor 3 / hegemon 4), commission routes, merchants as the way to get needs filled;
   - toll rules (6 levels, 36-month personal cooldown, exemptions; income is commerce tax);
-  - control/popular-opinion **baseline** reporting (current vs baseline), settlement size vs free district slots,
+  - control/popular-opinion **level and baseline** reporting (save already has `county_control_level`, `popular_opinion_level`), settlement size vs free district slots,
   food need; prosperity labelled as prosperity (fixes the "Dev" column);
-  - tax mix across the 11 categories **[check: save fields]**;
+  - tax mix across the 10 tax types (skill→tax mapping is in the changelog) **[check: save fields]**;
   - faith-conditional needs (alcohol, food) as a cross-advisor note.
   Numeric "good/bad" thresholds are still confirmed in-game with you, not invented.
 - Validation: you compare the brief to the in-game Trade/Economy screens.

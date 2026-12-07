@@ -260,6 +260,8 @@ Digested 2026-12-07 from the 19 dev-diary PDFs the user added:
   prosperity/settlement size/control baselines, 11 tax categories, districts, merchants, usury.
 - `mechanics/dev_diaries/by_god_alone_digest.md` — rites/tenets/divergence, spiritual fulfillment tiers,
   clerical regions, puppets, Christian Church Situation chapters, holy orders, saints, cardinals.
+- `mechanics/changelogs/1.21_changelog_digest.md` — shipped 1.21 / Silk & Silver changelog (final behaviour; **§A corrects
+  the diaries**: control/opinion are level scales, 10 tax types, Company Direction, etc.).
 - `mechanics/dev_diaries/README.md` — extraction gaps (three PDFs are image-only; #8 starts mid-article).
 
 Open save-vs-diary questions raised by the digests are tagged `[check]` there (e.g. `company_purpose_family`
