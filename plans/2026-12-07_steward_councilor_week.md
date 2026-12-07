@@ -8,15 +8,35 @@
 |---|---|
 | Latest assessments (playtest 4 and 5 incl. `plans/2026-07-05.txt`) | Read; needs below drawn from them |
 | `mechanics/ck3_1_21_changes.md` + `ck3_1_21_reference/` | Read; **the main source for save structure** |
-| Developer diaries (Silk and Silver, By God Alone) | **Not read.** `ck3.paradoxwikis.com` and `forum.paradoxplaza.com` answer scripted clients with a JavaScript bot challenge. I did not work around it. Nothing below states a diary claim. |
+| Developer diaries (Silk and Silver, By God Alone) | **Read and digested** (2026-12-07, after you added the PDFs): `mechanics/dev_diaries/silk_and_silver_digest.md`, `by_god_alone_digest.md`, `README.md`. Gaps: 3 PDFs are image-only (S&S #4 Republics, #203 Adventurers, BGA #3 Puppets pp. 6-10) and S&S #8 begins mid-article. |
 
-**Diary hand-off (blocks Mon design decisions, not Mon parsing work):** paste the diary
-text (or save the pages as HTML/PDF into `mechanics/dev_diaries/`) and I'll fold the
-mechanics into §8 of `ck3_1_21_changes.md` and revise this plan. Items tagged **[diary]** need that input.
-Everything tagged **[save]** can proceed from the 1.21 reference without it.
+Items tagged **[diary]** are now backed by the digests; items tagged **[check]** mean the diary and our
+1.21 save/game data disagree or the save field is unconfirmed, so verify before writing judgement logic.
 
-(Side effect to know about: to try the wiki I created a personal environment `ck3-fileparse`
-allowing those two hosts. It doesn't unblock the challenge, so you can delete it in Settings.)
+(Side effect: to try the wiki I created a personal environment `ck3-fileparse` allowing two hosts; it didn't get
+past their bot challenge, so you can delete it in Settings.)
+
+## What the diaries add (design inputs, details in the digests)
+
+**Steward — the economy rework hits every landed ruler, not just merchants:**
+- Development became **prosperity** (wealth) + **settlement size** (1-10, gates district slots); control and popular
+  opinion now trend to **baselines** (stationed troops/fortifications raise control baseline). This is the likely
+  mechanism behind recurring "Berlin 7% control" style problems, so the Steward should report current-vs-baseline.
+- **11 tax categories** replace the single tax; **tolls are commerce tax** (market owner = holder of the duchy-capital market).
+- **Distribution routes** (duke+: 1/2/3/4 by tier; two markets you or a vassal own; carry basic goods; served before
+  merchants) are the landed ruler's own trade tool; merchants fill the rest. Commission routes hire merchants for 10 years.
+- Building **needs** can be faith-conditional (alcohol forbidden, Jain food needs) -> a Steward x Councilor cross-link.
+- Monopolies, toll cooldown (36 months, per person), roads decaying after 24 months idle, merchant patron/charter system.
+
+**Councilor — rites, personal tenets, and a global church state machine:**
+- Characters/counties follow **rites**; tenet statuses Core/Permitted/Known/Prohibited; **divergence** (>=50 heretical
+  territory, >100 instant heresy); head of rite vs head of faith (none under Chalcedonianism).
+- **Spiritual fulfillment** (-100..100) has 7 Christian tiers (-95/-65/-30/0/+30/+65/+95) with concrete unlocks.
+- **Puppets**: Court Chaplain compliant via hook / devotion / friendship / fear / family; non-theocrats need a clerical
+  puppet to found rites, found monastic orders, build cathedrals.
+- **Christian Church Situation** (7 chapters, participant groups, Great Schism track; 1066/1178 starts are post-schism).
+- Existing playtest advice to re-check: "found a holy order" (now needs a theocrat or puppet), "no religious head" (head
+  of rite), conversion (now Study Faith).
 
 ## What the assessments say the advisors need
 
@@ -50,7 +70,9 @@ allowing those two hosts. It doesn't unblock the challenge, so you can delete it
 - **Decision B:** which save do we validate against? Need a 1.21 save with (i) a player on the council
   era you care about and (ii) a merchant-heavy region. The 1.21 sample is a multiplayer Scandinavia
   save (884); playtest saves are 1.19. Ideal: a fresh playtest 4 or 5 save on 1.21.
-- Land the diary text (see hand-off) and update `ck3_1_21_changes.md` §8.
+- ~~Land the diary text~~ done 2026-12-07 (digests + §8 pointer). **Decision C (new):** which of the
+  `[check]` discrepancies in the digests you can settle from in-game knowledge (e.g. company purpose names,
+  per-category tax display).
 
 ### Tue — Steward groundwork: trade data layer **[save]**
 - New `ck3/trade_data.py` (static: trade goods, categories, trader tasks, toll levels) — mirrors
@@ -75,8 +97,15 @@ allowing those two hosts. It doesn't unblock the challenge, so you can delete it
 - Replace the thin "building gaps" logic with district/building-level reasoning where data exists
   (district types, `holding_construction` in progress, levels).
 - Observations/priorities for: idle routes, low-aptitude traders vs task, unmet needs in the best
-  holdings, toll level versus market surplus. **[diary]** thresholds and what counts as "good" —
-  I will not invent them without the diary or in-game confirmation.
+  holdings, toll level versus market surplus.  **[diary]** now supplies the rules to encode:
+  - landed-ruler framing ("trade happens to you"): distribution-route eligibility/allowance by title tier
+    (duke 1 / king 2 / emperor 3 / hegemon 4), commission routes, merchants as the way to get needs filled;
+  - toll rules (6 levels, 36-month personal cooldown, exemptions; income is commerce tax);
+  - control/popular-opinion **baseline** reporting (current vs baseline), settlement size vs free district slots,
+  food need; prosperity labelled as prosperity (fixes the "Dev" column);
+  - tax mix across the 11 categories **[check: save fields]**;
+  - faith-conditional needs (alcohol, food) as a cross-advisor note.
+  Numeric "good/bad" thresholds are still confirmed in-game with you, not invented.
 - Validation: you compare the brief to the in-game Trade/Economy screens.
 
 ### Fri — Councilor groundwork: rites and personal tenets **[save]**
@@ -94,7 +123,15 @@ allowing those two hosts. It doesn't unblock the challenge, so you can delete it
   (now keyed by rite; include founder/worldliness/tenet).
 - Revisit the "no religious head" observation — heads exist per rite now, so check `head_of_rite`
   before flagging (playtest 4's pundarika case is the regression test).
-- **[diary]** what the new mechanics are meant to do (e.g. what fulfillment unlocks) → priorities text.
+- **[diary]** now supplies the content to encode (digest §6):
+  - SF tier label + what the tier unlocks (Doomed ≤-95 … In Grace ≥+95) **[check thresholds vs
+    `spiritual_fulfillment/` game data]**; personal tenets vs the ruler's traits (virtue/sin alignment);
+  - Court Chaplain as puppet candidate: compliance conditions (hook / devotion / friend / fear / family);
+  - rite divergence bands (≥50 heretical territory, >100 instant heresy);
+  - Christian Church Situation: current chapter, main power, participant group, "what this phase means for you"
+    (needs `situation_manager` reader); remember 1066/1178 starts are post-Schism;
+  - corrected playtest advice: holy-order founding needs a theocrat or clerical puppet; conversion goes through
+    Study Faith; usury doctrine ↔ merchant debts (also a Spymaster hook-inventory item).
 
 ### Sun — Buffer / validation / write-up
 - Run `run_council.py` on the validation save; side-by-side with the game; log discrepancies.
@@ -102,7 +139,7 @@ allowing those two hosts. It doesn't unblock the challenge, so you can delete it
 - Capture follow-ups in `ideas/ideas.txt`.
 
 ## Expected back-and-forth (where I'll need you)
-1. Mon decisions A and B, plus the diary text.
+1. Mon decisions A, B and C (diary text is already in).
 2. Anything the save can't tell us: what "good" looks like for routes, tolls, fulfillment levels.
 3. Thu/Sat: in-game screenshots or numbers to validate the briefs.
 
@@ -113,5 +150,7 @@ Marshal/Chancellor changes; wholesale `game/` refresh.
 ## Risks
 - Structure was inferred from one multiplayer save; optional fields may differ in a normal save.
 - `good_balances` index mapping is still unverified.
-- Without the diaries, advisor *judgements* (as opposed to facts) would be guesses, so I'd ship
-  facts first and judgements only once confirmed.
+- Diaries are pre-release design statements and some numbers were explicitly non-final; where they
+  conflict with the save/game files, the files win. Facts ship first, judgement thresholds only once confirmed.
+- Diary coverage gaps: Republics (S&S #4), Adventurers, Puppets pp. 6-10, and the opening of "Trade in
+  Practice" (monthly loop steps 1-3) are unread; the trade-balance formula is therefore unconfirmed.

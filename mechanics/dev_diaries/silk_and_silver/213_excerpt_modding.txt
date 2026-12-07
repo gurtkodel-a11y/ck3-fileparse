@@ -1,0 +1,584 @@
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+Greetings! I’m NGAndersson, Code Owner on Silk & Silver, and I’m here to talk a bit about modding!
+Trade
+Trade is the largest new system in Silk and Silver, and nearly all of it is data. Goods, categories, toll levels and
+trade tasks are databases you can add to from your own files.
+A trade good is only a few lines. Here is an example:
+Code:
+trade_good_silk = {
+base_price = 0.32
+is_basic = yes
+origin = { 9215 2200 } # eastern map edge
+}
+base_price feeds the buy and sell prices. is_basic = yes marks the everyday goods that distribution
+routes carry automatically. origin is an optional map position the good conceptually comes from, which
+prevents entrepot-to-entrepot trading towards that origin point. This is added so that we more reliably can
+direct goods from the east to move towards more western markets.
+Where a good can be produced is set per county in common/trade/county_potential_trade_goods :
+Code:
+trade_good_silk = { counties = { c_shimosa c_yangju c_jiangning ... } }
+Categories & Expertise
+Goods are grouped into categories. A category with need = yes is something buildings can demand. Give it
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+levels as well and it becomes an expertise track that titles level up by trading in it.
+Code:
+trade_category_luxury_items = {
+need = yes
+color = { 0.60 0.5 0.83 1 }
+trade_goods = {
+trade_good_ceramics
+trade_good_glass
+trade_good_jewelry
+trade_good_lacquerware
+trade_good_silk
+}
+per_level_interval = {
+trade_category_luxury_items_sell_price_mult = 0.0002
+}
+milestone_interval = {
+every_level = 10
+domicile_monthly_prestige_add = 0.06
+}
+levels = { ... }
+}
+Production & Prices Are Just Modifiers
+There is no separate production system to learn. The game generates a bunch of different modifiers for
+every good and category, and production and prices come from wherever you put them:
+<good>_production_add , <good>_production_mult and <good>_production_flat
+<good>_buy_price_add , <good>_buy_price_mult , <good>_sell_price_add and
+<good>_sell_price_mult
+the same set for each category, such as trade_category_luxury_items_sell_price_mult
+A silk plantation, for example, is an ordinary building with a production modifier:
+Code:
+minor_silk_plantation_1 = {
+can_construct_potential = {
+county = { has_potential_for_trade_good = trade_good_type:trade_good_silk }
+}
+province_modifier = {
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+trade_good_silk_production_add = minor_silk_output_1
+}
+}
+You can put these modifiers in many places, for example terrain can affect prices. E.g. Plains carry
+trade_good_grain_buy_price_mult , so grain is cheaper to buy where it’s typically grown.
+Needs
+Buildings consume goods through trade_good_need . A need names a specific good or category and an
+amount, and grants its modifiers while it is met:
+Code:
+trade_good_need = {
+trade_good_category = trade_category_alcohol
+amount = basic_resource_need
+can_be_filled_multiple_times = 2
+not_rite_parameter = alcohol_forbidden
+modifiers = {
+province_modifier = {
+monthly_commerce_tax = normal_market_building_tax_tier_1
+}
+}
+}
+not_rite_parameter means faiths that forbid alcohol simply don't have this need. (No, you can't sell wine to
+them. Not even a little.)
+Every de jure duchy has one market, at the barony its market_capital names. York's, for example, is
+market_capital = b_pockington .
+Toll levels live in common/trade/trade_market_toll_levels . Each one sets route_owner_toll_rate ,
+market_owner_toll_rate and an ai_market_owner_desire script value. A level's position in the database is
+its tier, so one added in a new file becomes the highest.
+Scripting With Trade
+There are new scopes for trade_market , trade_route and trade_monopoly , plus database scopes for
+trade_good_type and trade_good_category . Markets, routes and monopolies can hold variables, and
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...       https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+markets and routes take timed modifiers.
+Code:
+barony.trade_market = {
+random_trade_good_with_surplus = { save_scope_as = trade_good }
+add_trade_good_price_modifier = {
+type = buy_add
+trade_good_type = scope:trade_good
+value = 0.01
+years = 5
+}
+every_character_in_market = { ... }
+}
+There’s also plenty of on_actions related to trade:
+On_action                              Root                           Saved scopes
+on_trade_route_created                             route owner         trade_route , trader
+trade_route , trader ,
+on_trade_route_edited                              route owner
+primary_good_changed
+on_trade_route_destroyed                           the route           destroyer
+on_trader_assigned                                 the trader
+on_trade_good_category_level_up /
+the title           trade_good_category_type
+_down
+the
+on_trade_monopoly_invalidated
+monopoly
+on_market_changed_toll_level                       the market          new_toll_level , old_toll_level
+new_toll_level , old_toll_level ,
+on_toll_exception_changed / _ended                 the market
+character
+Adding Your Own Trade Good
+1. Define the good in common/trade/trade_good_types .
+2. List the counties that can produce it in common/trade/county_potential_trade_goods .
+3. Add its four price static modifiers: <good>_buy_price_add_modifier ,
+<good>_buy_price_mult_modifier , <good>_sell_price_add_modifier and
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+<good>_sell_price_mult_modifier . Price effects look these up, so every good needs them. Copy
+silk's from common/modifiers/trade_good_price_modifiers.txt for simplicity.
+4. Put it in a need category.
+5. Give something production, such as a building with has_potential_for_trade_good and
+<good>_production_add .
+6. Make a building that needs your new trade good (or whatever category you put it in).
+7. Spice it up with some art: gfx/interface/icons/trade/trade_goods/<good>.dds and
+<good>_small.dds
+8. Add localization for <good> , <good>_desc and its generated modifiers.
+Et voilà! You can now trade Fables, Weapons, Toilet Paper, or whatever else you might want to add.
+Holdings & Economy Changes
+A holding is no longer a flat list of buildings. Holdings are built from districts, and buildings live inside
+districts. This will most likely break existing building mods (see Updating your mod below), but it gives you a
+lot more room to work with.
+Every district has a primary building chain (which is automatically built along with the district), and a list of
+buildings that can go in the other slots in the district.
+Holdings, Districts & Buildings
+A holding type now names a primary district and the districts that can go in its regular slots:
+Code:
+castle_holding = {
+primary_district = castle_holding_district
+Code:
+districts = {
+manor_houses_district
+religious_community_district
+market_district
+guild_district
+port_district
+...
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+}
+}
+Districts are a new database in common/districts . Each one has a primary building and a list of the
+buildings that can go inside it:
+Code:
+siege_works_district = {
+primary_building = pb_siege_works_01
+Code:
+background = {
+reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds"
+}
+Code:
+can_be_replaced = yes
+unlocked_by = military_district
+Code:
+can_construct_showing_failures_only = {
+culture = { has_innovation = innovation_catapult }
+}
+Code:
+buildings = {
+workers_camps_1
+munitions_depot_1
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+repair_yards_1
+war_engine_works_1
+...
+}
+}
+The new building_slots_for_host_district modifier adds to how many building slots a district has.
+Buildings can also require a district level in order to be built:
+Code:
+guild_butchery_2 = {
+construction_time = standard_construction_time
+district_level_requirement = 2
+...
+}
+Slot Types
+Every district has a type : regular , holding , duchy_capital , special , great_district , resource ,
+trade_post or entrepot .
+Regular slots. Each barony has one by default ( BARONY_DISTRICT_SLOTS and COUNTY_DISTRICT_SLOTS
+in the defines), plus whatever the new district_slot_add modifier gives.
+Duchy capital, resource and trade post slots are offered automatically.
+Special, great and entrepot slots are set per province, in history or with effects such as
+add_special_district_slot .
+Here is a duchy capital district, gated to Celestial governments:
+Code:
+governance_district = {
+primary_building = governance_district_01
+type = duchy_capital
+can_be_replaced = yes
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+Code:
+is_enabled = {
+scope:holder = { government_has_flag = government_is_celestial }
+can_have_duchy_capital_building_trigger = yes
+}
+Code:
+buildings = {
+examination_hall_01
+celestial_great_barracks_01
+state_granary_01
+...
+}
+}
+Province History
+Province history places districts with a districts block:
+Code:
+867.1.1 = {
+special_district_slot = holy_site_great_mosque_of_cordoba_01_district
+districts = {
+district = {
+type = grain_district
+level = 2
+}
+district = {
+type = walls_district
+level = 1
+buildings = {
+city_watch_1
+}
+}
+}
+}
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+Scripting Districts & Buildings
+Districts and individual buildings are now scopes!
+Links from a province: holding_district , special_district , great_district ,
+resource_district , duchy_capital_district , trade_post_district and entrepot_district .
+Links from a district or building: district_type , district_province , district_owning_title ,
+building_type and building_district .
+Lists: built_regular_district , built_buildings and district_building , each with the usual
+any_ , every_ , random_ and ordered_ forms.
+Triggers: province_has_district , county_has_district , has_free_district_slot ,
+num_districts , and has_free_building_slot and free_building_slots in district scope.
+Effects: add_regular_district , remove_district , upgrade_this_building ,
+downgrade_this_building , remove_this_building , build_or_upgrade_random_district_building
+and set_as_duchy_capital = yes .
+Removing premium slots: remove_special_district_slot , remove_great_district_slot and
+remove_entrepot_district_slot , all = yes .
+For example, this trigger looks for a villages, market or port district with room for another building:
+Code:
+any_built_regular_district = {
+OR = {
+district_type = district_type:villages_district
+district_type = district_type:market_district
+district_type = district_type:port_district
+}
+free_building_slots > 0
+}
+Roads
+All roads lead to Rome. Unless you mod them to lead to Stockholm!
+Both the flavorful trade caravans and planned Trade Routes travel along them, and roads climb from tier 0 to
+tier 5 over time as trade passes through.
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+Defining Roads
+Roads live in common/roads/road_types . A road has a starting tier and an ordered list of provinces, and both
+ends must be market capitals:
+Code:
+albi_to_toulouse_road = {
+tier = 1
+provinces = {
+2015 #MONTPELLIER
+2218 #CEVENNES
+2219 #LODEVE
+2215 #ALBI
+2214 #TOULOUSE
+}
+}
+Sea roads are the same, with spline_asset_id = 1 and sea zones in between:
+Code:
+bal_solbin_to_myeongju_sea_road = {
+tier = 0
+spline_asset_id = 1
+provinces = {
+11913 #EMAN_HUAZHOU
+12583 #SEA_JAPAN_BASIN
+12584 #SEA_JAPAN_BASIN
+12585 #SEA_JAPAN_BASIN
+9858 #GORYEO_DONGGYE_MYEONGJU
+}
+}
+Tiers & Road Modifiers
+A road gains tiers over time as trade routes use it, and drops a tier after 24 months with no traffic. The time
+and number of required trade routes per tier are set in NRoad defines.
+What each tier gives is set in common/roads/road_modifiers . Each tier can provide many things. Well, five
+things, and only to land roads:
+modifier for the road itself
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+province_modifier for the provinces it passes through
+trade_route_modifier for trade routes that follow it
+travel_modifier for characters travelling along it
+character_modifier for armies moving along it (only movement_speed do anything here)
+Code:
+road_modifiers_default = {
+tier_3 = {
+province_modifier = {
+monthly_commerce_tax = 0.3
+travel_danger = -6
+province_size_baseline_add = 10
+}
+trade_route_modifier = {
+trade_route_length_mult = 0.15
+}
+travel_modifier = { travel_speed_mult = 0.15 }
+character_modifier = { movement_speed = 0.15 }
+}
+}
+road_modifiers_default covers every road by default, and the game needs it to exist. But if you want, you
+could also give specific roads their own bonuses, add a new entry with type = { your_road_key ... } and
+those road keys will use this set of modifiers instead. A province only gets the modifiers of the highest-tier
+road through it.
+Scripting With Roads
+Roads are also scopes, with some neat script additions;
+Lists: road_province (from a road), road_on_route (from a trade route) and road_in_province
+(from a province), with the usual any_ , every_ , random_ and ordered_ forms
+Trigger and effect: road_tier and set_road_tier
+Timed modifiers: add_road_modifier , remove_road_modifier , has_road_modifier and friends
+Example:
+Code:
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+every_road_in_province = {
+limit = { road_tier < 3 }
+set_road_tier = 3
+}
+There are also two new modifiers for armies, province_movement_speed and county_movement_speed . They
+speed up any land army in that province or county, road or no road.
+How roads look
+The look of a road comes from gfx/map/spline_network/spline_styles , picked by the terrain it passes
+through:
+Code:
+dirtroad_sand = {
+id = 2
+terrain_types = { desert desert_mountains oasis }
+spline = { ... }
+effect = {
+shaderfile = "gfx/FX/spline_network_shaders/road_mulpass.shader"
+texture_set = {
+texture = { file = "gfx/map/spline_network/variants/road_sand_diffuse.dds" }
+...
+}
+}
+connections = none
+}
+A new style file is purely additive. Its textures must use the same format as the default dirt road's, styles
+listed by terrain need connections = none , and ids should stay compact. Width per tier comes from the
+ROAD_TIER_WIDTH graphics define, and tier 0 roads are not drawn at all.
+The flavorful caravans and ships that move along roads are defined in gfx/map/spline_network/
+trade_route_entities :
+Code:
+trade_caravan_basic = {
+valid_spline_types = { "dirtroad" }
+speed = 0.6
+max_count = 50
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+possible = {
+always = yes
+}
+tags = {
+chinese = {
+trigger = {
+culture = { has_clothing_gfx = chinese_clothing_gfx }
+}
+}
+...
+}
+...
+}
+possible is checked against the route's owner.
+Roads on your own map
+If you make map mods or total conversions, this part is for you.
+Road data is never generated automatically. You need to write road_types yourself, with both ends
+on your market capitals. Without roads, trade routes can't connect markets.
+Generating shapes. Start the game with -debug_mode and run SplineNetwork.AppendAssets in the
+console; editing a road_types file while the game runs does the same. It generates the missing
+shapes and saves the whole network to your Documents folder.
+Move that file into your mod at the same path (don't leave a copy behind). Because while it's
+there it will override the game's spline network, even after updates.
+For a total conversion, run SplineNetwork.ClearAssets confirm first, so you don't keep base-
+game shapes for province IDs your map reuses.
+Hand-tuning. To adjust shapes, start the game with -mapeditor, tweak the roads with the spline tools
+and save. That writes a new spline_network.splnet you can bundle with your mod.
+One file per map. The .splnet is a single binary file, so two map mods can't merge theirs.
+Road shapes are generated automatically. The shape of each road segment comes from gfx/map/
+spline_network/spline_network.splnet . When you run the map editor, with tweaked roads, it
+should save you a new spline_network.splnet file which you can bundle with your mod.
+Baking and hand-tuning. Start the game with -debug_mode and run SplineNetwork.AppendAssets
+in the console. It writes a new .splnet to your user directory, which you then move into your mod.
+For a total conversion, run SplineNetwork.ClearAssets confirm first so your roads don't start from
+vanilla's positions.
+Some Other Small Things
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+not_parameter on culture and rite modifiers. Traits, court positions and lifestyle perks could already give a
+modifier when a culture or rite has a parameter. Now they can also give one when it doesn't:
+Code:
+culture_modifier = {
+diplomacy = 5
+not_parameter = can_blind_prisoners
+}
+AI frequency per government. Character interactions can now set a different AI frequency for one
+government type, instead of you duplicating the interaction:
+Code:
+ai_frequency_by_tier_government_override = {
+government = merchant_government
+barony = 0
+county = 36
+duchy = 0
+kingdom = 0
+empire = 0
+hegemony = 0
+}
+Region modifiers. Geographical regions can now carry a province_modifier , applied to every province in
+the region, and a county_modifier , applied to every county whose capital is in it:
+Code:
+province_modifier = {
+supply_limit = 500
+}
+county_modifier = {
+popular_opinion_add = 50
+}
+Betrothals in character history. No more effect = { } blocks for this. History now has create_betrothal ,
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+create_betrothal_matrilineal and break_betrothal , and they are checked at load:
+Code:
+1178.1.1 = {
+create_betrothal = 212044
+}
+Rival situation groups. A situation participant group can name its opposite and an opinion penalty between
+them. The new is_in_opposite_participant_group trigger checks it:
+Code:
+opposite_participant_group = {
+guelph_member guelph_leader
+}
+opposite_participant_group_opinion = -30
+House aspirations that level themselves. With automatic_levels = yes , an aspiration moves up and down
+on its own as requirements are met or lost, and costs nothing to upgrade.
+Title-based confederations. confederation_base replaces house_based_confederation and can now be
+character , house or title . Trade leagues use titles, so their members are titles rather than characters:
+Code:
+trade_league = {
+diplomatic_icon_frame_index = 6
+confederation_base = title
+...
+}
+Ready-made decision pickers. By God Alone's dynamic decision options now have four more widgets:
+decision_view_widget_select_building , _trade_market , _trade_route and _trade_good_category . A
+decision can ask the player to pick one of these without any new GUI.
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+Updating your mod
+Silk and Silver pretty much entirely reworks the economy your mod is built on, so expect some breakage.
+Here’s some hopefully helpful information regarding things that were renamed or otherwise changed.
+Development is now prosperity
+Old                                                        New
+development_level , development_rate ,                      prosperity_level , prosperity_rate ,
+development_towards_level_increase                          prosperity_towards_level_increase
+change_development_level ,                                  change_prosperity_level ,
+change_development_progress                                 change_prosperity_progress
+development_growth , development_decline                    prosperity_growth , prosperity_decline (and
+modifiers (and _factor )                                     _factor )
+<terrain or region>_development_growth                      <terrain or region>_prosperity_growth
+Government affected_by_development                           affected_by_prosperity
+Region generate_modifiers                                    generate_prosperity_modifiers
+Map mode county_development                                  county_prosperity
+County opinion is now popular opinion
+Old                                                        New
+county_opinion , county_holder_opinion                popular_opinion , base_popular_opinion
+*county_opinion* modifiers                            *popular_opinion* modifiers
+Removed. Control now moves toward a baseline: use
+monthly_county_control_growth and
+county_control_baseline , control_baseline_add and
+_decline , as triggers and modifiers
+monthly_control_change
+Tax is split into categories
+There are now eleven tax categories: generic, agricultural, mining, religious, urban, artisan, maritime, tribal,
+civic, woodland and commerce. Each has a province monthly_<category>_tax , a holding
+<category>_tax_mult and a character monthly_<category>_income .
+Old                                                        New
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+all_tax_mult , or generic_tax_mult for the generic category
+tax_mult
+only
+tax_per_piety_level                           generic_tax_per_piety_level
+monthly_income as a province
+monthly_generic_tax , or another category
+modifier
+monthly_income as a province trigger          total_monthly_tax_income
+Buildings now live in districts
+If your mod adds or edits buildings, this is the big one.
+Holdings. primary_building and buildings are replaced by primary_district and districts .
+Building type is gone. A building gets its slot from the district that lists it. A special building now
+needs a small district around it with type = special , and rebuild_cost and can_rebuild move
+from great buildings to great districts.
+Localization. A building's name is now <key> instead of building_<key> , and its description is
+<key>_desc instead of building_<key>_desc .
+Scope. add_building , remove_building and the other building effects now run in district scope
+instead of province scope.
+Old                                                       New
+add_special_building ,
+add_special_district , add_special_district_slot
+add_special_building_slot
+add_great_building , set_great_building
+add_great_district , set_great_district (and _slot )
+(and _slot )
+ruin_great_building ,
+ruin_great_district , rebuild_great_district
+rebuild_great_building
+has_special_building , has_great_building             has_special_district , has_great_district (and
+(and _slot )                                           _slot )
+has_ruined_great_building                             has_ruined_great_district
+has_ongoing_holding_construction or
+has_ongoing_construction
+has_ongoing_trade_post_construction
+has_free_district_slot . has_free_building_slot now
+has_free_building_slot in province scope
+runs in district scope
+special_building_province list                        special_district_province
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+on_great_building_rebuilt                             on_great_district_rebuilt
+History special_building_slot                          special_district_slot
+History buildings , special_building ,
+districts = { district = { ... } }
+duchy_capital_building
+Other renames
+Old                                                       New
+Trigger house_power                                 house_power_score
+Confederation
+confederation_base
+house_based_confederation
+Government
+title_maa_setup , which no longer has a default
+administrative_title_maa_setup
+Scripted rule
+approves_of_law_change
+approves_of_succession_law_change
+Now built into the code for performance reasons. Your script
+Scripted trigger is_governor , script value
+can still use them, but mods that redefined them should use
+governor_efficiency
+the new governor_efficiency_* modifiers instead
+Update from the UGCx Team
+Hello again, I'm the UGC Engineer, CrimsonKepler, with an update on modding improvements unrelated to
+Silk & Silver's new mechanics. We've continued the work on modding improvements in the UGCx team,
+working closely with the Creator Program, and in the time between the release of By God Alone and now,
+we've implemented some long suggested improvements, all of which are coming in the free update
+accompanying Silk & Silver.
+Many triggers and effects that previously only worked with hardcoded values have been updated to be able
+to also take scopes. The effects for creating a dynamic title with a domicile (the 3 specific ones
+create_nomad_title , create_adventurer_title , give_noble_family_title and the general one
+create_domicile_title ) can now take a government type scope. The aptitude compare trigger on
+characters now takes a court position type scope, so no more need to loop through all types to find the one
+that matches a saved scope. start_war , ai_start_best_war and has_cb_on have been updated to work
+with scoped CBs. In addition to the listed examples and some other effects and triggers now being able to
+take scopes, scopes themselves have been expanded to include men at arms type as a new scopable type, to
+"Silk & Silver" Dev Diary #9 - 3D Art, Music, & Modding | Paradox In...   https://forum.paradoxplaza.com/forum/developer-diary/silk-silver-dev-d...
+allow effects like spawn_army and create_maa_regiment to be used without hardcoding a type.
+The new roads mechanic naturally brings with it movement speed modifiers for roads as explained above.
+But we’ve also added new modifier types, province_movement_speed and county_movement_speed , to allow
+mods to make things that aren’t roads, like buildings and timed modifiers, also modify movement speed in a
+barony or whole county. On the topic of modifiers, we’ve also added the ability to display and compare the
+summed value for any modifier type on any character, with the modifier_value compare trigger and
+GetModiferValue data function for the GUI. So mods will now be able to mess around with modifiers to a
+greater extent than vanilla does anywhere.
+But the largest improvement is probably the addition of Variable Maps, a feature first made for EU5 and then
+backported to Victoria 3. We’ve now done the work to make it work on CK3 as well, despite the game’s older
+engine version. It lets you save and use maps of key-value pairs on scopes (or globally), allowing for data
+that models more complex relations than simple variables and lists can to be written and read. The Tinto
+Talks that originally introduced this feature for Europa Universalis V explains it in further detail.
+We’ve made more changes in varied areas of the game to improve them for modding, but to not make this
+dev diary any longer than it already is, I’ll let those remain a mystery until you all get your hands on the
+changelog.
