@@ -84,6 +84,14 @@ class Council:
             self._reports["terrain"] = TerrainEvaluator(self.gs, self.char_id).report()
         return self._reports["terrain"]
 
+    @property
+    def economy_report(self):
+        """EconomyReport — built once, used by Steward (1.21+ trade/economy facts)."""
+        if "economy" not in self._reports:
+            from ck3.evaluators.economy import EconomyEvaluator
+            self._reports["economy"] = EconomyEvaluator(self.gs, self.char_id).report()
+        return self._reports["economy"]
+
     # ── Advisor access ────────────────────────────────────────────────────── #
 
     @property
