@@ -34,6 +34,7 @@ def _contract_label(contract_group: str) -> str:
         "tribal_vassal":   "Tribal vassals",
         "clan_vassal":     "Clan vassals",
         "republic_vassal": "Republic vassals",
+        "tributary_merchant": "Merchant tributaries (companies)",
     }.get(contract_group, contract_group.replace("_", " ").title())
 
 
@@ -76,6 +77,27 @@ def _title_place_name(key: str, title: dict | None) -> str:
     return name.replace("_", " ").title()
 
 
+# 1.21 title types whose "realm" is a named organisation, not a territorial
+# title: render the name alone ("the Jaradaid Company"), never "Count of ...".
+_ORG_TITLE_TYPES = frozenset({
+    "title_type_merchant_family",
+    "title_type_mercenary_company",
+    "title_type_noble_family",
+    "title_type_landless_adventurer",
+})
+
+
+def org_title_label(title: dict | None) -> str:
+    """Name of a company/family-style title ("Jaradaid Company"), or '' for
+    ordinary territorial titles or records without name data."""
+    if not isinstance(title, dict) or title.get("type") not in _ORG_TITLE_TYPES:
+        return ""
+    nd = title.get("title_name_data")
+    if not isinstance(nd, dict) or not isinstance(nd.get("name"), str) or not nd["name"]:
+        return ""
+    return f"{nd.get('article', '') or ''}{decode_name(nd['name'])}"
+
+
 def title_place(key: str, title: dict | None = None) -> str:
     """Return the place name for a title key.
 
@@ -111,6 +133,9 @@ def title_full_label(key: str, title: dict | None = None, female: bool = False) 
     """
     if not key:
         return "(no title)"
+    org = org_title_label(title)
+    if org:
+        return org
     tier = key[0]
     labels = _TIER_LABEL_F if female else _TIER_LABEL
     label = labels.get(tier, "Lady" if female else "Lord")
