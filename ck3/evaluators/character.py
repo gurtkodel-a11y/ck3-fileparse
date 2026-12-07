@@ -559,7 +559,7 @@ def character_profile(gs: GameState, char_id: int) -> CharacterProfile:
 
     # ── Faith & culture ──────────────────────────────────────────────────── #
     def _resolve_faith(c: dict) -> str:
-        fid = c.get("faith", "")
+        fid = gs.char_faith_id(c)
         if not fid:
             return ""
         rec = gs.faith(str(fid)) or {}
@@ -868,7 +868,7 @@ def character_profile(gs: GameState, char_id: int) -> CharacterProfile:
             raw_head = dh.get("head_of_house")
             dynasty_head_id = int(raw_head) if raw_head is not None else None
 
-    faith_id = char.get("faith")
+    faith_id = gs.char_faith_id(char)
     if not faith_id:
         # Unlanded characters often have no stored faith; fall back to house head
         hid = char.get("dynasty_house")
@@ -877,7 +877,7 @@ def character_profile(gs: GameState, char_id: int) -> CharacterProfile:
             _hhead = _dh.get("head_of_house")
             if _hhead:
                 _hc = gs.character(_hhead) or {}
-                faith_id = _hc.get("faith")
+                faith_id = gs.char_faith_id(_hc)
     if faith_id:
         frec = gs.faith(str(faith_id)) or {}
         head_title_id = frec.get("religious_head")

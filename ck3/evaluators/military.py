@@ -423,10 +423,10 @@ class MilitaryEvaluator:
             levy_cap   = int(ld.get("levy", 0) or 0)
             total_max  = int(ld.get("strength", 0) or 0)
             current    = int(ld.get("current_strength", 0) or 0)
-            power      = int(ld.get("power", 0) or 0)
+            power      = int(ld.get("max_power") or ld.get("power", 0) or 0)
             maa_cap    = max(0, total_max - levy_cap)
 
-            faith_id  = str(char.get("faith", ""))
+            faith_id  = gs.char_faith_id(char)
             faith_data = gs.faith(faith_id) or {}
             faith_tag  = faith_data.get("tag", faith_id)
 
@@ -459,7 +459,10 @@ class MilitaryEvaluator:
         levy_cap = ld.get("levy", 0) or 0
         max_str  = ld.get("strength", 0) or 0
         maa_cap  = max(0, max_str - levy_cap)
-        power    = ld.get("power", 0) or 0
+        # `power` tracks currently-raised strength (1.21+: it collapses when
+        # levies are unraised); `max_power` is the full-mobilisation figure that
+        # is comparable to `strength`.  Older saves lack max_power.
+        power    = ld.get("max_power") or ld.get("power", 0) or 0
 
         # Sum current troops from active army units owned by the player.
         # landed_data.current_strength reflects max available capacity, not

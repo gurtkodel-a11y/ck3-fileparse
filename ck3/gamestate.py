@@ -49,8 +49,15 @@ class GameState:
         self.active_wars: dict   = _wars_root.get("active_wars", {})
 
         _rel_root                = raw.get("religion", {})
-        self.faiths: dict        = _rel_root.get("faiths", {})
+        # Older saves: religion.faiths.  1.21+ (By God Alone): top-level
+        # faiths.database, plus rites.database (character.rite -> rite.faith).
+        _faiths = _rel_root.get("faiths")
+        if not isinstance(_faiths, dict) or not _faiths:
+            _faiths = raw.get("faiths", {}).get("database", {})
+        self.faiths: dict        = _faiths if isinstance(_faiths, dict) else {}
         self.religions: dict     = _rel_root.get("religions", {})
+        _rites = raw.get("rites", {}).get("database", {})
+        self.rites: dict         = _rites if isinstance(_rites, dict) else {}
 
         _cult_root               = raw.get("culture_manager", {})
         self.cultures: dict      = _cult_root.get("cultures", {})
@@ -146,6 +153,29 @@ class GameState:
 
     def trait_names(self, trait_ids: list[int]) -> list[str]:
         return [self.trait_name(t) for t in trait_ids]
+
+    def char_faith_id(self, char: dict | None) -> str:
+        """Faith id for a character record, '' if unknown.
+
+        Old saves store ``faith`` directly on the character; 1.21+ stores a
+        ``rite`` id instead, which points to ``rites.database[rite].faith``.
+        """
+        if not char:
+            return ""
+        fid = char.get("faith")
+        if fid not in (None, ""):
+            return str(fid)
+        rite = char.get("rite")
+        if rite is not None:
+            rec = self.rites.get(str(rite))
+            if isinstance(rec, dict) and rec.get("faith") is not None:
+                return str(rec["faith"])
+        return ""
+
+    @property
+    def raw(self) -> dict:
+        """The parsed top-level save dict (read-only alias of ``_raw``)."""
+        return self._raw
 
     def faith(self, faith_id: int | str) -> dict | None:
         return self.faiths.get(str(faith_id))

@@ -172,12 +172,22 @@ class StewardAdvisor(BaseAdvisor):
         # ── Observations ─────────────────────────────────────────────────── #
         observations = []
 
-        if ds.avg_development < 10:
+        prosperity = getattr(ter, "uses_prosperity", False)
+        if prosperity:
+            # 1.21+: county development no longer exists; prosperity is a
+            # different, much smaller scale, so the old 10/14/15 thresholds
+            # don't apply.  Report it without judging it.
+            observations.append(
+                f"This save uses county prosperity instead of development "
+                f"(domain avg {ds.avg_development:.1f}); development-based "
+                "targets are not applied."
+            )
+        elif ds.avg_development < 10:
             observations.append(
                 f"Domain development is low (avg {ds.avg_development:.1f}). "
                 "Prioritise development investment before expanding."
             )
-        elif ds.avg_development >= 14:
+        elif ds.avg_development >= 14:  # (not reached in prosperity mode)
             observations.append(
                 f"Domain is well-developed (avg {ds.avg_development:.1f}). "
                 "Focus shifts toward building breadth and specialist structures."
@@ -222,7 +232,7 @@ class StewardAdvisor(BaseAdvisor):
                 "Assign marshal; consider holding local court.",
             ))
 
-        under_target = [h for h in holdings if h.development < _DEV_TARGET]
+        under_target = [] if prosperity else [h for h in holdings if h.development < _DEV_TARGET]
         if under_target:
             focus = min(under_target, key=lambda h: h.development)
             priorities.append(Priority(

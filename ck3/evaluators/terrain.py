@@ -127,6 +127,9 @@ class TerrainReport:
     domain_holdings: list[HoldingProfile]
     domain_summary: DomainSummary
     vassal_profiles: list[VassalProfile]
+    # True for 1.21+ saves where county `development` was replaced by
+    # `prosperity`; the "development" numbers then hold prosperity values.
+    uses_prosperity: bool = False
 
     def summary(self) -> str:
         lines = [
@@ -145,7 +148,8 @@ class TerrainReport:
         lines += [
             "\n--- Domain Overview ---",
             f"  Holdings:        {ds.total_holdings}  ({type_str})",
-            f"  Development:     {ds.total_development} total  ({ds.avg_development:.1f} avg per holding)",
+            f"  {('Prosperity' if self.uses_prosperity else 'Development') + ':':<17}"
+            f"{ds.total_development} total  ({ds.avg_development:.1f} avg per holding)",
             f"  Terrain:         {terrain_str}",
         ]
         if ds.low_control:
@@ -234,6 +238,24 @@ class TerrainReport:
         return None
 
 
+def _district_building_category(btype: str) -> str | None:
+    """Heuristic category for 1.21+ district buildings absent from game/ data.
+
+    The repo's game/common/buildings predates districts, so names such as
+    ``grain_resource_building_1`` or ``pb_entrepot_01`` have no definition.
+    Refreshing game/ from the install makes this fallback unnecessary.
+    """
+    if btype.startswith(("grain_", "minor_grazing", "grazing_")):
+        return "agriculture"
+    if btype.startswith(("pb_entrepot", "entrepot_")):
+        return "commerce"
+    if btype.startswith("pb_tribal"):
+        return "tribal"
+    if "_resource_building" in btype:
+        return "resource"
+    return None
+
+
 # --------------------------------------------------------------------------- #
 # Evaluator
 # --------------------------------------------------------------------------- #
@@ -271,6 +293,10 @@ class TerrainEvaluator:
             domain_holdings=domain_holdings,
             domain_summary=domain_summary,
             vassal_profiles=vassal_profiles,
+            uses_prosperity=bool(self._county_data) and not any(
+                "development" in c for c in list(self._county_data.values())[:50]
+                if isinstance(c, dict)
+            ),
         )
 
     def vassal_holdings(self, vassal_id: int) -> list[HoldingProfile]:
@@ -311,6 +337,33 @@ class TerrainEvaluator:
         if not isinstance(holding, dict):
             return []
         result = []
+
+        # 1.21+ (Roads to Power): holdings carry *districts* rather than a flat
+        # buildings list.  holding -> district ids -> districts.database[id].buildings
+        # -> buildings.database[id].type.  4294967295 is the "empty slot" sentinel.
+        raw = self.gs._raw
+        districts_db = raw.get("districts", {}).get("database", {})
+        buildings_db = raw.get("buildings", {}).get("database", {})
+        if districts_db and buildings_db:
+            district_ids = list(_ensure_list(holding.get("districts", [])))
+            for k in ("holding_district", "resource_district", "entrepot_district"):
+                if holding.get(k) is not None:
+                    district_ids.append(holding[k])
+            seen_d = set()
+            for did in district_ids:
+                if did == 4294967295 or did in seen_d:
+                    continue
+                seen_d.add(did)
+                district = districts_db.get(str(did))
+                if not isinstance(district, dict):
+                    continue
+                for bid in _ensure_list(district.get("buildings", [])):
+                    if bid == 4294967295:
+                        continue
+                    b = buildings_db.get(str(bid))
+                    if isinstance(b, dict) and b.get("type"):
+                        result.append(b["type"])
+
         for slot in _ensure_list(holding.get("buildings", [])):
             if isinstance(slot, dict):
                 btype = slot.get("type")
@@ -329,7 +382,7 @@ class TerrainEvaluator:
         cat_map = load_building_categories()
         cats: dict[str, int] = {}
         for btype in buildings:
-            cat = cat_map.get(btype)
+            cat = cat_map.get(btype) or _district_building_category(btype)
             if cat:
                 cats[cat] = cats.get(cat, 0) + 1
         return cats
@@ -398,11 +451,22 @@ class TerrainEvaluator:
         barony_name = decode_name(raw_barony_name) if raw_barony_name else title_place(barony_key)
         # County title record requires a key-lookup (O(n)); key-stripping is fine here.
         county_name = title_place(county_key)
+        _ctitle = gs.title_by_key(county_key) if county_key else None
+        if isinstance(_ctitle, dict):
+            _cn = (_ctitle.get("title_name_data") or {}).get("name")
+            if _cn:
+                county_name = decode_name(_cn)
 
         # County data
         county = self._county_data.get(county_key, {})
-        development = int(county.get("development", 0))
-        dev_progress = float(county.get("development_progress", 0))
+        # 1.21+ replaced county `development` with `prosperity`; use it when
+        # the older field is absent so the column isn't silently all zeros.
+        if "development" in county:
+            development = int(county.get("development", 0))
+        else:
+            development = int(county.get("prosperity", 0))
+        dev_progress = float(county.get("development_progress",
+                                        county.get("prosperity_progress", 0)))
         control = float(county.get("county_control", 100))
 
         return HoldingProfile(

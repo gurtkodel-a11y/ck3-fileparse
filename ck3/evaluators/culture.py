@@ -355,7 +355,7 @@ class CultureEvaluator:
         )
 
         # ── Faith / Religion ─────────────────────────────────────────────── #
-        own_faith_id = str(char.get("faith", ""))
+        own_faith_id = gs.char_faith_id(char)
         own_faith = gs.faith(own_faith_id) or {}
         own_faith_tag = own_faith.get("tag", own_faith_id)
         own_faith_fervor = own_faith.get("fervor", 0.0)
@@ -575,7 +575,7 @@ class CultureEvaluator:
             char = gs.character(holder_id)
             if not char:
                 continue
-            faith_id = str(char.get("faith", ""))
+            faith_id = gs.char_faith_id(char)
             if not faith_id:
                 continue
 
@@ -725,7 +725,7 @@ class CultureEvaluator:
         for cid in char_ids:
             c = self.gs.character(cid)
             if c:
-                fid = str(c.get("faith", ""))
+                fid = self.gs.char_faith_id(c)
                 faith = self.gs.faith(fid)
                 if faith:
                     return faith.get("tag", fid)

@@ -191,7 +191,12 @@ class CouncilorAdvisor(BaseAdvisor):
                     "the religious landscape is in flux."
                 )
 
-        if not head_name:
+        # Faiths with the no_head doctrine (e.g. Ásatrú) deliberately have no
+        # religious head, so its absence isn't a problem to flag.
+        no_head_by_design = bool(
+            own_faith_profile and "doctrine_no_head" in own_faith_profile.doctrines
+        )
+        if not head_name and not no_head_by_design:
             observations.append(
                 "Your faith has no recognised religious head. "
                 "This reduces doctrinal authority and piety generation."
@@ -213,7 +218,7 @@ class CouncilorAdvisor(BaseAdvisor):
                 "Local pagans reduce religious cohesion and are valid crusade/holy-war targets.",
             ))
 
-        if not head_name and cul.own_religion_tag not in ("", "0"):
+        if not head_name and not no_head_by_design and cul.own_religion_tag not in ("", "0"):
             priorities.append(Priority(
                 "Seek recognition of a religious head for your faith.",
                 "low",
