@@ -67,6 +67,14 @@ When investigating a discrepancy against in-game behavior, check whether the
 underlying save field is new/changed for one of these DLCs before assuming the
 parser logic itself is wrong.
 
+**1.21 (Silk and Silver / By God Alone) status — code landed 2026-12-07, NOT yet validated against a
+real 1.21 save of the player's character** (only synthetic fixtures + the 1.21 reference samples):
+trade data layer, economy evaluator, Steward trade notes, faith evaluator, Councilor rite/tenet
+section, company-title labels (`org_title_label`), `faith_display()` (real faith names). Open
+`[check]` items: `good_balances` index→good mapping, SF tier thresholds, tax-type save fields,
+income/treasury field semantics, whether `game/` gets refreshed (reference snapshot used meanwhile).
+See `mechanics/ck3_1_21_changes.md` and `plans/2026-12-07_steward_councilor_week.md`.
+
 **Region/mechanic-specific deep dives live in `mechanics/`, not here** — load
 the relevant file only when a save actually uses that mechanic, rather than
 carrying the detail in this always-loaded file. Currently:
@@ -162,6 +170,12 @@ ck3/
                             RELIGION_FAMILY_LABELS
   maa_data.py               Static MaA type definitions loader: MaaDef, maa_class_label(),
                             load_maa_definitions() — reads game/common/men_at_arms_types/
+  trade_data.py             1.21 trade loader: goods (file-order index → `good_balances` ids, UNVERIFIED),
+                            categories (partial in the reference snapshot), trader tasks + aptitude
+                            estimator, toll labels.  Falls back to mechanics/ck3_1_21_reference/trade/
+                            until `game/common/trade/` exists.
+  religion_data.py          1.21 religion tables: spiritual-fulfillment tiers (Christian, from the dev
+                            diary — NOT yet checked against game files), tenet/doctrine labels
   trait_data.py             Static trait loader: _parse_traits() single-pass → categories +
                             skill bonuses; load_trait_categories(), load_trait_skill_bonuses(),
                             trait_category(key), trait_skill_bonus(key)
@@ -186,6 +200,15 @@ ck3/
                             size (titles sharing the same date + new holder). Epistemic
                             caveats baked in: conquest_claim identifies the claimant, not
                             necessarily the war leader; de jure cascades are not recorded.
+    economy.py              EconomyEvaluator   → EconomyReport (1.21+): finances, owned/commissioned trade
+                            routes, markets in the realm, monopolies, merchant (tributary) vassals,
+                            county control/prosperity/popular-opinion *levels*, building trade-good
+                            needs.  Facts only; unknown route modes/need statuses are surfaced, not
+                            dropped.  Income/treasury fields are shown raw (semantics unconfirmed).
+    faith.py                FaithEvaluator     → FaithReport (1.21+): ruler's rite vs faith, rite tenet
+                            statuses, personal/known tenets, spiritual fulfillment + tier, head of
+                            rite, holy orders of the rite, Court Chaplain "puppet ingredients".
+                            Divergence is NOT computed (not stored in the save).
     military.py             MilitaryEvaluator  → MilitaryReport
     culture.py              CultureEvaluator   → CultureReport
     relationships.py        RelationshipsEvaluator → RelationshipsReport
@@ -706,8 +729,8 @@ structured around the five CK3 council roles.
 |------|-------|-------------|-------|
 | Marshal | `MarshalAdvisor` | Military, Terrain | Power posture, threats, wars, knights, defensibility |
 | Chancellor | `ChancellorAdvisor` | Relationships, Military, Culture | Vassals, alliances, external relations, hooks, heritage affinities |
-| Steward | `StewardAdvisor` | Terrain | Domain dev, building gaps, control, vassal domain summary |
-| Councilor | `CouncilorAdvisor` | Culture | Faith fervor, nearby hostile/pagan faiths, holy wars |
+| Steward | `StewardAdvisor` | Terrain, Economy | Domain prosperity, building gaps, control, vassal summary, **trade/economy notes (routes, idle routes, tolls, needs, negative control)** |
+| Councilor | `CouncilorAdvisor` | Culture, Faith | Faith fervor, nearby hostile/pagan faiths, holy wars, **rite/tenets/spiritual fulfillment, head of rite, chaplain puppet** |
 | Spymaster | `SpymasterAdvisor` | Relationships | Hook inventory, enemies, crime opinions, factions |
 
 ### Output structure
@@ -741,7 +764,8 @@ python3 run_report.py sample-saves/extracted/<save>.txt --modules military
 python3 run_report.py sample-saves/extracted/<save>.txt 18269 --modules culture relationships
 ```
 
-Available modules: `military`, `culture`, `relationships`, `terrain` (default: all four).
+Available modules: `military`, `culture`, `relationships`, `terrain`, `economy`, `faith` (default: all).
+Tests: `python3 -m pytest tests -q` (synthetic 1.21-shaped fixtures; no save needed).
 Parse/load progress goes to stderr; report content to stdout.
 
 ```bash

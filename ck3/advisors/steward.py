@@ -49,6 +49,10 @@ class StewardBrief:
     observations: list[str]
     priorities: list[Priority]
 
+    # 1.21 economy/trade posture (empty on older saves)
+    trade_notes: list[str] = field(default_factory=list)
+    uses_prosperity: bool = False
+
     def summary(self) -> str:
         lines = [
             f"Steward's Brief — {self.char_name}  [{self.game_date}]",
@@ -65,7 +69,7 @@ class StewardBrief:
         lines += [
             "\n--- Domain Overview ---",
             f"  Holdings:    {self.total_holdings}  ({type_str})",
-            f"  Development: {self.total_dev} total  ({self.avg_dev:.1f} avg)",
+            f"  {'Prosperity:  ' if self.uses_prosperity else 'Development: '}{self.total_dev} total  ({self.avg_dev:.1f} avg)",
             f"  Terrain:     {terrain_str}",
         ]
 
@@ -79,8 +83,8 @@ class StewardBrief:
             )
 
         # ── Development highlights ─────────────────────────────────────────── #
-        lines.append("\n--- Development Priorities ---")
-        lines.append(f"  {'Holding':<28}  {'County':<20}  Dev  Terrain")
+        lines.append(f"\n--- {'Prosperity' if self.uses_prosperity else 'Development'} Priorities ---")
+        lines.append(f"  {'Holding':<28}  {'County':<20}  {'Prsp' if self.uses_prosperity else 'Dev '} Terrain")
         if self.lowest_dev:
             lines.append("  Lowest development (invest here first):")
             for h in self.lowest_dev:
@@ -104,6 +108,11 @@ class StewardBrief:
                 f"  Vassal low-control counties: {self.vassal_low_control_count} "
                 "(may suppress levy contribution)"
             )
+
+        if self.trade_notes:
+            lines.append("\n--- Trade & Economy ---")
+            for n in self.trade_notes:
+                lines.append(f"  {n}")
 
         # ── Observations & priorities ─────────────────────────────────────── #
         if self.observations:
@@ -249,6 +258,8 @@ class StewardAdvisor(BaseAdvisor):
                 "medium",
             ))
 
+        trade_notes = self._trade_notes(priorities, observations)
+
         return StewardBrief(
             char_name=ter.char_name,
             game_date=ter.game_date,
@@ -267,4 +278,87 @@ class StewardAdvisor(BaseAdvisor):
             vassal_low_control_count=vassal_low_ctrl,
             observations=observations,
             priorities=priorities,
+            trade_notes=trade_notes,
+            uses_prosperity=bool(prosperity),
         )
+
+    # ── 1.21 trade / economy ──────────────────────────────────────────────── #
+
+    def _trade_notes(self, priorities: list, observations: list) -> list[str]:
+        """Facts-first trade posture.  Only rules that are documented in the 1.21
+        changelog are applied as judgements (negative control levels cut taxes
+        and levies; idle routes earn nothing).  'Good/bad' numeric thresholds
+        for tolls, fulfilment etc. are deliberately NOT invented."""
+        try:
+            eco = self.council.economy_report
+        except Exception as exc:                       # never let economy break the brief
+            return [f"(economy report unavailable: {exc})"]
+        notes: list[str] = []
+        if eco.balance is not None:
+            notes.append(f"Gold {eco.gold:,.0f}; balance {eco.balance:+.2f}/mo "
+                         f"(liege tax {eco.liege_tax or 0:.2f}, expenses {eco.gold_expenses or 0:.2f}).")
+        if not eco.has_trade_data:
+            return notes
+
+        modes = eco.routes_by_mode()
+        if eco.routes:
+            notes.append("Routes: " + ", ".join(f"{len(v)} {k}" for k, v in sorted(modes.items())) + ".")
+        else:
+            notes.append("No trade routes owned or commissioned.")
+        if any(not r.known_mode for r in eco.routes):
+            notes.append("Some routes use a mode this toolkit does not recognise (see Economy report).")
+
+        idle = eco.idle_routes()
+        if idle:
+            notes.append(f"{len(idle)} route(s) idle: " + ", ".join(
+                f"#{r.route_id} ({r.idle_months}mo)" for r in idle[:5]) + ".")
+            priorities.append(Priority(
+                f"{len(idle)} idle trade route(s) earn nothing.", "medium",
+                "Idle roads also decay; check the trader's task/aptitude and market access."))
+
+        weak = [r for r in eco.routes if r.trader_aptitude in ("terrible", "poor")]
+        if weak:
+            notes.append("Weak traders (estimated aptitude, excludes legacy bonuses): " + ", ".join(
+                f"{r.trader_name} {r.trader_task}={r.trader_aptitude}" for r in weak[:4]) + ".")
+
+        soon = [r for r in eco.routes if r.mode == "commission" and r.commission_expiration]
+        for r in soon[:3]:
+            notes.append(f"Commission route #{r.route_id} runs until {r.commission_expiration}.")
+
+        mine = [m for m in eco.markets if m.owner_id == self.char_id]
+        if eco.markets:
+            notes.append(f"{len(eco.markets)} market(s) in your realm, {len(mine)} in your own duchies; "
+                         "tolls: " + ", ".join(sorted({m.toll_level for m in eco.markets})) + ".")
+        if eco.monopolies:
+            notes.append(f"Monopolies held in realm: {len(eco.monopolies)}.")
+        if eco.merchant_vassals:
+            notes.append(f"{len(eco.merchant_vassals)} merchant-company tributary vassal(s).")
+
+        n = eco.needs
+        if n.needs_total:
+            notes.append(f"Building needs in own holdings: {n.needs_unmet} unmet / {n.needs_met} met "
+                         f"of {n.needs_total}.")
+            if n.needs_unmet > n.needs_met:
+                observations.append(
+                    "More building trade-good needs are unmet than met — buildings run below "
+                    "full effect; routes/merchants or local production must supply these goods.")
+        for c in n.constructions[:3]:
+            notes.append(f"Under construction — {c}.")
+
+        # Control levels (documented: negative levels cut all taxes and levies)
+        neg = [c for c in eco.counties if c.control_level is not None and c.control_level < 0]
+        if neg:
+            worst = min(neg, key=lambda c: c.control_level)
+            observations.append(
+                f"{len(neg)} of your counties have negative control level (worst: {worst.name} "
+                f"L{worst.control_level}); negative control cuts taxes and levies there.")
+            priorities.append(Priority(
+                f"Negative control in {', '.join(c.name for c in neg[:3])}.", "high",
+                "Control trends to a baseline set by buildings and stationed men-at-arms; "
+                "Increase Control council task raises it toward baseline."))
+        negop = [c for c in eco.counties if c.popular_opinion_level is not None and c.popular_opinion_level < 0]
+        if negop:
+            observations.append(
+                f"{len(negop)} counties have negative popular opinion "
+                f"({', '.join(c.name for c in negop[:3])}).")
+        return notes

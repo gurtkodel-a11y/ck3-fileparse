@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from parse_gamestate import parse
 from ck3.gamestate import GameState
 
-ALL_MODULES = ["military", "culture", "relationships", "terrain"]
+ALL_MODULES = ["military", "culture", "relationships", "terrain", "economy", "faith"]
 
 
 def _char_display(gs: GameState, char_id: int) -> str:
@@ -113,6 +113,16 @@ def main():
         from ck3.evaluators.terrain import TerrainEvaluator
         print(divider)
         print(TerrainEvaluator(gs, char_id).report().summary())
+
+    if "economy" in modules:
+        from ck3.evaluators.economy import EconomyEvaluator
+        print(divider)
+        print(EconomyEvaluator(gs, char_id).report().summary())
+
+    if "faith" in modules:
+        from ck3.evaluators.faith import FaithEvaluator
+        print(divider)
+        print(FaithEvaluator(gs, char_id).report().summary())
 
     print(divider)
 

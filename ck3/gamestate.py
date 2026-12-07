@@ -76,6 +76,18 @@ class GameState:
         _cp_raw = raw.get("court_positions", {}).get("database", {})
         self.court_positions_db: dict = _cp_raw if isinstance(_cp_raw, dict) else {}
 
+        # 1.21+ (Silk and Silver) trade system.  Empty dicts on older saves.
+        def _db(top: str) -> dict:
+            d = raw.get(top, {})
+            d = d.get("database", {}) if isinstance(d, dict) else {}
+            return d if isinstance(d, dict) else {}
+        self.trade_markets: dict    = _db("trade_markets")
+        self.trade_routes: dict     = _db("trade_routes")
+        self.trade_monopolies: dict = _db("trade_monopolies")
+        self.roads: dict            = _db("roads")
+        self.districts: dict        = _db("districts")
+        self.buildings_db: dict     = _db("buildings")
+
         self.date: str           = raw.get("date", "")
         _played = raw.get("played_character", {})
         if isinstance(_played, list):
@@ -92,6 +104,9 @@ class GameState:
         self._contracts_by_liege:  dict[int, list[str]] = {}   # liege_id → [contract_id, ...]
         self._contract_by_vassal:  dict[int, str] = {}         # vassal_id → contract_id
         self._titles_by_key:       dict[str, dict] = {}        # title_key → title record
+        self._routes_by_owner:     dict[int, list[str]] = {}   # char_id → [route_id, ...]
+        self._markets_by_duchy:    dict[int, list[str]] = {}   # duchy title id → [market_id, ...]
+        self._monopolies_by_owner: dict[int, list[str]] = {}   # char_id → [monopoly_id, ...]
         self._built = False
 
     # ---------------------------------------------------------------------- #
@@ -108,6 +123,7 @@ class GameState:
         self._build_title_key_to_kingdom_index()
         self._build_contract_indices()
         self._build_title_by_key_index()
+        self._build_trade_indices()
         self._built = True
 
     def title_key_to_kingdom(self, title_key: str) -> str:
@@ -137,12 +153,49 @@ class GameState:
         """Return the landed_title record for *title_id* (integer key)."""
         return self.titles.get(str(title_id))
 
-    def title_by_key(self, key: str) -> dict | None:
-        """Return the first title whose 'key' field matches *key* (e.g. 'k_ireland')."""
-        for t in self.titles.values():
-            if isinstance(t, dict) and t.get("key") == key:
-                return t
-        return None
+    # -- Trade (1.21+) ------------------------------------------------------ #
+
+    def routes_owned_by(self, char_id: int) -> list[dict]:
+        """Trade routes whose ``owner`` is char_id (each record gains an ``_id`` key copy-free
+        via the returned (id, record) pairs in ``route_items_owned_by``)."""
+        return [r for _, r in self.route_items_owned_by(char_id)]
+
+    def route_items_owned_by(self, char_id: int) -> list[tuple[str, dict]]:
+        self.build_indices()
+        return [(rid, self.trade_routes[rid])
+                for rid in self._routes_by_owner.get(int(char_id), [])
+                if rid in self.trade_routes]
+
+    def commissioned_routes(self, char_id: int) -> list[tuple[str, dict]]:
+        """Routes the character commissioned (``commissioner``) but may not own."""
+        return [(rid, r) for rid, r in self.trade_routes.items()
+                if isinstance(r, dict) and r.get("commissioner") == char_id]
+
+    def market(self, market_id: int | str) -> dict | None:
+        m = self.trade_markets.get(str(market_id))
+        return m if isinstance(m, dict) else None
+
+    def markets_in_duchy(self, duchy_title_id: int) -> list[tuple[str, dict]]:
+        self.build_indices()
+        return [(mid, self.trade_markets[mid])
+                for mid in self._markets_by_duchy.get(int(duchy_title_id), [])
+                if mid in self.trade_markets]
+
+    def monopolies_owned_by(self, char_id: int) -> list[tuple[str, dict]]:
+        self.build_indices()
+        return [(mid, self.trade_monopolies[mid])
+                for mid in self._monopolies_by_owner.get(int(char_id), [])
+                if mid in self.trade_monopolies]
+
+    def title_display_name(self, title: dict | None) -> str:
+        """Display name from ``title_name_data.name`` (company/family titles carry their real
+        name there, e.g. 'Jaradaid Company'); '' if absent."""
+        if not isinstance(title, dict):
+            return ""
+        nd = title.get("title_name_data")
+        if isinstance(nd, dict) and isinstance(nd.get("name"), str):
+            return nd["name"]
+        return ""
 
     def trait_name(self, trait_id: int) -> str:
         """Resolve a trait integer to its string name."""
@@ -295,6 +348,17 @@ class GameState:
             key = t.get("key")
             if isinstance(key, str) and key:
                 self._titles_by_key[key] = t
+
+    def _build_trade_indices(self):
+        for rid, r in self.trade_routes.items():
+            if isinstance(r, dict) and r.get("owner") is not None:
+                self._routes_by_owner.setdefault(int(r["owner"]), []).append(rid)
+        for mid, m in self.trade_markets.items():
+            if isinstance(m, dict) and m.get("duchy") is not None:
+                self._markets_by_duchy.setdefault(int(m["duchy"]), []).append(mid)
+        for mid, m in self.trade_monopolies.items():
+            if isinstance(m, dict) and m.get("owning_character") is not None:
+                self._monopolies_by_owner.setdefault(int(m["owning_character"]), []).append(mid)
 
     def _build_unit_index(self):
         for uid, u in self.units.items():

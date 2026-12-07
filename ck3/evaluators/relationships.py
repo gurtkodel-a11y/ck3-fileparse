@@ -29,7 +29,7 @@ from typing import Any
 from ck3.gamestate import GameState
 from ck3.names import decode_name, char_label, house_prefix_name, title_ruler_label
 from ck3.evaluators.base import (
-    _ensure_list, _tier_order, _contract_label, title_full_label,
+    _ensure_list, _tier_order, _contract_label, title_full_label, org_title_label,
 )
 
 
@@ -177,6 +177,12 @@ class RelationshipsReport:
     courtiers: list[CourtierRecord]
     personal_relations: list[PersonalRelationRecord]
     notable_opinions: list[OpinionRecord]
+    # key -> display label for company/family-style titles (1.21); the
+    # summary falls back to key-based labels for everything else.
+    title_names: dict[str, str] = field(default_factory=dict)
+
+    def _tl(self, key: str) -> str:
+        return self.title_names.get(key) or title_full_label(key)
 
     def to_dict(self) -> dict:
         return asdict(self)
@@ -210,7 +216,7 @@ class RelationshipsReport:
             for v in sorted(vassals, key=lambda x: (_tier_order(x.highest_title_tier), x.char_name)):
                 faction_flag = "  ⚠ IN FACTION" if v.in_faction_against_liege else ""
                 faction_detail = f" ({', '.join(v.faction_types)})" if v.faction_types else ""
-                title_str = title_full_label(v.titles[0]) if v.titles else "(no title)"
+                title_str = self._tl(v.titles[0]) if v.titles else "(no title)"
                 lines.append(
                     f"    {v.char_name:<28}  {title_str:<26}"
                     f"  levy {v.levy_capacity:>5,}  total {v.total_strength:>5,}"
@@ -231,7 +237,7 @@ class RelationshipsReport:
         # ── 4. Alliances ─────────────────────────────────────────────────── #
         lines.append(f"\n--- Alliances ({len(self.alliances)}) ---")
         for a in sorted(self.alliances, key=lambda x: x.ally_name):
-            title_str = title_full_label(a.ally_titles[0]) if a.ally_titles else "(unlanded)"
+            title_str = self._tl(a.ally_titles[0]) if a.ally_titles else "(unlanded)"
             bonds_str = f"  [{a.bond_count} bonds]" if a.bond_count > 1 else ""
             if a.is_negotiated:
                 via = "negotiated"
@@ -284,7 +290,7 @@ class RelationshipsReport:
                         f"  [{status}]"
                     )
                 else:
-                    title_str = title_full_label(fm.titles[0]) if fm.titles else "unlanded"
+                    title_str = self._tl(fm.titles[0]) if fm.titles else "unlanded"
                     loc_note = {
                         "player_court": "your court",
                         "own_realm":    "own realm",
@@ -318,7 +324,7 @@ class RelationshipsReport:
             for c in sorted(members, key=lambda x: x.char_name):
                 fam_note = f"  ({c.family_relation})" if c.family_relation else ""
                 pos_note = f"  — {c.court_position_type}" if c.court_position_type else ""
-                title_str = title_full_label(c.titles[0]) if c.titles else ""
+                title_str = self._tl(c.titles[0]) if c.titles else ""
                 title_note = f"  [{title_str}]" if title_str else ""
                 lines.append(
                     f"    {c.char_name:<22}  (id {c.char_id})"
@@ -337,7 +343,7 @@ class RelationshipsReport:
             for rtype in sorted(by_type.keys()):
                 for pr in by_type[rtype]:
                     dir_str = "→" if pr.direction == "player_to_other" else "←"
-                    title_str = title_full_label(pr.other_titles[0]) if pr.other_titles else "unlanded"
+                    title_str = self._tl(pr.other_titles[0]) if pr.other_titles else "unlanded"
                     loc = {
                         "player_court": "your court",
                         "own_realm":    "own realm",
@@ -462,6 +468,7 @@ class RelationshipsEvaluator:
             courtiers=courtiers,
             personal_relations=personal_relations,
             notable_opinions=notable_opinions,
+            title_names=self._org_title_names(),
         )
 
     # ---------------------------------------------------------------------- #
@@ -490,12 +497,21 @@ class RelationshipsEvaluator:
                 best_tier = tier
         return best_key, best_tier
 
+    def _org_title_names(self) -> dict[str, str]:
+        """Labels for company/family titles, harvested lazily by _all_title_keys()."""
+        return dict(getattr(self, "_org_names", {}))
+
     def _all_title_keys(self, char_id: int) -> list[str]:
         titles = self.gs.titles_held_by(char_id)
         keyed = [
             (t.get("key", ""), t.get("key", "b")[0] if t.get("key") else "b")
             for t in titles if isinstance(t, dict) and t.get("key")
         ]
+        for t in titles:
+            if isinstance(t, dict) and t.get("key"):
+                lab = org_title_label(t)
+                if lab:
+                    self.__dict__.setdefault("_org_names", {})[t["key"]] = lab
         keyed.sort(key=lambda x: _tier_order(x[1]))
         return [k for k, _ in keyed]
 

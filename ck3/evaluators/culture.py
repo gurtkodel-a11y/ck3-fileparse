@@ -23,7 +23,7 @@ from ck3.gamestate import GameState
 from ck3.geography import KINGDOM_TO_REGION, zone_between, kingdom_to_region
 from ck3.names import decode_name, char_label
 from ck3.evaluators.base import (
-    _ensure_list, _participants, title_place,
+    _ensure_list, _participants, title_place, faith_display,
 )
 from ck3.culture_data import (
     load_culture_definitions, pillar_label, tradition_label,
@@ -357,7 +357,7 @@ class CultureEvaluator:
         # ── Faith / Religion ─────────────────────────────────────────────── #
         own_faith_id = gs.char_faith_id(char)
         own_faith = gs.faith(own_faith_id) or {}
-        own_faith_tag = own_faith.get("tag", own_faith_id)
+        own_faith_tag = faith_display(own_faith, own_faith_id)
         own_faith_fervor = own_faith.get("fervor", 0.0)
 
         own_religion_id = str(own_faith.get("religion", ""))
@@ -608,7 +608,7 @@ class CultureEvaluator:
         profiles = []
         for faith_id, count in faith_title_count.items():
             faith_data = gs.faith(faith_id) or {}
-            tag = faith_data.get("tag", faith_id)
+            tag = faith_display(faith_data, faith_id)
             fervor = faith_data.get("fervor", 0.0)
 
             religion_id = str(faith_data.get("religion", ""))
@@ -728,7 +728,7 @@ class CultureEvaluator:
                 fid = self.gs.char_faith_id(c)
                 faith = self.gs.faith(fid)
                 if faith:
-                    return faith.get("tag", fid)
+                    return faith_display(faith, fid)
         return "unknown"
 
 
