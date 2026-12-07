@@ -31,7 +31,7 @@ from ck3.gamestate import GameState
 from ck3.names import decode_name, char_label
 from ck3.geography import kingdom_to_region, zone_between
 from ck3.evaluators.base import (
-    _ensure_list, _participants, title_full_label,
+    _ensure_list, _participants, title_full_label, faith_display,
 )
 from ck3.maa_data import load_maa_definitions, maa_class_label
 
@@ -428,7 +428,7 @@ class MilitaryEvaluator:
 
             faith_id  = gs.char_faith_id(char)
             faith_data = gs.faith(faith_id) or {}
-            faith_tag  = faith_data.get("tag", faith_id)
+            faith_tag  = faith_display(faith_data, faith_id)
 
             results.append(NearbyRuler(
                 char_id=char_id,

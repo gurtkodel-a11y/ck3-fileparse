@@ -98,6 +98,20 @@ def org_title_label(title: dict | None) -> str:
     return f"{nd.get('article', '') or ''}{decode_name(nd['name'])}"
 
 
+def faith_display(faith: dict | None, fallback: str = "") -> str:
+    """Display name for a faith record: its own ``name`` (1.21 saves carry real
+    names such as "Roman Rite"/"Ásatrú") else the raw ``tag`` else *fallback*.
+    Display only — keep using ``tag`` for identity comparisons."""
+    if isinstance(faith, dict):
+        n = faith.get("name")
+        if isinstance(n, str) and n:
+            return decode_name(n)
+        t = faith.get("tag")
+        if t:
+            return str(t)
+    return str(fallback)
+
+
 def title_place(key: str, title: dict | None = None) -> str:
     """Return the place name for a title key.
 

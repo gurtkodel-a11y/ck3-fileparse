@@ -157,3 +157,19 @@ Marshal/Chancellor changes; wholesale `game/` refresh.
   conflict with the save/game files, the files win. Facts ship first, judgement thresholds only once confirmed.
 - Diary coverage gaps: Republics (S&S #4), Adventurers, Puppets pp. 6-10, and the opening of "Trade in
   Practice" (monthly loop steps 1-3) are unread; the trade-balance formula is therefore unconfirmed.
+
+---
+## Progress log — 2026-12-07 (autonomous session, user away)
+Decisions taken by me (reversible): **A** = additive only — loaders read `mechanics/ck3_1_21_reference/` as
+fallback, `game/` untouched. **B** = no 1.21 save of the playtest characters is in the repo, so everything
+was built and tested on synthetic fixtures shaped like the reference samples; **real validation is still owed**.
+Done (all committed, `python3 -m pytest tests -q` green):
+- Tue: `ck3/trade_data.py`, GameState trade tables/indices, company-title labels (`org_title_label`).
+- Wed: `ck3/evaluators/economy.py`, `Council.economy_report`, `run_report.py --modules economy`.
+- Thu: Steward brief "Trade & Economy" section; Prosperity labelling; negative-control / idle-route / unmet-need flags
+  (only documented rules used; no invented "good/bad" thresholds).
+- Fri/Sat: `ck3/religion_data.py`, `ck3/evaluators/faith.py`, `Council.faith_report`, Councilor "Your Rite & Beliefs";
+  head-of-rite now prevents the false "no religious head" flag; holy-order advice corrected; real faith names in culture/military reports.
+Not done: character_profile rite/tenet fields; `situation_manager` (Christian Church Situation) reader; tax-type fields;
+good-index verification (needs a real market's `category_balances_by_key`); roads; Decision C in-game checks.
+Next step for you: run `python run_latest.py --modules economy faith` on a 1.21 save and compare to the game.

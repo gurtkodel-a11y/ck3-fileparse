@@ -92,6 +92,15 @@ class Council:
             self._reports["economy"] = EconomyEvaluator(self.gs, self.char_id).report()
         return self._reports["economy"]
 
+    @property
+    def faith_report(self):
+        """FaithReport — the ruler's own rite/tenets/spiritual fulfilment (1.21+)."""
+        if "faith" not in self._reports:
+            from ck3.evaluators.faith import FaithEvaluator
+            self._reports["faith"] = FaithEvaluator(
+                self.gs, self.char_id, self.relationships_report).report()
+        return self._reports["faith"]
+
     # ── Advisor access ────────────────────────────────────────────────────── #
 
     @property
