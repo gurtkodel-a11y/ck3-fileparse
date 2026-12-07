@@ -89,9 +89,15 @@ def main():
 
     print(f"\nCharacter: {_char_display(gs, char_id)}\n", file=sys.stderr)
 
+    from ck3.evaluators.pending import PendingEvaluator
+    pending_summary = PendingEvaluator(gs, char_id).report().summary()
+
     council = Council(gs, char_id)
 
     divider = "\n" + "=" * 72 + "\n"
+    if pending_summary:
+        print(divider)
+        print(pending_summary)
     print(divider)
     print(council.brief(advisors))
     print(divider)

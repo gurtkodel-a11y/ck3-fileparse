@@ -88,6 +88,12 @@ def main():
 
     divider = "\n" + "=" * 72 + "\n"
 
+    from ck3.evaluators.pending import PendingEvaluator
+    pending_summary = PendingEvaluator(gs, char_id).report().summary()
+    if pending_summary:
+        print(divider)
+        print(pending_summary)
+
     if "military" in modules:
         from ck3.evaluators.military import MilitaryEvaluator
         print(divider)

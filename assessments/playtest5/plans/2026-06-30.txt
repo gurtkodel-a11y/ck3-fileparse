@@ -1,0 +1,158 @@
+Plans — Vratislav II Přemyslid, King of Bohemia
+Date: 2026-06-30  |  Save: 1081.7.12  |  Playtest 5 (DLC-overhaul re-run)
+================================================================
+
+Builds on assessments/playtest5/plans/1075-07-12.txt.
+
+
+================================================================
+0. WHAT HAPPENED — 1077 to 1081
+================================================================
+
+MILITARY
+
+  1079.7.6   War declared on Konrad II Wettin (Duke of Lausitz), claim CB.
+             Vratislav is the attacker. Two armies in the field (~2,500/2,813
+             troops raised); enemy at ~1,800/3,800 raised. Combat power
+             favors Vratislav (~73k vs ~48k). War is going well but taking
+             longer than anticipated — no meaningful chance of loss.
+
+             NOTE: Military max looks lower than 1075 report (2,813 vs ~6k)
+             because most of the difference is vassal levies not yet raised
+             plus war attrition on MaA regiments (all currently at size 0
+             except mangonel). Not a domain regression — just war deployment.
+
+DIPLOMATIC
+
+  Alliance with Ludwig Ludowinger / Schmalkalden dissolved: Ludwig passed away.
+  Berengar Ludowinger now holds Schmalkalden as a vassal of Vratislav.
+
+  Bořivoj married Anna (Upper Silesia) → new dynastic alliance with
+  Włost Dunin, Duke of Upper Silesia (1,841 troops, 48k power). A meaningful
+  addition; Silesia is also relevant territory for the grand ambition below.
+
+  Siegfried von Nordheim (Duke of Augsburg) now holds 2 alliance bonds
+  with Vratislav (was 1). Bavaria tie is strengthening.
+
+  Current alliances (4):
+    Konrád Přemyslid (Count of Brno) — negotiated
+    Ota Přemyslid (Count of Olomouc) — negotiated
+    Siegfried von Nordheim (Duke of Augsburg) — dynastic via Judita [2 bonds]
+    Włost Dunin (Duke of Upper Silesia) — dynastic via Bořivoj ↔ Anna
+
+FAMILY & COURT
+
+  Matouš born 1077.10.14. Bohumila born 1080.2.1.
+  Břetislav elevated to co-ruler — confirmed deliberate succession play to
+  ensure a smooth handover when Vratislav passes.
+
+  Two rivals died between 1077 and 1081:
+    1080.5.25  Otakar (Duke of Steyermark) — coronation rival, now deceased
+    1081.5.26  Ordulf (Duke of Angria/Westfalen) — coronation rival, now deceased
+  Only Jaromír (unlanded) remains as a personal rival.
+
+  Šwiétosława is now listed as both friend and soulmate with Vratislav.
+
+OPINIONS
+
+  Heinrich (HRE Emperor) at +65 — very strong standing with the liege.
+  Anselmo (Pope) still at -60, unchanged.
+  Several courtiers carry released_from_prison +20 (Kajetan, Yoshiah, Ezzo,
+  Leutold, Sieghard) — batch prison release, probably a war or event.
+  Lothar-Udo has exposed_my_secret_opinion -30 — a secret was exposed.
+  Konrád and Ota each gained courtly_title_creation_opinion +30 — some
+  title creation event affected both.
+
+
+================================================================
+GRAND AMBITION: FORM THE EMPIRE OF WEST SLAVIA
+================================================================
+
+This is the north-star goal for the remainder of the playthrough. It is a
+specific in-game Decision ("Unite West Slavia") that creates an Empire-tier
+title. It may not be achievable before Vratislav's death, but it shapes
+strategic priority for every generation going forward.
+
+REQUIREMENTS (status as of 1081.7.12)
+
+  [ ] Control specific territories (see SCOPE below)
+  [x] Be a King in the relevant area — Bohemia qualifies
+  [x] West Slavic cultural pillar — Czech culture satisfies this
+
+SCOPE — territories believed to be required
+
+  Bohemia [x] — held
+  Meissen [x] — held (granted to Heimrich von Lóningen)
+  Lausitz [ ] — in conquest (claim CB vs. Konrad II Wettin, 1079.7.6)
+  Silesia [ ] — Upper Silesia held by ally Włost Dunin; not yet in realm
+  Some territories in Angria [ ] — Magnus Billung (Catholic, 144k power);
+      not yet a war target; will require a claim, inheritance, or
+      subjugation — no active plan yet
+  Pagan kingdoms (north) [ ] — Veletia (Krutoj, local, slavic_pagan, 48k),
+      Luticia (Kasper, local, slavic_pagan, 52k), Pomerelia (Gwienomir,
+      local, slavic_pagan, 57k) — valid holy war targets as Catholics
+  Poland [ ] — Bolesław III Piast (83k power, local, Catholic, independent
+      king) — the large piece; left for last
+      Long-term angle: marriage diplomacy to bring Poland closer before
+      any direct territorial push
+
+STRATEGIC SEQUENCING (player-directed)
+
+  Phase 1 — Lausitz conquest (active)
+  Phase 2 — Pagan north: Veletia, Luticia, Pomerelia via holy wars and/or
+             claim wars once Lausitz resolves
+  Phase 3 — Angrian territories (mechanism TBD — claims needed first)
+  Phase 4 — Poland: marriage/diplomatic groundwork across generations;
+             direct action only when the realm is strong enough
+
+OPEN QUESTIONS FOR LATER
+
+  — Exact territory list for the Decision is not fully enumerated here;
+    player to verify against in-game decision tooltip as each phase
+    proceeds, and update this file.
+  — Silesia: Włost Dunin is an ally (Bořivoj's father-in-law). Is there
+    a path to inheriting or peacefully absorbing Upper/Lower Silesia
+    without breaking the Přemyslid-Dunin relationship?
+  — Poland: Boleslav (heir) or a younger child could anchor a dynastic
+    alliance with the Piast line. Worth considering for betrothal planning
+    once Lausitz resolves.
+  — Faith fervor at 35.8 (flagged by Councilor). Low fervor increases
+    heresy risk and can blunt holy war enthusiasm. Is this a concern worth
+    acting on now (found a holy order, support the church), or is it
+    background noise for this point in the playthrough?
+
+
+================================================================
+CURRENT POSITION (quick read, 1081.7.12)
+================================================================
+
+  Military:   2,813 max / 73k power (own forces; most deployed in Lausitz war)
+              All vassal levies available on top if needed
+  Lausitz:    Active war — claim CB, Vratislav attacker, going well
+  Alliances:  4 (Konrád, Ota, Augsburg, Upper Silesia)
+  Vassals:    16 direct (expanded baron-level structure since 1075)
+  Family:     9 living children; Břetislav is co-ruler; Judita in Augsburg
+  Liege:      Heinrich (HRE) at +65 — solid cover from above
+  Rival:      Jaromír only (Otakar and Ordulf both deceased)
+  Anselmo:    -60 (persistent; no new movement)
+
+
+================================================================
+OPEN THREADS
+================================================================
+
+[x] Lausitz war: active and going well — in progress toward Phase 1
+[ ] Post-Lausitz: plan Phase 2 (pagan north) once war resolves
+    Priority targets: Veletia (Krutoj), Luticia (Kasper), Pomerelia (Gwienomir)
+    All local, slavic_pagan, valid holy war targets
+[ ] Angrian territories: no active plan; need to identify which specific
+    counties/duchies are required and how to acquire them
+[ ] Poland: no active plan; begin thinking about dynastic groundwork
+    (Boleslav betrothal? Other children as marriage candidates for Piasts?)
+[ ] Children's betrothal/guardian assignments: not yet confirmed
+    Living children in court: Břetislav, Boleslav, Bořivoj, Vladislav,
+    Záštita, Matouš, Bohumila
+    Judita married (Augsburg). Ludmila deceased.
+[ ] Anselmo opinion recovery: still standing at -60; Spymaster flags it
+    each session but no active remediation plan
+[ ] Faith fervor (35.8): whether this warrants action TBD — carry forward

@@ -1,0 +1,269 @@
+Plans — Břetislav II Přemyslid, King of Bohemia & Pomerania
+Date: 2026-07-05  |  Save: 1088.10.12  |  Playtest 5 (DLC-overhaul re-run)
+================================================================
+
+This file supersedes all prior plan files.  Vratislav II died 1084.10.16;
+Břetislav II (id 38159, b. 1058.1.13) is the active ruler.
+
+
+================================================================
+COMPLETED ITEMS — ARCHIVED
+================================================================
+
+  [x] Phase 1: Lausitz conquest (1082.9.9)
+  [x] Phase 2: Nordmark holy war (1085.10.3)
+  [x] Phase 2: Veletia holy war (1087.5.17)
+  [x] Kingdom of Pomerania formed (1087.8.7)
+  [x] Vladislav → Duke of Nordmark (+ Duke of Ostmark)
+  [x] Boleslav → Duke of Veletia (+260 opinion; extremely loyal)
+  [x] Domain reduced to 6 holdings (within stewardship limit)
+  [x] MaA rebuilt: zbrojnosh 500, light cavalry 200, pikemen 200, mangonel 20
+  [x] Bořivoj faction dissolved (coronation legitimacy + 2 county grants)
+  [x] Coronation held — holy_anointment_opinion +20 broadly; impressed +50 across court
+  [x] Founded holy order — Pope Anselmo now at +10 (was Vratislav's -60 nemesis;
+      clean generational reset via founded_holy_order +30 vs. requested_money -20)
+  [x] Záštita clerical vows accepted — he is "promised to the clergy" (child stage)
+      NOTE: wardship plan dropped (could not assign Realm Cleric as guardian);
+      vows accepted directly instead. No further action needed until adulthood.
+  [x] High German: attempted and abandoned — Břetislav's focus drifted.
+      Living with this; the Heinrich IV friction persists but is manageable.
+
+
+================================================================
+GRAND AMBITION: FORM THE EMPIRE OF WEST SLAVIA
+================================================================
+
+In-game Decision requiring specific West Slavic territories.
+Prerequisites already satisfied: Czech culture (West Slavic pillar);
+King of Bohemia AND King of Pomerania (kingdom-tier in the region).
+
+PHASE STATUS
+
+  Phase 1 — Lausitz                        [x] COMPLETE
+  Phase 2 — Nordmark                       [x] COMPLETE
+  Phase 2 — Veletia                        [x] COMPLETE (→ Boleslav)
+  Phase 2 — Pomerelia                      [ ] NEXT — see below
+  Phase 2 — Danish Pomeranian lands        [ ] After Pomerelia; Catholic, harder
+  Phase 2 — Luticia / other slavic pagan   [ ] If required; 19 local pagan titles remain
+  Phase 3 — Angrian territories            [ ] Pending; claim needed (Catholic)
+  Phase 4 — Poland                         [ ] Long-term; marriage/diplomacy first
+
+PHASE 2 — NEXT: POMERELIA
+
+  De jure Pomerania includes territory not yet in the realm:
+    — Pomerelia (likely still slavic_pagan; former holder Gwienomir z Pomorza)
+    — Danish-held Pomeranian counties (Catholic; different approach needed)
+
+  Pomerelia first: if still pagan, holy war is the cleanest path (fervor 91.2%).
+  Danish Pomerania after: Catholic owners require a fabricated/inherited claim
+  or a war of de jure integration as King of Pomerania. Check in-game options
+  once Pomerelia is resolved.
+
+  Current military: 4,347 max / 114,380 power. No active wars. Ready to campaign.
+  Berlin control (7%) should be resolved BEFORE declaring to avoid a divided
+  home front — see DOMAIN section.
+
+PHASE 3 — ANGRIAN TERRITORIES
+
+  Magnus Billung, Duke of Angria (~118k power, Catholic, nearby). Some Angrian
+  counties are required for the Decision. A claim or de jure war is needed —
+  cannot holy-war. No active plan; check in-game Decision tooltip for the exact
+  required counties before planning the acquisition mechanism.
+
+  Note: Ludwig II Ludowinger is now Duke of Thüringia (loyal vassal, +105
+  opinion) — Thüringia borders Angria and could provide a springboard or
+  diplomatic channel for Phase 3 when the time comes.
+
+PHASE 4 — POLAND
+
+  Bolesław III Piast, King of Poland (~100k power, local, Catholic). The largest
+  single piece remaining. Long-term approach: dynastic marriage before any
+  military action. Bretislav holds pleased +15 and impressed +50 toward
+  Bolesław — positive standing to build on.
+
+  Immediate candidate: Rejna (Bretislav's daughter, only child currently).
+  When she reaches betrothal age, a Piast match is worth pursuing.
+
+  OPEN QUESTION: Does the Decision require Poland specifically, or just de jure
+  control over the Kingdom of Poland? If the latter, the path may be via a
+  claim on the kingdom title rather than the whole country. Verify in-game.
+
+
+================================================================
+POMERANIA CONSOLIDATION
+================================================================
+
+Holding the Kingdom of Pomerania title while not controlling all de jure
+territory creates a de jure drift dynamic — vassals outside the realm can
+be integrated over time without war, but active consolidation is faster.
+
+  Step 1: Pomerelia — holy war if pagan; de jure integration if Catholic
+  Step 2: Danish Pomeranian counties — fabricated/inherited claim or de jure war
+  Step 3: Assign any newly acquired counties to Vladislav (Duke of Nordmark/
+          Ostmark) or a new vassal, to maintain domain limit
+
+  Current de jure situation: verify exactly which titles are still outside
+  the realm using the in-game Pomerania kingdom view.
+
+
+================================================================
+REALM STRUCTURE (1088.10.12)
+================================================================
+
+DIRECT VASSALS (16)
+  Boleslav IV Přemyslid      Duke of Veletia       5 hold  dev 32  +260 opinion
+  Konrád Přemyslid           Duke of Moravia        3 hold  dev 30   +70 opinion
+  Vladislav Přemyslid        Duke of Nordmark       3 hold  dev 26  +200 opinion
+  Bořivoj II Přemyslid       Count of Doudleby      2 hold  dev 25  +120 opinion
+  Ludwig II Ludowinger       Duke of Thüringia      2 hold  dev 16  +105 opinion
+  Konrad II Wettin           Duke of Lausitz        2 hold  dev 15   -48 opinion ⚠
+  Giselher von Lóningen      Duke of Meissen        2 hold  dev 15   -16 opinion
+  Reineke                    Count of Mersenburg    1 hold  dev 12     0 opinion
+  Budivoj Nakonid            Count of Liubice       1 hold  dev 10   +20 opinion
+  + 7 minor barons (all positive or neutral opinions)
+
+KEY RELATIONSHIPS
+  Konrad II Wettin (-48): Demanded County of Berlin at court; Bretislav refused;
+  "angry_opinion -30" stacked on existing resentments. Not in a faction but the
+  most dangerous vassal in the realm. Watch for faction recruitment.
+  Options: gift gold, honorary title, wait for modifier to decay, or imprison
+  if he shows signs of scheming.
+
+  Giselher von Lóningen (-16): Inherited predecessor resentment of Meissen.
+  Low-risk at current level but worth periodic gifting to keep neutral.
+
+  Reineke (Count of Mersenburg): Bretislav holds contempt_opinion -30 toward
+  Reineke (origin unknown — player doesn't recall the incident). His opinion
+  of Bretislav is neutral. Not a current threat; flagged for awareness.
+
+  Salamon: imprisoned_family_member -15 (Bretislav's side). A member of
+  Salamon's family was imprisoned. This unresolved grievance persists.
+
+ALLIANCES (2 — both internal)
+  Konrád Přemyslid (Duke of Moravia) — negotiated
+  Vladislav Přemyslid (Duke of Ostmark) — negotiated
+  NEED: At least one external alliance with a foreign power.
+
+NOTE — Vladislav vassal type: the relationships evaluator labels Vladislav as
+"Theocracy Vassal" which appears to be an evaluator bug (his levy of 461/465
+confirms he is a normal feudal vassal). Filed for codebase investigation.
+
+
+================================================================
+DOMAIN & DEVELOPMENT (1088.10.12)
+================================================================
+
+  Holdings: 6 (all castle) — at domain limit
+  Praha (16, hills), Čáslav (13, hills), Litoměřice (13, farmlands),
+  Plzeň (13, plains), Boleslav (11, plains), Berlin (6, plains, 7% control)
+
+  Priority: Berlin control is at 7% — effectively ungoverned. This has been
+  open since the Nordmark conquest (3 check-ins). Assign marshal explicitly
+  to Berlin before the next war.
+
+  Development: Berlin (6) is priority for investment after control is restored.
+  Building gaps: military and urban categories still absent from domain.
+
+  Vassal low-control: 9 counties across the realm (high, likely from recent
+  Veletia/Pomeranian conquests). Konrad II Wettin's Lausitz and Boleslav's
+  Veletia are the most likely sources; normal for freshly conquered territory.
+
+
+================================================================
+BRETISLAV II — CHARACTER (1088.10.12)
+================================================================
+
+  id 38159  |  Age 30  |  Diplomacy tier 4  |  Eff. diplomacy 24
+  Focus: Diplomacy — Majesty
+  Personality: compassionate, honest, generous
+  Languages: Czech Slovak  (High German attempt failed; accepting this)
+  Personal relations: Chval (best friend), Hildegard (soulmate), Zoe (friend)
+  Heir: id 33299 (confirm who this is in-game; only child Rejna is daughter)
+
+HEINRICH IV RELATIONSHIP
+  Heinrich opinion of Bretislav: -19 (was -29; improving slowly)
+  Bretislav's opinion of Heinrich: -25 (hate -15, insulted -10)
+  Bretislav holds Steward position on the Imperial Council.
+  Long game: keep up the council role, avoid provocations, let modifiers decay.
+  High German is not happening for now — accept the "Czech" nickname and focus
+  on building realm strength so the cultural friction matters less.
+
+
+================================================================
+FAMILY & SUCCESSION
+================================================================
+
+  Hildegard (soulmate, +40 opinion) — relationship strong; actively romancing.
+  Children: Rejna (daughter, only child). Succession is thin.
+  Bretislav is 30 — still young; more children expected as romancing continues.
+
+  Next actions when children arrive:
+    — First son: designate heir and track education carefully
+    — Rejna: betrothal candidate for Poland (Piast match, long-term angle)
+    — Subsequent children: plan for additional dynastic alliances
+
+ZÁŠTITA (id 16841771, age ~14)
+  Status: "promised to the clergy" — clerical vows accepted as a child.
+  Will formally join clergy at adulthood (~1091). No further action needed.
+  Wardship plan was dropped (Realm Cleric unavailable as guardian).
+  Outcome is effectively the same: Záštita on the clerical path.
+
+OTHER BROTHERS AT COURT
+  Matouš (b. 1077, age ~10): still a child; too young for titles.
+  Vratislav (b. 1081, age ~7): infant; long-term.
+  Both in court; no immediate planning needed.
+
+
+================================================================
+OPEN THREADS (prioritized)
+================================================================
+
+[!] Berlin control: assign marshal to Berlin NOW. 7% after 3+ years is
+    unacceptable and will suppress levy output from the county indefinitely.
+
+[!] External alliance: both current alliances are internal vassals. One
+    foreign dynastic bond would significantly reduce coalition risk.
+    Candidates: a neighboring Catholic king reachable via Rejna's betrothal
+    or a negotiated alliance with a peer kingdom. Hildegard's Ludowinger
+    family is already in the realm; explore other options.
+
+[!] Konrad II Wettin (-48, angry): monitor for faction recruitment. If
+    Konrad approaches other vassals, act promptly (gift, sway, imprison).
+    The Berlin demand will eventually decay — patience is an option if he
+    stays isolated.
+
+[ ] Pomerelia: holy war when Berlin is under control and MaA are confirmed
+    at full strength. Check if still pagan (19 local slavic_pagan titles
+    suggests some pagan polities remain). This is Phase 2's final pagan step.
+
+[ ] Danish Pomeranian lands: after Pomerelia. Confirm available casus belli
+    (de jure claim as King of Pomerania vs. fabricated claim; Catholic opponent
+    so no holy war). Svend II Estrid (King of Denmark, ~87k) is the likely
+    counterpart.
+
+[ ] Phase 3 — Angrian counties: verify required titles in-game via Decision
+    tooltip. Magnus Billung (Duke of Angria, ~118k, Catholic) is the obstacle.
+    No active plan; flag for planning once Phase 2 is complete.
+
+[ ] Poland (Phase 4): long-term. Begin Piast betrothal groundwork when Rejna
+    approaches betrothal age. Bretislav's +65 standing toward Poland is a
+    good baseline.
+
+[ ] Succession: more children needed. Actively romancing Hildegard (soulmate).
+    Monitor — if no son by ~1093, consider whether additional measures are
+    available in-game.
+
+[ ] Heir clarification: heir id 33299 — confirm who this is. If it's an
+    external Přemyslid or unexpected character, understand the succession line.
+
+[ ] Salamon grievance: imprisoned_family_member -15 persists. Low priority
+    unless Salamon appears in a faction or scheming context.
+
+[ ] Giselher von Lóningen (-16): low priority; periodic gifts to keep neutral.
+
+[ ] Development: Berlin (dev 6) is the priority investment once control
+    is restored. Military and urban building categories missing from domain.
+
+[ ] Vassal low-control (9 counties): normal post-conquest lag; should
+    resolve organically. If persistent after next save, identify which
+    vassals are affected and act.
