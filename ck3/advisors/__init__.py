@@ -84,6 +84,14 @@ class Council:
             self._reports["terrain"] = TerrainEvaluator(self.gs, self.char_id).report()
         return self._reports["terrain"]
 
+    @property
+    def market_report(self):
+        """MarketReport — trade markets in the realm, used by Steward."""
+        if "market" not in self._reports:
+            from ck3.evaluators.market import MarketEvaluator
+            self._reports["market"] = MarketEvaluator(self.gs, self.char_id).report()
+        return self._reports["market"]
+
     # ── Advisor access ────────────────────────────────────────────────────── #
 
     @property

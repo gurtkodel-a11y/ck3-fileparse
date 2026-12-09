@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from parse_gamestate import parse
 from ck3.gamestate import GameState
 
-ALL_MODULES = ["military", "culture", "relationships", "terrain"]
+ALL_MODULES = ["military", "culture", "relationships", "terrain", "market"]
 
 
 def _char_display(gs: GameState, char_id: int) -> str:
@@ -69,7 +69,11 @@ def main():
     modules = args.modules or ALL_MODULES
 
     print(f"Reading {path.name} …", file=sys.stderr)
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix == ".gz":          # compressed fixtures from scripts/slice_fixture.py
+        import gzip
+        text = gzip.open(path, "rt", encoding="utf-8", errors="ignore").read()
+    else:
+        text = path.read_text(encoding="utf-8", errors="ignore")
 
     print("Parsing …", file=sys.stderr)
     raw = parse(text)
@@ -113,6 +117,11 @@ def main():
         from ck3.evaluators.terrain import TerrainEvaluator
         print(divider)
         print(TerrainEvaluator(gs, char_id).report().summary())
+
+    if "market" in modules:
+        from ck3.evaluators.market import MarketEvaluator
+        print(divider)
+        print(MarketEvaluator(gs, char_id).report().summary())
 
     print(divider)
 

@@ -24,7 +24,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 from parse_gamestate import parse
 from ck3.gamestate import GameState
 
-ALL_MODULES = ["military", "culture", "relationships", "terrain"]
+ALL_MODULES = ["military", "culture", "relationships", "terrain", "market"]
 _BINARY_MAGIC = (b"SAV0", b"U1\x01", b"U1\x00")
 
 
@@ -170,6 +170,11 @@ def main():
         from ck3.evaluators.terrain import TerrainEvaluator
         print(divider)
         print(TerrainEvaluator(gs, char_id).report().summary())
+
+    if "market" in modules:
+        from ck3.evaluators.market import MarketEvaluator
+        print(divider)
+        print(MarketEvaluator(gs, char_id).report().summary())
 
     print(divider)
 

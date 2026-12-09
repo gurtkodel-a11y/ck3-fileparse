@@ -143,6 +143,8 @@ binary magic bytes (`SAV0`, `U1\x01`, `U1\x00`), which mark ironman saves.
 parse_gamestate.py          Clausewitz tokeniser + iterative parser
 run_report.py               CLI: parse a save, run selected evaluators, print report
 run_council.py              CLI: parse a save, run selected council advisors, print briefs
+run_market.py               CLI: trade market report on the latest save; `--market NAME`
+                            profiles any market, home or foreign
 run_latest.py               Windows convenience: finds the most recent non-ironman .ck3 in
                             %USERPROFILE%\...\save games\, extracts on-the-fly via zipfile,
                             and runs the full report — no separate extraction step needed.
@@ -151,6 +153,18 @@ run_latest.py               Windows convenience: finds the most recent non-ironm
 scripts/
   watch_autosaves.py        Run on gaming PC: watches for new saves, copies to sample-saves/
   extract_snapshots.py      Run on Mac: extracts .ck3 save files to plaintext
+  extract_market_fixture.py Shrinks a 1.21 save to a ~900 KB fixture the market evaluator runs on;
+                            load_fixture() gives a GameState with no save present
+
+tests/
+  test_market_fixture.py    Offline regression test (python -m unittest tests.test_market_fixture)
+                            against the Murchad 1066.12.17 fixture; values user-validated in game
+  slice_fixture.py          Cuts a full save to a small test fixture (121 MB -> ~6 MB .txt.gz) keeping
+                            all title holders + the focus character's circle; `--verify` diffs every
+                            evaluator's output on full vs slice (name ordinals masked). Fixtures live in
+                            sample-saves/fixtures/ (git-tracked); run_report/run_council read .gz directly.
+                            NOT loadable in-game — for testing our parser/evaluators only.
+  serialize_gamestate.py    dict -> Clausewitz text (round-trip safe); used by the slicer
 
 ck3/
   __init__.py
@@ -160,6 +174,8 @@ ck3/
   province_data.py          Static game data loader: terrain + barony→province bridge
   culture_data.py           Static culture definitions loader: CultureDef, pillar/tradition labels,
                             RELIGION_FAMILY_LABELS
+  trade_data.py             Static trade loader (1.21+): goods (definition order = save's
+                            good_balances index), categories, toll rates, road distances
   maa_data.py               Static MaA type definitions loader: MaaDef, maa_class_label(),
                             load_maa_definitions() — reads game/common/men_at_arms_types/
   trait_data.py             Static trait loader: _parse_traits() single-pass → categories +
@@ -190,6 +206,10 @@ ck3/
     culture.py              CultureEvaluator   → CultureReport
     relationships.py        RelationshipsEvaluator → RelationshipsReport
     terrain.py              TerrainEvaluator   → TerrainReport
+    market.py               MarketEvaluator    → MarketReport (realm markets, commissions,
+                            client merchants); .market(id) profiles any market.
+                            Feeds the Steward's "Trade" section. Validated against
+                            Murchad of Munster 1066 (production, shortages, routes)
     matchmaker.py           find_candidates(gs, char_id, **filters) → MatchmakerReport
                             Screens the save's unmarried population for betrothal/marriage
                             candidates. Filters: faith_mode, age_window, track (noble/
@@ -741,7 +761,7 @@ python3 run_report.py sample-saves/extracted/<save>.txt --modules military
 python3 run_report.py sample-saves/extracted/<save>.txt 18269 --modules culture relationships
 ```
 
-Available modules: `military`, `culture`, `relationships`, `terrain` (default: all four).
+Available modules: `military`, `culture`, `relationships`, `terrain`, `market` (default: all five).
 Parse/load progress goes to stderr; report content to stdout.
 
 ```bash

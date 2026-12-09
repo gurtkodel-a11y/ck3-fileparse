@@ -27,6 +27,11 @@ mechanics/ck3_1_21_reference/
   save_samples/
     samples_trade_districts_religion.json   real records: markets, routes, rites, faiths, merchants...
     samples_enumerations.json               censuses: route modes, tasks, goods, top-level keys...
+    murchad_1066_trade_records.json         untrimmed Munster market (Sep vs Dec), routes incl. a commission,
+                                            client merchant + company title + tributary contract, council tasks
+    murchad_1066_12_17_market_fixture.json.gz   pruned save (922 markets, 829 routes) that MarketEvaluator runs on
+                                            with no save: scripts/extract_market_fixture.py (build / load_fixture);
+                                            test: python -m unittest tests.test_market_fixture
   buildings/ districts/ trade/ religion/    Paradox's own *.info docs + a few small data files
   misc/game_file_inventory_1.21.1.1.txt     file names of the new game-data folders
 ```
@@ -131,9 +136,22 @@ modifiers, toll_level, next_toll_change_date, last_toll_change_enactor, toll_exc
 - 14 categories seen in markets: alcohol, base_metals, beasts_of_burden, carpentry_supplies, cereals,
   clothes, comforts, fabrics, incense, jewelry_materials, luxury_consumption, luxury_items, meat,
   precious_metals.
-- **`good_balances` is keyed by a numeric index (0–43), not a name.  [guess]** the index is the position
-  of the good in `game/common/trade/trade_good_types/basic_trade_goods.txt` (43 goods appear in
-  transactions).  *Unverified — first thing to check* (compare a category total to the sum of its goods).
+- **`good_balances` is keyed by a numeric index (0–43), not a name.  [save+game]** The index is the 0-based
+  position of the good in the install's `common/trade/trade_good_types/basic_trade_goods.txt` (44 goods).
+  Confirmed on Murchad 1066.9.25, Munster market (id 23): index 11 export 38.5 = a route's cattle buy;
+  index 40 import 25 = a route's salt sell.
+- **[guess, from the same market's arithmetic]** `total_production` = output; `production`/`surplus` = what is
+  left after local use (before exports); `need` = demand local output didn't cover (met by `import`).
+- `location` is a barony *title* id (Munster: b_waterford).  `titles` are the member barony title ids.
+- Commissioning (`character_interactions/11_gdp_merchant_interactions.txt`): costs prestige, lasts 10 years,
+  client merchants only, and only goods with an unfulfilled need in the chosen market.
+- Commission route in the save (Murchad 1066.12.17, route 818): `mode: commission`, `owner` = merchant,
+  `commissioner`, `commission_expiration`, no `gold` key.
+- **Reach [inference]:** shortest path over `common/roads/road_types` (cost = provinces - 1) from the market:
+  every good the player was offered had a spare surplus within 13; every one not offered, 17 or more.
+  `NTrade.BASE_MAX_TRADE_ROUTE_LENGTH = 10` before bonuses.  The real test is engine code
+  (`can_create_commission_trade_route`).
+- `company_size_small` displays as "Aspiring Business" (medium "Trade Establishment", large "Prominent Company").
 - Toll levels defined in `trade/_toll_levels.info`.
 
 **Routes** — `trade_routes.database[id]` (890): `{ owner, mode, created, path:[province ids], roads:[road ids],
@@ -239,7 +257,8 @@ worldliness, holy_order_type, tenet}` (holy orders belong to a *rite*, and have 
    district *types* surfaced, no construction-in-progress (`holding_construction`) shown.
 2. Culture/faith display: faith names still show raw tags; **rite is not surfaced at all** (only its faith);
    personal tenets (`playable_data.tenets`) unread; `tenet` vs rite-tenet status ignored.
-3. Nothing reads trade (markets, routes, monopolies, roads) or merchant/company titles; the relationships
+3. `evaluators/market.py` reads markets and routes; monopolies, road tiers, toll exceptions, client-contract
+   terms, charters and company expertise are still unread.  The relationships
    report still labels company vassals by raw key ("C Merchant 762") — use `title_name_data.name`.
 4. `maa_data`, `trait_data`, `culture_data`, `province_data` load repo `game/` files — all stale vs 1.21.
 5. Prosperity values are shown in a column labelled "Dev"; prosperity's scale/meaning is unconfirmed.
