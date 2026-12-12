@@ -404,6 +404,35 @@ sample-saves/               See sample-saves/README.md for the full data-hygiene
 - No breakdown of current levy vs. current MaA (save doesn't store them separately)
 - Neutral armies are omitted from the field army report (intentional — too noisy)
 
+### Market (`ck3/evaluators/market.py`)
+**Validated in game against Murchad 1066.12.17 and Vratislav 1066.10.11 / 1070.7.2**
+
+Game-confirmed rules (details in the module docstring):
+- Good shortage = `need - production - import` (`production` = output left over
+  after building needs); category shortage the same, and additional to it.
+- The game's "Surplus" is after exports (`surplus - export`).
+- Route/transaction gold = `amount * price_per_unit` (sell +, buy -), per month.
+- Source-distance list is capped at 25 road steps; market names get the duchy
+  appended when two collide (Moravia / Moray).
+
+**Not yet validated (check in game, ideally with debug mode on):**
+- **Market conditions** (`modifier` / `modifiers` on markets: sieged, raided,
+  epidemic, per-merchant modifiers; toll exceptions; toll-change lockouts).
+  Parsed and displayed, but the player could not see them in the normal UI —
+  compare against the market tooltip / debug view. Labels name the modifier only;
+  effect direction/size is not mapped.
+- **Toll income estimate** = toll rate x value of goods merchants *buy* at the
+  market. One data point (Bohemia 1070.7.2: 3% x 6.77 = 0.20, ledger +0.2).
+  Re-check against the ledger next playthrough, ideally after a toll change.
+- Ruler-owned route label ("ruler's profit route", e.g. the Gotlander Wine Route
+  owner) and the route's in-game name (not stored in the save).
+- Market owner = holder of the market's barony (assumption).
+- Save `trader` records (character, task, aptitude) on routes are not surfaced.
+
+**Known gaps:** no per-market income beyond the toll estimate (the save stores
+only total `alive_data.income`); republic rulers print as "Duke of X", not
+"Grand Mayor".
+
 ### Culture (`ck3/evaluators/culture.py`)
 **Validated against Vratislav II 1083 and Murchad 1080**
 

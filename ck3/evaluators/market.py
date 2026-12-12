@@ -11,7 +11,21 @@ MarketEvaluator.find(query)       — market ids matching a name
 Save-field readings, validated against Murchad of Munster, 1066:
   good_balances index → trade_data.goods() position
   total_production = output; surplus = left after local use, before exports
-  need = demand local output did not cover (filled by `import`)
+  (the game's own "Surplus" column is AFTER exports, i.e. surplus - export)
+  need = demand still open after the first local output went to building
+         needs; `production` = output left over to meet it; shortage =
+         need - production - import (validated vs game, Vratislav 1070.7.2:
+         honey 15-1.75 = 13.25, horses 15-2.5 = 12.5, furs 165-1.25-62.2 =
+         101.5, Moravia textiles 63-2 = 61).  Category shortages are separate
+         and additional (comforts 55 - 15 - 1 = 39).
+  route gold = sum of amount * price_per_unit over its transactions (sells
+         positive, buys negative), per month; matches the game's per-market,
+         per-good breakdown exactly.
+
+  toll income (estimate) = toll rate x value of goods merchants BUY at the
+         market (all routes).  One data point: Vratislav 1070.7.2, Bohemian
+         Market, 3% x 6.77 = 0.20; the game's ledger shows +0.2.  Selling-side
+         and all-trade variants give 0.77 / 0.97, which do not fit.
 
 Not confirmed:
   - The market owner is taken to be the holder of the market's barony.  In the
@@ -28,11 +42,37 @@ from dataclasses import dataclass, field
 
 from ck3 import trade_data as td
 from ck3.gamestate import GameState
-from ck3.names import decode_name
+from ck3.names import decode_name, char_label
 from ck3.province_data import load_barony_provinces
 
 _NO_CHAR = 4294967295
 _MIN_AMOUNT = 0.5          # ignore smaller surpluses / shortages
+_MAX_SOURCE_DISTANCE = 25  # road steps; farther supply is not practical
+_RULER_TIERS = ("c_", "d_", "k_", "e_")
+_NO_DATE = "1.1.1"
+
+
+def modifier_label(key: str) -> str:
+    """'gdp_epidemic_2_trade_modifier' -> 'Epidemic 2 (trade)'."""
+    k = key
+    for pre in ("gdp_market_", "gdp_", "trade_good_"):
+        if k.startswith(pre):
+            k = k[len(pre):]
+            break
+    suffix = ""
+    for tail, text in (("_capacity_modifier", " (capacity)"), ("_trade_modifier", " (trade)"),
+                       ("_modifier", "")):
+        if k.endswith(tail):
+            k, suffix = k[: -len(tail)], text
+            break
+    return k.replace("_", " ").capitalize() + suffix
+
+
+def _date_key(d: str):
+    try:
+        return tuple(int(x) for x in d.split("."))
+    except ValueError:
+        return (0, 0, 0)
 
 
 # --------------------------------------------------------------------------- #
@@ -45,16 +85,19 @@ class GoodBalance:
     produced: float        # total local output
     surplus: float         # left after local use (before exports)
     exported: float
-    need: float            # demand not covered locally
+    need: float            # total demand
     imported: float
+    local: float = 0.0           # output left over toward the open need
+    distribution: float = 0.0    # part of `imported` carried by distribution routes
 
     @property
     def spare(self) -> float:
+        """The game's "Surplus": left after exports."""
         return max(0.0, self.surplus - self.exported)
 
     @property
     def shortage(self) -> float:
-        return max(0.0, self.need - self.imported)
+        return max(0.0, self.need - self.local - self.imported)
 
 
 @dataclass
@@ -78,6 +121,12 @@ class Transaction:
     amount: float
     price: float
 
+    @property
+    def gold(self) -> float:
+        """Monthly gold this trade moves for the route: sells +, buys -."""
+        value = self.amount * self.price
+        return value if self.kind == "sell" else -value
+
 
 @dataclass
 class RouteInfo:
@@ -92,9 +141,11 @@ class RouteInfo:
     profit: float | None
     commissioner_id: int | None
     expires: str
+    ruler_owned: bool = False
 
     def describe(self, market_id: int | None = None) -> list[str]:
-        head = (f"{self.owner_label} — {self.mode} route, "
+        kind = "ruler's " + self.mode if self.ruler_owned else self.mode
+        head = (f"{self.owner_label} — {kind} route, "
                 f"{', '.join(td.good_label(g) for g in self.goods)}")
         if self.expires:
             head += f" (until {self.expires})"
@@ -102,12 +153,22 @@ class RouteInfo:
         for t in self.transactions:
             lines.append(
                 f"  {t.kind:<4} {t.amount:>7.1f} {td.good_label(t.good):<12} in {t.market_name}"
+                f"  ({t.gold:+.2f} gold)"
             )
         if not self.transactions:
             lines.append("  no trades recorded last month")
         if self.profit is not None:
-            lines.append(f"  route gold: {self.profit:.2f}")
+            lines.append(f"  route gold: {self.profit:+.2f} per month")
         return lines
+
+
+@dataclass
+class Condition:
+    """A timed modifier on a market (or on one merchant's dealings there)."""
+    label: str
+    stacks: int
+    until: str                     # latest expiry among the stacks
+    who: str = ""                  # merchant name, for per-merchant modifiers
 
 
 @dataclass
@@ -137,6 +198,15 @@ class MarketProfile:
     categories: list[CategoryNeed]
     routes: list[RouteInfo]
     sources: list[Source]
+    conditions: list[Condition] = field(default_factory=list)
+    toll_lock_until: str = ""      # tolls cannot be changed before this date
+    toll_lock_by: str = ""
+    toll_exceptions: list[str] = field(default_factory=list)
+    toll_base: float = 0.0         # monthly value of goods merchants buy here
+
+    @property
+    def toll_estimate(self) -> float:
+        return self.toll_base * self.toll_rate
 
     def shortages(self) -> list[tuple[str, float]]:
         """(label, amount) for every unfilled good or category need."""
@@ -159,26 +229,44 @@ class MarketProfile:
         lines.append(
             f"  Realm share: {self.baronies_in_realm} of {self.baronies_held} held baronies"
         )
+        if self.toll_base:
+            lines.append(
+                f"  Est. toll take: {self.toll_estimate:+.2f} gold/month for the owner "
+                f"(estimate: {self.toll_rate:.0%} of {self.toll_base:.2f} bought here)")
+        if self.toll_lock_until:
+            by = f" (last set by {self.toll_lock_by})" if self.toll_lock_by else ""
+            lines.append(f"  Toll change locked until {self.toll_lock_until}{by}")
+        for e in self.toll_exceptions:
+            lines.append(f"  Toll exception: {e}")
+        if self.conditions:
+            lines.append("  Conditions:")
+            for c in self.conditions:
+                who = f" [{c.who}]" if c.who else ""
+                n = f" x{c.stacks}" if c.stacks > 1 else ""
+                until = "" if c.until.startswith("9999") else f" until {c.until}"
+                lines.append(f"    {c.label}{n}{who}{until}")
 
         made = sorted((g for g in self.goods if g.produced >= _MIN_AMOUNT),
                       key=lambda g: -g.produced)
-        lines.append(f"\n  {'Produced':<14}{'Made':>8}{'Surplus':>9}{'Exported':>10}")
+        lines.append(f"\n  {'Produced':<14}{'Made':>8}{'Exported':>10}{'Surplus':>9}")
         for g in made:
             lines.append(f"  {td.good_label(g.good):<14}{g.produced:>8.1f}"
-                         f"{g.surplus:>9.1f}{g.exported:>10.1f}")
+                         f"{g.exported:>10.1f}{g.spare:>9.1f}")
 
         imported = [g for g in self.goods if g.imported >= _MIN_AMOUNT]
         if imported:
             lines.append("\n  Imports: " + ", ".join(
-                f"{td.good_label(g.good)} {g.imported:.1f} of {g.need:.1f}" for g in imported))
+                f"{td.good_label(g.good)} {g.imported:.1f} of {g.need:.1f}"
+                + (f" ({g.distribution:.1f} by distribution)" if g.distribution >= _MIN_AMOUNT else "")
+                for g in imported))
         short = self.shortages()
         lines.append("  Shortages: " + (", ".join(f"{n} {a:.1f}" for n, a in short) or "none"))
 
         if self.sources:
-            lines.append("\n  Nearest spare supply for shortages (road steps, approximate):")
+            lines.append(f"\n  Nearest spare supply for shortages (road steps, approximate, within {_MAX_SOURCE_DISTANCE}):")
             for s in self.sources:
                 lines.append(f"    {td.good_label(s.good):<12}{s.distance:>4}  "
-                             f"{s.market_name} ({s.spare:.1f} spare)")
+                             f"{s.market_name} — {s.spare:.1f} spare")
 
         lines.append(f"\n  Routes stopping here ({len(self.routes)}):")
         for r in self.routes:
@@ -249,14 +337,42 @@ class MarketEvaluator:
             return "nobody"
         return decode_name(char.get("first_name", "?"))
 
-    def market_name(self, market_id: int) -> str:
+    def _base_market_name(self, market_id: int) -> str:
         duchy = self._title((self._markets.get(market_id) or {}).get("duchy"))
         data = duchy.get("title_name_data") or {}
         adjective = data.get("adj") or self._title_name(duchy)
         return f"{adjective} Market"
 
+    def market_name(self, market_id: int) -> str:
+        """Adjective + Market; the duchy is added when two markets share it
+        (Moravia and Moray are both "Moravian")."""
+        if not hasattr(self, "_dup_names"):
+            counts: dict[str, int] = {}
+            for mid in self._markets:
+                n = self._base_market_name(mid)
+                counts[n] = counts.get(n, 0) + 1
+            self._dup_names = {n for n, c in counts.items() if c > 1}
+        name = self._base_market_name(market_id)
+        if name in self._dup_names:
+            duchy = self._title((self._markets.get(market_id) or {}).get("duchy"))
+            name += f" ({self._title_name(duchy)})"
+        return name
+
+    def _is_ruler(self, char_id) -> bool:
+        """Holds a county-or-higher title (not just a merchant family)."""
+        char = self.gs.character(char_id) or {}
+        domain = (char.get("landed_data") or {}).get("domain", [])
+        for tid in domain if isinstance(domain, list) else [domain]:
+            title = self._title(tid)
+            if (title.get("type") != "title_type_merchant_family"
+                    and str(title.get("key", "")).startswith(_RULER_TIERS)):
+                return True
+        return False
+
     def _merchant_label(self, char_id) -> str:
         char = self.gs.character(char_id) or {}
+        if self._is_ruler(char_id):
+            return char_label(char, self.gs, char_id)
         domain = (char.get("landed_data") or {}).get("domain", [])
         for tid in domain if isinstance(domain, list) else [domain]:
             title = self._title(tid)
@@ -297,6 +413,8 @@ class MarketEvaluator:
                 exported=float(b.get("export", 0)),
                 need=float(b.get("need", 0)),
                 imported=float(b.get("import", 0)),
+                local=float(b.get("production", 0)) if b.get("need", 0) else 0.0,
+                distribution=float(b.get("distribution_import", 0)),
             ))
         return out
 
@@ -319,18 +437,24 @@ class MarketEvaluator:
             for t in r.get("transactions", []) if isinstance(t, dict)
         ]
         owner = r.get("owner")
+        goods = list(r.get("trade_goods", []))
+        if r.get("mode") == "distribution":
+            # a distribution route lists everything it *may* carry; show what moved
+            moved = {t.good for t in transactions}
+            goods = [g for g in goods if g in moved]
         return RouteInfo(
             route_id=route_id,
             owner_id=owner,
             owner_label=self._merchant_label(owner),
             mode=r.get("mode", "?"),
-            goods=list(r.get("trade_goods", [])),
+            goods=goods,
             stops=[self.market_name(m) for m in stop_ids],
             stop_ids=stop_ids,
             transactions=transactions,
             profit=r.get("gold"),
             commissioner_id=r.get("commissioner"),
             expires=r.get("commission_expiration", ""),
+            ruler_owned=self._is_ruler(owner),
         )
 
     def _sources(self, market_id: int, balances: list[GoodBalance],
@@ -349,7 +473,7 @@ class MarketEvaluator:
             if other == market_id:
                 continue
             distance = distances.get(self._province(other))
-            if distance is None:
+            if distance is None or distance > _MAX_SOURCE_DISTANCE:
                 continue
             for g in self._good_balances(other):
                 if g.good not in wanted or g.spare < _MIN_AMOUNT:
@@ -375,6 +499,35 @@ class MarketEvaluator:
             if q in text:
                 hits.append(mid)
         return hits
+
+    def _toll_base(self, market_id: int) -> float:
+        """Monthly value of goods merchants buy at this market, over all routes."""
+        total = 0.0
+        for r in self._routes.values():
+            if market_id not in r.get("trade_markets", []):
+                continue
+            for t in r.get("transactions", []):
+                if isinstance(t, dict) and t.get("trade_market") == market_id \
+                        and t.get("type") == "buy":
+                    total += float(t.get("amount", 0)) * float(t.get("price_per_unit", 0))
+        return total
+
+    def _conditions(self, m: dict) -> list[Condition]:
+        grouped: dict[str, list[str]] = {}
+        raw = m.get("modifier") or []
+        for x in raw if isinstance(raw, list) else [raw]:
+            if isinstance(x, dict) and x.get("modifier"):
+                grouped.setdefault(x["modifier"], []).append(str(x.get("expiration_date", "")))
+        out = [Condition(modifier_label(k), len(v), max(v, key=_date_key))
+               for k, v in grouped.items()]
+        for cid, entry in (m.get("modifiers") or {}).items():
+            mod = entry.get("modifier") if isinstance(entry, dict) else None
+            for x in mod if isinstance(mod, list) else [mod]:
+                if isinstance(x, dict) and x.get("modifier"):
+                    out.append(Condition(modifier_label(x["modifier"]), 1,
+                                         str(x.get("expiration_date", "")),
+                                         self._char_name(int(cid))))
+        return sorted(out, key=lambda c: (c.who != "", c.label))
 
     def market(self, market_id: int) -> MarketProfile:
         """Full profile of one market, whether or not it is in the realm."""
@@ -415,6 +568,16 @@ class MarketEvaluator:
             routes=[self._route(rid) for rid, r in self._routes.items()
                     if market_id in r.get("trade_markets", [])],
             sources=self._sources(market_id, balances, needs),
+            conditions=self._conditions(m),
+            toll_lock_until=(m.get("next_toll_change_date")
+                             if m.get("next_toll_change_date") not in (None, _NO_DATE) else ""),
+            toll_lock_by=(self._char_name(m["last_toll_change_enactor"])
+                          if m.get("last_toll_change_enactor") is not None else ""),
+            toll_exceptions=[
+                f"{self._char_name(e.get('character'))}: "
+                f"{td.toll_label(e.get('toll_level', ''))} until {e.get('end_date', '?')}"
+                for e in (m.get("toll_exceptions") or []) if isinstance(e, dict)],
+            toll_base=self._toll_base(market_id),
         )
 
     def report(self) -> MarketReport:
