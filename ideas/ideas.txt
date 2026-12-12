@@ -330,3 +330,21 @@ experiment (one playtest, a few real snapshots, an actual git diff) before
 committing to it as a convention.
 Status: parked — interesting, but we're deliberately not chasing it mid-playtest.
 Revisit when we want a "historical record" tool and have a slow afternoon.
+
+---
+
+Raiding planner (Military evaluator expansion) — from playtest6 council, 867-02-11
+Context: Sigurdr (tribal Norse duke, Sjælland) intends to stay defensive against
+Jylland, build up economy/forts at home, hold the line with alliances (possibly
+Björn of Uppland), and raid for gold/prestige. Raiding is available to him now.
+Wanted: a raiding section/evaluator that
+  - lists reachable raid targets (coastal/river-reachable counties, by travel time/season)
+  - scores each on RISK (garrison/levy, fort level, ruler's troops, allies who'd
+    respond, faith/culture/diplomatic fallout, whether the target is an ally/relative)
+    and likely YIELD (holding wealth/development, buildings, loot per raid-day)
+  - plots a route/course (multi-target chain, raid duration, return trip)
+  - shows own raid_army state (duration, target, loot) — currently military.py only
+    treats raid_army as a boolean (see CLAUDE.md, Northern Lords risk area)
+Prereqs: model raid_army duration/target/loot fields; sea/river travel distances
+(geography.py has zones only, not travel cost); verify yield formula in game files.
+Status: noted, not started. Do after the Marshal/Steward defensive priorities are settled.
