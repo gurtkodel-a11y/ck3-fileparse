@@ -3,3 +3,5 @@ __pycache__/
 snapshots/extracted/
 sample-saves/**
 !sample-saves/README.md
+!sample-saves/fixtures/
+!sample-saves/fixtures/*.gz

@@ -71,7 +71,11 @@ def main():
     advisors = args.advisors or ALL_ADVISORS
 
     print(f"Reading {path.name} …", file=sys.stderr)
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    if path.suffix == ".gz":          # compressed fixtures from scripts/slice_fixture.py
+        import gzip
+        text = gzip.open(path, "rt", encoding="utf-8", errors="ignore").read()
+    else:
+        text = path.read_text(encoding="utf-8", errors="ignore")
 
     print("Parsing …", file=sys.stderr)
     raw = parse(text)
