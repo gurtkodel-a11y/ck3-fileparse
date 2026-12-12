@@ -348,3 +348,18 @@ Wanted: a raiding section/evaluator that
 Prereqs: model raid_army duration/target/loot fields; sea/river travel distances
 (geography.py has zones only, not travel cost); verify yield formula in game files.
 Status: noted, not started. Do after the Marshal/Steward defensive priorities are settled.
+
+---
+
+Kinship trace: Björn Munso <-> Sigurdr (playtest6, 867-02-11)
+Open question from the holding council: Björn Munso (Duke of Uppland, culture head,
+shares rival Élla) is 4th in Sigurdr's succession line, but the briefs don't explain
+why. Need to find the link (common ancestor? dynasty/house chain? partition-law
+artifact?) to learn whether the "propose alliance to family member" prompt can
+reach him. Alliance with Björn is preferred over pressing the Uppland claims.
+To do: walk family_data from both characters (Sigurdr id 19160) to the nearest
+common ancestor, or inspect succession/inheritance_child_line. Needs the save
+(only on the gaming PC). Status: noted, not started; script not written.
+
+Strategic direction (player decision, 867-02-11): no alliance with Bagsecg of Jylland;
+long-term aim is to vassalize him by creating the Kingdom of Denmark.
