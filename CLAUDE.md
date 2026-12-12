@@ -145,6 +145,11 @@ run_report.py               CLI: parse a save, run selected evaluators, print re
 run_council.py              CLI: parse a save, run selected council advisors, print briefs
 run_market.py               CLI: trade market report on the latest save; `--market NAME`
                             profiles any market, home or foreign
+hold_council.py             "Holding council": finds the newest save, parses ONCE, writes a facts dossier
+                            (council seats vs. court alternatives, finances, laws, succession, claims,
+                            household, intrigue sweep with positive control) + all evaluator/advisor
+                            reports + a run log. `--out DIR` (e.g. assessments/playtestN/council), `--json`.
+                            The advisor then writes in-voice briefs from these files.
 run_latest.py               Windows convenience: finds the most recent non-ironman .ck3 in
                             %USERPROFILE%\...\save games\, extracts on-the-fly via zipfile,
                             and runs the full report — no separate extraction step needed.
@@ -170,6 +175,8 @@ ck3/
   __init__.py
   gamestate.py              GameState wrapper + all lookup indices
   geography.py              Region definitions + interaction-proximity zones
+  savefile.py               find_latest_save(), read_gamestate_text() for .ck3/.txt/.gz (no extraction step)
+  council_dossier.py        build_dossier(gs, char_id) -> Dossier (.to_markdown()/.to_dict()); used by hold_council.py
   names.py                  Name decoding, house labels, ordinals, char_label()
   province_data.py          Static game data loader: terrain + barony→province bridge
   culture_data.py           Static culture definitions loader: CultureDef, pillar/tradition labels,
@@ -314,6 +321,9 @@ sample-saves/               See sample-saves/README.md for the full data-hygiene
   hex codepoint; remaining `_` = word separator
 - Single-letter diacritics: `A_→á  E_→é  I_→í  O_→ó  U_→ú  C_→ç  N_→ñ
   Z_→ź  S_→š  R_→ř  L_→ł`
+- Old Norse letters: `D_→ð`; `T_→Þ` at word start, `ð` elsewhere (`T_orfinnr`→Þorfinnr,
+  `SigurT_r`→Sigurðr). Not matched after two capitals (keeps `EAST_FRANCIA` intact).
+  Regression test: `python -m unittest tests.test_names`
 - Double-letter carons (háček): `CC_→č/Č  EE_→ě/Ě` — regex puts these **first**
   so they win over the single-letter `C_` and `E_` forms
 - Capitalisation rule: diacritic is uppercase when the match starts at position 0

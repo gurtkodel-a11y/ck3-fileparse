@@ -33,11 +33,17 @@ _UPPER_DIACRITICS: dict[str, str] = {
     "R": "ř", "L": "ł",
     # Double-letter forms (caron / háček)
     "CC": "č", "EE": "ě",
+    # Icelandic/Old Norse letters.  "D_" is always eth.  "T_" is thorn at the
+    # start of a word (T_orfinnr → Þorfinnr) but eth elsewhere (SigurT_r →
+    # Sigurðr, GuT_mundr → Guðmundr) — see _replace_diacritic.
+    "D": "ð",
 }
 
+# T_/D_ (thorn/eth) are not matched after two capitals, so all-caps keys such
+# as "EAST_FRANCIA" keep their underscore-as-separator reading.
 # Double-letter forms must come first in the alternation so they win over
 # the single-letter forms when both could match (e.g. "CC_" vs "C_").
-_DIACRITIC_RE  = re.compile(r"(CC|EE|[AEIOUCNZSLR])_")
+_DIACRITIC_RE  = re.compile(r"(CC|EE|[AEIOUCNZSLR]|(?<![A-Z][A-Z])[TD])_")
 _CJK_RE        = re.compile(r"_([0-9A-Fa-f]{4})")
 
 # Characters that begin a new "word" — diacritics after these should be uppercase
@@ -61,15 +67,20 @@ def decode_name(raw: str) -> str:
         decode_name("CU__Uladh")            → "Cú Uladh"
         decode_name("Daheng_5927_4EA8")     → "Daheng大亨"
         decode_name("KiliC_")               → "Kiliç"
+        decode_name("T_orfinnr")            → "Þorfinnr"
+        decode_name("SigurT_r")             → "Sigurðr"
+        decode_name("RO_gnfrI_D_r")         → "Rógnfríðr"
     """
     if not raw or "_" not in raw:
         return raw
 
     def _replace_diacritic(m: re.Match) -> str:
         letter = m.group(1)
-        decoded_lower = _UPPER_DIACRITICS.get(letter, letter.lower())
         # Capitalise when at the start of the string or after a word-starter
         at_word_start = m.start() == 0 or raw[m.start() - 1] in _WORD_STARTERS
+        if letter == "T":
+            return "Þ" if at_word_start else "ð"
+        decoded_lower = _UPPER_DIACRITICS.get(letter, letter.lower())
         return decoded_lower.upper() if at_word_start else decoded_lower
 
     # CJK codepoints must be decoded first: chained codepoints like
