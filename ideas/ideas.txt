@@ -330,3 +330,73 @@ experiment (one playtest, a few real snapshots, an actual git diff) before
 committing to it as a convention.
 Status: parked — interesting, but we're deliberately not chasing it mid-playtest.
 Revisit when we want a "historical record" tool and have a slow afternoon.
+
+---
+
+Raiding planner (Military evaluator expansion) — from playtest6 council, 867-02-11
+Context: Sigurdr (tribal Norse duke, Sjælland) intends to stay defensive against
+Jylland, build up economy/forts at home, hold the line with alliances (possibly
+Björn of Uppland), and raid for gold/prestige. Raiding is available to him now.
+Wanted: a raiding section/evaluator that
+  - lists reachable raid targets (coastal/river-reachable counties, by travel time/season)
+  - scores each on RISK (garrison/levy, fort level, ruler's troops, allies who'd
+    respond, faith/culture/diplomatic fallout, whether the target is an ally/relative)
+    and likely YIELD (holding wealth/development, buildings, loot per raid-day)
+  - plots a route/course (multi-target chain, raid duration, return trip)
+  - shows own raid_army state (duration, target, loot) — currently military.py only
+    treats raid_army as a boolean (see CLAUDE.md, Northern Lords risk area)
+Prereqs: model raid_army duration/target/loot fields; sea/river travel distances
+(geography.py has zones only, not travel cost); verify yield formula in game files.
+Status: noted, not started. Do after the Marshal/Steward defensive priorities are settled.
+
+---
+
+Kinship trace: Björn Munso <-> Sigurdr (playtest6, 867-02-11)
+Open question from the holding council: Björn Munso (Duke of Uppland, culture head,
+shares rival Élla) is 4th in Sigurdr's succession line, but the briefs don't explain
+why. Need to find the link (common ancestor? dynasty/house chain? partition-law
+artifact?) to learn whether the "propose alliance to family member" prompt can
+reach him. Alliance with Björn is preferred over pressing the Uppland claims.
+To do: walk family_data from both characters (Sigurdr id 19160) to the nearest
+common ancestor, or inspect succession/inheritance_child_line. Needs the save
+(only on the gaming PC). Status: noted, not started; script not written.
+
+Strategic direction (player decision, 867-02-11): no alliance with Bagsecg of Jylland;
+long-term aim is to vassalize him by creating the Kingdom of Denmark.
+
+---
+
+Councilor (faith) and Consort (spouse) evaluators — what to build and validate
+(from playtest6 holding council, 867-02-11; faith.py exists but this save exposed gaps)
+
+COUNCILOR / FAITH — should surface (player validates each against the in-game faith screen):
+  - Faith tenets: print "none" for Norse pagan in this save => almost certainly a PARSE GAP.
+    Find where the save stores tenets (faith record, doctrines list, 1.21 rite/tenet fields)
+    and show them in full (doctrines were also truncated with "...").
+  - Ruler's rite vs. faith, spiritual fulfillment + tier, head of rite, holy orders (1.21;
+    faith.py covers these, but NOT yet validated against a real 1.21 save of the player).
+  - Holy sites: which exist, who holds them, which are in/near the realm.
+  - Fervor (50 here) and, if stored, its trend; piety banked (759) and what it can buy.
+  - Realm religious makeup: who in the court/realm is non-pagan (Bléja is Christian), per-county faith.
+  - Neighbouring faiths and hostility (Christian is the large neighbour; "hostile" relation is
+    still uncomputed — needs doctrine cross-reference).
+  - Court Chaplain: skill fit (Dan, Learning 19) and what he contributes (puppet ingredients).
+  - Faith-specific actions available (holy war casus belli, conversion, reformation) as FACTS only.
+
+CONSORT / SPOUSE — should surface (validate against character + family screens):
+  - Seat fit (consort council seat) and skills; faith/culture vs. the ruler's.
+  - Opinion of the ruler and why (here -15 over the concubine); opinion modifiers both ways.
+    Needs opinion parsing (raw["opinions"], owner/target fields; not yet parsed).
+  - Her kin and politics: father/mother, siblings, heir to her house, alliances that depend on
+    the marriage (Élla alliance runs through Bléja; Élla is ALSO a mutual rival).
+  - Children: ages, traits, guardians/wards (Wards and Wardens), friendships, education focus,
+    betrothals/marriage candidates (matchmaker hook), succession order with law effects.
+  - Concubines and household conflict (Þuríðr), fertility/pregnancy state, child count vs. heir risk.
+  - Dynasty/House depth: house members, renown, legacies, adult males available, who heads whom.
+  - Culture: ruler's and spouse's culture, traditions, culture head, and the link to the children.
+  - Known mislabels to fix on the way: profile "Dynasty head: id X (you)" for unlanded courtiers.
+
+Validation approach: build each from the dossier facts, then compare to the in-game screens
+(faith window; spouse/family tabs; house window). Mark each field verified / unverified in
+the module docstring, as the market evaluator does.
+Status: noted, not started.

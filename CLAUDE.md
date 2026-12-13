@@ -151,6 +151,13 @@ binary magic bytes (`SAV0`, `U1\x01`, `U1\x00`), which mark ironman saves.
 parse_gamestate.py          Clausewitz tokeniser + iterative parser
 run_report.py               CLI: parse a save, run selected evaluators, print report
 run_council.py              CLI: parse a save, run selected council advisors, print briefs
+run_market.py               CLI: trade market report on the latest save; `--market NAME`
+                            profiles any market, home or foreign
+hold_council.py             "Holding council": finds the newest save, parses ONCE, writes a facts dossier
+                            (council seats vs. court alternatives, finances, laws, succession, claims,
+                            household, intrigue sweep with positive control) + all evaluator/advisor
+                            reports + a run log. `--out DIR` (e.g. assessments/playtestN/council), `--json`.
+                            The advisor then writes in-voice briefs from these files.
 run_latest.py               Windows convenience: finds the most recent non-ironman .ck3 in
                             %USERPROFILE%\...\save games\, extracts on-the-fly via zipfile,
                             and runs the full report — no separate extraction step needed.
@@ -159,15 +166,31 @@ run_latest.py               Windows convenience: finds the most recent non-ironm
 scripts/
   watch_autosaves.py        Run on gaming PC: watches for new saves, copies to sample-saves/
   extract_snapshots.py      Run on Mac: extracts .ck3 save files to plaintext
+  extract_market_fixture.py Shrinks a 1.21 save to a ~900 KB fixture the market evaluator runs on;
+                            load_fixture() gives a GameState with no save present
+
+tests/
+  test_market_fixture.py    Offline regression test (python -m unittest tests.test_market_fixture)
+                            against the Murchad 1066.12.17 fixture; values user-validated in game
+  slice_fixture.py          Cuts a full save to a small test fixture (121 MB -> ~6 MB .txt.gz) keeping
+                            all title holders + the focus character's circle; `--verify` diffs every
+                            evaluator's output on full vs slice (name ordinals masked). Fixtures live in
+                            sample-saves/fixtures/ (git-tracked); run_report/run_council read .gz directly.
+                            NOT loadable in-game — for testing our parser/evaluators only.
+  serialize_gamestate.py    dict -> Clausewitz text (round-trip safe); used by the slicer
 
 ck3/
   __init__.py
   gamestate.py              GameState wrapper + all lookup indices
   geography.py              Region definitions + interaction-proximity zones
+  savefile.py               find_latest_save(), read_gamestate_text() for .ck3/.txt/.gz (no extraction step)
+  council_dossier.py        build_dossier(gs, char_id) -> Dossier (.to_markdown()/.to_dict()); used by hold_council.py
   names.py                  Name decoding, house labels, ordinals, char_label()
   province_data.py          Static game data loader: terrain + barony→province bridge
   culture_data.py           Static culture definitions loader: CultureDef, pillar/tradition labels,
                             RELIGION_FAMILY_LABELS
+  trade_data.py             Static trade loader (1.21+): goods (definition order = save's
+                            good_balances index), categories, toll rates, road distances
   maa_data.py               Static MaA type definitions loader: MaaDef, maa_class_label(),
                             load_maa_definitions() — reads game/common/men_at_arms_types/
   trade_data.py             1.21 trade loader: goods (file-order index → `good_balances` ids, UNVERIFIED),
@@ -213,6 +236,10 @@ ck3/
     culture.py              CultureEvaluator   → CultureReport
     relationships.py        RelationshipsEvaluator → RelationshipsReport
     terrain.py              TerrainEvaluator   → TerrainReport
+    market.py               MarketEvaluator    → MarketReport (realm markets, commissions,
+                            client merchants); .market(id) profiles any market.
+                            Feeds the Steward's "Trade" section. Validated against
+                            Murchad of Munster 1066 (production, shortages, routes)
     matchmaker.py           find_candidates(gs, char_id, **filters) → MatchmakerReport
                             Screens the save's unmarried population for betrothal/marriage
                             candidates. Filters: faith_mode, age_window, track (noble/
@@ -317,6 +344,9 @@ sample-saves/               See sample-saves/README.md for the full data-hygiene
   hex codepoint; remaining `_` = word separator
 - Single-letter diacritics: `A_→á  E_→é  I_→í  O_→ó  U_→ú  C_→ç  N_→ñ
   Z_→ź  S_→š  R_→ř  L_→ł`
+- Old Norse letters: `D_→ð`; `T_→Þ` at word start, `ð` elsewhere (`T_orfinnr`→Þorfinnr,
+  `SigurT_r`→Sigurðr). Not matched after two capitals (keeps `EAST_FRANCIA` intact).
+  Regression test: `python -m unittest tests.test_names`
 - Double-letter carons (háček): `CC_→č/Č  EE_→ě/Ě` — regex puts these **first**
   so they win over the single-letter `C_` and `E_` forms
 - Capitalisation rule: diacritic is uppercase when the match starts at position 0
@@ -406,6 +436,35 @@ sample-saves/               See sample-saves/README.md for the full data-hygiene
 **Known gaps:**
 - No breakdown of current levy vs. current MaA (save doesn't store them separately)
 - Neutral armies are omitted from the field army report (intentional — too noisy)
+
+### Market (`ck3/evaluators/market.py`)
+**Validated in game against Murchad 1066.12.17 and Vratislav 1066.10.11 / 1070.7.2**
+
+Game-confirmed rules (details in the module docstring):
+- Good shortage = `need - production - import` (`production` = output left over
+  after building needs); category shortage the same, and additional to it.
+- The game's "Surplus" is after exports (`surplus - export`).
+- Route/transaction gold = `amount * price_per_unit` (sell +, buy -), per month.
+- Source-distance list is capped at 25 road steps; market names get the duchy
+  appended when two collide (Moravia / Moray).
+
+**Not yet validated (check in game, ideally with debug mode on):**
+- **Market conditions** (`modifier` / `modifiers` on markets: sieged, raided,
+  epidemic, per-merchant modifiers; toll exceptions; toll-change lockouts).
+  Parsed and displayed, but the player could not see them in the normal UI —
+  compare against the market tooltip / debug view. Labels name the modifier only;
+  effect direction/size is not mapped.
+- **Toll income estimate** = toll rate x value of goods merchants *buy* at the
+  market. One data point (Bohemia 1070.7.2: 3% x 6.77 = 0.20, ledger +0.2).
+  Re-check against the ledger next playthrough, ideally after a toll change.
+- Ruler-owned route label ("ruler's profit route", e.g. the Gotlander Wine Route
+  owner) and the route's in-game name (not stored in the save).
+- Market owner = holder of the market's barony (assumption).
+- Save `trader` records (character, task, aptitude) on routes are not surfaced.
+
+**Known gaps:** no per-market income beyond the toll estimate (the save stores
+only total `alive_data.income`); republic rulers print as "Duke of X", not
+"Grand Mayor".
 
 ### Culture (`ck3/evaluators/culture.py`)
 **Validated against Vratislav II 1083 and Murchad 1080**
@@ -729,7 +788,7 @@ structured around the five CK3 council roles.
 |------|-------|-------------|-------|
 | Marshal | `MarshalAdvisor` | Military, Terrain | Power posture, threats, wars, knights, defensibility |
 | Chancellor | `ChancellorAdvisor` | Relationships, Military, Culture | Vassals, alliances, external relations, hooks, heritage affinities |
-| Steward | `StewardAdvisor` | Terrain, Economy | Domain prosperity, building gaps, control, vassal summary, **trade/economy notes (routes, idle routes, tolls, needs, negative control)** |
+| Steward | `StewardAdvisor` | Terrain, Economy, Market | Domain prosperity, building gaps, control, vassal summary, **trade/economy notes (routes, idle routes, tolls, needs, negative control)** |
 | Councilor | `CouncilorAdvisor` | Culture, Faith | Faith fervor, nearby hostile/pagan faiths, holy wars, **rite/tenets/spiritual fulfillment, head of rite, chaplain puppet** |
 | Spymaster | `SpymasterAdvisor` | Relationships | Hook inventory, enemies, crime opinions, factions |
 
@@ -764,8 +823,9 @@ python3 run_report.py sample-saves/extracted/<save>.txt --modules military
 python3 run_report.py sample-saves/extracted/<save>.txt 18269 --modules culture relationships
 ```
 
-Available modules: `military`, `culture`, `relationships`, `terrain`, `economy`, `faith` (default: all).
-Tests: `python3 -m pytest tests -q` (synthetic 1.21-shaped fixtures; no save needed).
+Available modules: `military`, `culture`, `relationships`, `terrain`, `economy`, `faith`, `market` (default: all).
+Tests: `python3 -m pytest tests -q` (synthetic 1.21-shaped fixtures; no save needed) and
+`python3 -m unittest tests.test_market_fixture tests.test_names` (offline market fixture).
 Parse/load progress goes to stderr; report content to stdout.
 
 ```bash
@@ -867,3 +927,16 @@ Suggested priorities (not binding):
 - **Assessments workflow**: each `assessments/playtest*/` directory holds both
   strategic write-ups (assessment files) and action plans (`plans/` subfolder),
   co-located per playtest — together the intended context corpus for the LLM advisor
+
+---
+
+## Playtest 6 — Jarl Sigurdr of Sjælland (active, Norse, 867)
+
+- Council walkthrough, decisions and worklist: `assessments/playtest6/council/`
+  (`WORKLIST.md` first; `*_council_DECISIONS.md`; dossier/briefs/log from `hold_council.py`).
+- Next: Consort and Councilor briefings and their evaluators (see WORKLIST).
+- Idea notes (raiding planner, Björn kinship trace, Councilor/Consort scope): `ideas/ideas.txt`.
+- Trade note: `ck3/trade_data.py` now holds BOTH layers — the economy/steward loader (goods by
+  `good_key_for_index`, trader tasks, `toll_label` → "Low Tolls") and the game-validated market layer
+  (`goods()`, `categories()`, `toll_rates()`, `road_distances()`, `toll_name` → "Low"). Economy and market
+  evaluators overlap on trade routes/markets; consolidating them is future work.

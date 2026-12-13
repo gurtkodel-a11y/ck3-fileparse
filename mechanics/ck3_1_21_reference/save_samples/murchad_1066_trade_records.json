@@ -1,0 +1,2156 @@
+{
+ "_about": "Untrimmed records from Murchad of Munster saves (1066.9.25 and 1066.12.17), 1.21.1.1. Validation evidence + shapes for fields the market evaluator does not read.",
+ "market_23_munster": {
+  "1066.9.25": {
+   "location": 625,
+   "duchy": 615,
+   "titles": [
+    617,
+    618,
+    619,
+    620,
+    622,
+    623,
+    625,
+    626,
+    627,
+    629,
+    630,
+    631,
+    632
+   ],
+   "trade_routes": [
+    370,
+    601
+   ],
+   "good_balances": {
+    "3": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 17,
+     "surplus": 17,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 50,
+     "entrepot_production": 0
+    },
+    "4": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 257.25,
+     "surplus": 257.25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 257.25,
+     "entrepot_production": 0
+    },
+    "5": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 5,
+     "surplus": 5,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "8": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 15,
+     "surplus": 15,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 15,
+     "entrepot_production": 0
+    },
+    "10": {
+     "need": 10,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "11": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 77,
+     "surplus": 77,
+     "import": 0,
+     "export": 38.5,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 132,
+     "entrepot_production": 0
+    },
+    "14": {
+     "need": 17,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "19": {
+     "need": 20,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "22": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 85.5,
+     "surplus": 85.5,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 145.5,
+     "entrepot_production": 0
+    },
+    "23": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "24": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 25,
+     "surplus": 25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "26": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 30.25,
+     "surplus": 30.25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 35.25,
+     "entrepot_production": 0
+    },
+    "27": {
+     "need": 24,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "28": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 20,
+     "surplus": 20,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 20,
+     "entrepot_production": 0
+    },
+    "29": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 30,
+     "surplus": 30,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "37": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "38": {
+     "need": 12,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "39": {
+     "need": 20,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "40": {
+     "need": 25,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 25,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    }
+   },
+   "category_balances_by_key": {
+    "trade_category_alcohol": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_comforts": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 5,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_cereals": {
+     "need": 63,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_meat": {
+     "need": 33,
+     "import_only_need": 0,
+     "production": 33,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_beasts_of_burden": {
+     "need": 10,
+     "import_only_need": 0,
+     "production": 10,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_carpentry_supplies": {
+     "need": 50,
+     "import_only_need": 0,
+     "production": 50,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    }
+   },
+   "toll_level": "toll_level_medium_tolls",
+   "next_toll_change_date": "1.1.1"
+  },
+  "1066.12.17": {
+   "location": 625,
+   "duchy": 615,
+   "titles": [
+    617,
+    618,
+    619,
+    620,
+    622,
+    623,
+    625,
+    626,
+    627,
+    629,
+    630,
+    631,
+    632
+   ],
+   "trade_routes": [
+    370,
+    601,
+    818,
+    819,
+    16777467
+   ],
+   "good_balances": {
+    "3": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 20,
+     "surplus": 20,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 50,
+     "entrepot_production": 0
+    },
+    "4": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 257.25,
+     "surplus": 257.25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 257.25,
+     "entrepot_production": 0
+    },
+    "5": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 5,
+     "surplus": 5,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "8": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 15,
+     "surplus": 15,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 15,
+     "entrepot_production": 0
+    },
+    "10": {
+     "need": 10,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "11": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 77,
+     "surplus": 77,
+     "import": 0,
+     "export": 38.5,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 132,
+     "entrepot_production": 0
+    },
+    "14": {
+     "need": 17,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "19": {
+     "need": 20,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "22": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 85.5,
+     "surplus": 85.5,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 145.5,
+     "entrepot_production": 0
+    },
+    "23": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "24": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 25,
+     "surplus": 25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "26": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 30.25,
+     "surplus": 30.25,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 35.25,
+     "entrepot_production": 0
+    },
+    "27": {
+     "need": 24,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 11.68218,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "28": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 20,
+     "surplus": 20,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 20,
+     "entrepot_production": 0
+    },
+    "29": {
+     "need": 0,
+     "import_only_need": 0,
+     "production": 30,
+     "surplus": 30,
+     "import": 0,
+     "export": 20,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 30,
+     "entrepot_production": 0
+    },
+    "37": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "38": {
+     "need": 12,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "39": {
+     "need": 20,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "40": {
+     "need": 25,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 25,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    }
+   },
+   "category_balances_by_key": {
+    "trade_category_alcohol": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_comforts": {
+     "need": 5,
+     "import_only_need": 0,
+     "production": 5,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_cereals": {
+     "need": 60,
+     "import_only_need": 0,
+     "production": 0,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_meat": {
+     "need": 30,
+     "import_only_need": 0,
+     "production": 30,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_beasts_of_burden": {
+     "need": 10,
+     "import_only_need": 0,
+     "production": 10,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    },
+    "trade_category_carpentry_supplies": {
+     "need": 50,
+     "import_only_need": 0,
+     "production": 50,
+     "surplus": 0,
+     "import": 0,
+     "export": 0,
+     "distribution_import": 0,
+     "exploitative_exports": 0,
+     "total_production": 0,
+     "entrepot_production": 0
+    }
+   },
+   "toll_level": "toll_level_medium_tolls",
+   "next_toll_change_date": "1.1.1"
+  }
+ },
+ "routes": {
+  "1066.9.25": {
+   "370": {
+    "owner": 42165,
+    "mode": "profit",
+    "created": "1066.9.15",
+    "path": [
+     49,
+     37,
+     710,
+     708,
+     709,
+     1639,
+     -1,
+     49,
+     50,
+     47,
+     8749,
+     23,
+     8747,
+     8745
+    ],
+    "trade_goods": [
+     "trade_good_salt"
+    ],
+    "trade_markets": [
+     23,
+     2,
+     21
+    ],
+    "roads": [
+     1221,
+     3377,
+     1355
+    ],
+    "focus_type": "trade_good_salt",
+    "trader": {
+     "character": 38628,
+     "trade_route": 370,
+     "task": "oversee_caravans",
+     "aptitude": [
+      {
+       "level": "terrible"
+      },
+      {
+       "level": "terrible"
+      },
+      {
+       "level": "average"
+      }
+     ]
+    },
+    "gold": 0.60798,
+    "transactions": [
+     {
+      "trade_market": 2,
+      "trade_good": "trade_good_salt",
+      "type": "buy",
+      "amount": 40.6,
+      "price_per_unit": 0.06578
+     },
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 25,
+      "price_per_unit": 0.08102
+     },
+     {
+      "trade_market": 21,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 15.6,
+      "price_per_unit": 0.08033
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 25
+     },
+     {
+      "trade_market": 23,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_salt"
+     },
+     {
+      "trade_market": 2,
+      "trade_good": "trade_good_salt",
+      "type": "buy",
+      "amount": 40.6
+     },
+     {
+      "trade_market": 21,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 15.6
+     },
+     {
+      "trade_market": 21,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_salt"
+     }
+    ],
+    "primary_good": "trade_good_salt",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   },
+   "601": {
+    "owner": 40807,
+    "mode": "profit",
+    "created": "1066.9.15",
+    "path": [
+     49,
+     968,
+     724,
+     967,
+     727,
+     966,
+     725,
+     965,
+     1502,
+     -1,
+     965,
+     685,
+     3230,
+     3231,
+     3232,
+     2088
+    ],
+    "trade_goods": [
+     "trade_good_cattle"
+    ],
+    "trade_markets": [
+     23,
+     7,
+     37
+    ],
+    "roads": [
+     3443,
+     2718,
+     2819,
+     4198
+    ],
+    "focus_type": "trade_good_cattle",
+    "gold": 0.38423,
+    "transactions": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_cattle",
+      "type": "buy",
+      "amount": 38.5,
+      "price_per_unit": 0.03283
+     },
+     {
+      "trade_market": 37,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 38.5,
+      "price_per_unit": 0.04281
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_cattle",
+      "type": "buy",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 7,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 0
+     },
+     {
+      "trade_market": 7,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_beasts_of_burden"
+     },
+     {
+      "trade_market": 37,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 37,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_beasts_of_burden"
+     }
+    ],
+    "primary_good": "trade_good_cattle",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "1066.12.17": {
+   "370": {
+    "owner": 42165,
+    "mode": "profit",
+    "created": "1066.9.15",
+    "path": [
+     49,
+     37,
+     710,
+     708,
+     709,
+     1639,
+     -1,
+     49,
+     50,
+     47,
+     8749,
+     23,
+     8747,
+     8745
+    ],
+    "trade_goods": [
+     "trade_good_salt"
+    ],
+    "trade_markets": [
+     23,
+     2,
+     21
+    ],
+    "roads": [
+     1221,
+     3377,
+     1355
+    ],
+    "focus_type": "trade_good_salt",
+    "trader": {
+     "character": 38628,
+     "trade_route": 370,
+     "task": "oversee_caravans",
+     "aptitude": [
+      {
+       "level": "terrible"
+      },
+      {
+       "level": "terrible"
+      },
+      {
+       "level": "average"
+      }
+     ]
+    },
+    "gold": 0.60143,
+    "transactions": [
+     {
+      "trade_market": 2,
+      "trade_good": "trade_good_salt",
+      "type": "buy",
+      "amount": 40.6,
+      "price_per_unit": 0.06578
+     },
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 25,
+      "price_per_unit": 0.08092
+     },
+     {
+      "trade_market": 21,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 15.6,
+      "price_per_unit": 0.08007
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 25
+     },
+     {
+      "trade_market": 23,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_salt"
+     },
+     {
+      "trade_market": 2,
+      "trade_good": "trade_good_salt",
+      "type": "buy",
+      "amount": 40.6
+     },
+     {
+      "trade_market": 21,
+      "trade_good": "trade_good_salt",
+      "type": "sell",
+      "amount": 15.6
+     },
+     {
+      "trade_market": 21,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_salt"
+     }
+    ],
+    "primary_good": "trade_good_salt",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   },
+   "601": {
+    "owner": 40807,
+    "mode": "profit",
+    "created": "1066.9.15",
+    "path": [
+     49,
+     968,
+     724,
+     967,
+     727,
+     966,
+     725,
+     965,
+     1502,
+     -1,
+     965,
+     685,
+     3230,
+     3231,
+     3232,
+     2088
+    ],
+    "trade_goods": [
+     "trade_good_cattle"
+    ],
+    "trade_markets": [
+     23,
+     7,
+     37
+    ],
+    "roads": [
+     3443,
+     2718,
+     2819,
+     4198
+    ],
+    "focus_type": "trade_good_cattle",
+    "trader": {
+     "character": 72583,
+     "trade_route": 601,
+     "task": "manage_competition",
+     "aptitude": [
+      {
+       "level": "average"
+      },
+      {
+       "level": "average"
+      },
+      {
+       "level": "average"
+      }
+     ]
+    },
+    "gold": 0.39501,
+    "transactions": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_cattle",
+      "type": "buy",
+      "amount": 38.5,
+      "price_per_unit": 0.03255
+     },
+     {
+      "trade_market": 37,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 38.5,
+      "price_per_unit": 0.04281
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_cattle",
+      "type": "buy",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 7,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 0
+     },
+     {
+      "trade_market": 7,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_beasts_of_burden"
+     },
+     {
+      "trade_market": 37,
+      "trade_good": "trade_good_cattle",
+      "type": "sell",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 37,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_beasts_of_burden"
+     }
+    ],
+    "primary_good": "trade_good_cattle",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   },
+   "818": {
+    "owner": 74617,
+    "mode": "commission",
+    "created": "1066.11.6",
+    "path": [
+     49,
+     968,
+     724,
+     967,
+     727,
+     966,
+     725,
+     965,
+     685,
+     2115
+    ],
+    "trade_goods": [
+     "trade_good_textiles"
+    ],
+    "trade_markets": [
+     23,
+     403
+    ],
+    "roads": [
+     3443,
+     3761,
+     3762
+    ],
+    "focus_type": "trade_good_textiles",
+    "transactions": [
+     {
+      "trade_market": 403,
+      "trade_good": "trade_good_textiles",
+      "type": "buy",
+      "amount": 11.68218,
+      "price_per_unit": 0.08346
+     },
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_textiles",
+      "type": "sell",
+      "amount": 11.68218,
+      "price_per_unit": 0.10448
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_textiles",
+      "type": "sell",
+      "amount": 11.68218
+     },
+     {
+      "trade_market": 23,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_clothes"
+     },
+     {
+      "trade_market": 403,
+      "trade_good": "trade_good_textiles",
+      "type": "buy",
+      "amount": 11.68218
+     }
+    ],
+    "modifier": {
+     "modifier": "gdp_commission_merchant_route_modifier",
+     "expiration_date": "1076.11.6"
+    },
+    "commissioner": 39059,
+    "commission_expiration": "1076.11.6",
+    "primary_good": "trade_good_textiles",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ],
+     "list": [
+      {
+       "name": "route_relation_cooldown"
+      }
+     ]
+    }
+   },
+   "819": {
+    "owner": 74618,
+    "mode": "profit",
+    "created": "1066.11.10",
+    "path": [
+     49,
+     37,
+     968,
+     724,
+     977,
+     1015,
+     8618,
+     974,
+     1803,
+     1804,
+     1806,
+     -1,
+     1803,
+     1802,
+     1801,
+     1817,
+     1816
+    ],
+    "trade_goods": [
+     "trade_good_iron"
+    ],
+    "trade_markets": [
+     23,
+     434,
+     436
+    ],
+    "roads": [
+     1221,
+     3441,
+     2667,
+     1452,
+     131,
+     129
+    ],
+    "focus_type": "trade_good_iron",
+    "gold": 0.71418,
+    "transactions": [
+     {
+      "trade_market": 434,
+      "trade_good": "trade_good_iron",
+      "type": "buy",
+      "amount": 38.5,
+      "price_per_unit": 0.06233
+     },
+     {
+      "trade_market": 436,
+      "trade_good": "trade_good_iron",
+      "type": "sell",
+      "amount": 38.5,
+      "price_per_unit": 0.08088
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_iron",
+      "type": "sell",
+      "amount": 0
+     },
+     {
+      "trade_market": 23,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_base_metals"
+     },
+     {
+      "trade_market": 434,
+      "trade_good": "trade_good_iron",
+      "type": "buy",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 436,
+      "trade_good": "trade_good_iron",
+      "type": "sell",
+      "amount": 38.5
+     },
+     {
+      "trade_market": 436,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_base_metals"
+     }
+    ],
+    "primary_good": "trade_good_iron",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   },
+   "16777467": {
+    "owner": 74617,
+    "mode": "profit",
+    "created": "1066.12.2",
+    "path": [
+     49,
+     37,
+     968,
+     724,
+     977,
+     1015,
+     3226,
+     2152,
+     3227,
+     2267,
+     2273,
+     2275,
+     2277,
+     2280
+    ],
+    "trade_goods": [
+     "trade_good_leather"
+    ],
+    "trade_markets": [
+     23,
+     398,
+     397
+    ],
+    "roads": [
+     1221,
+     3441,
+     4161,
+     90
+    ],
+    "focus_type": "trade_good_leather",
+    "gold": 0.2632,
+    "transactions": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_leather",
+      "type": "buy",
+      "amount": 20,
+      "price_per_unit": 0.05612
+     },
+     {
+      "trade_market": 398,
+      "trade_good": "trade_good_leather",
+      "type": "sell",
+      "amount": 20,
+      "price_per_unit": 0.06928,
+      "fulfilled_category": "trade_category_clothes"
+     }
+    ],
+    "demand": [
+     {
+      "trade_market": 23,
+      "trade_good": "trade_good_leather",
+      "type": "buy",
+      "amount": 20
+     },
+     {
+      "trade_market": 398,
+      "trade_good": "trade_good_leather",
+      "type": "sell",
+      "amount": 0
+     },
+     {
+      "trade_market": 398,
+      "type": "sell",
+      "amount": 20,
+      "fulfilled_category": "trade_category_clothes"
+     },
+     {
+      "trade_market": 397,
+      "trade_good": "trade_good_leather",
+      "type": "sell",
+      "amount": 0
+     },
+     {
+      "trade_market": 397,
+      "type": "sell",
+      "amount": 0,
+      "fulfilled_category": "trade_category_clothes"
+     }
+    ],
+    "primary_good": "trade_good_leather",
+    "variables": {
+     "data": [
+      {
+       "flag": "gdp_trade_route_maturity_stacks",
+       "data": {
+        "type": "value"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ "merchant_client_74617": {
+  "character_landed_data": {
+   "domain": [
+    20376
+   ],
+   "became_ruler_date": "1066.9.15",
+   "laws": [
+    "company_size_small",
+    "company_purpose_creditor",
+    "merchant_succession_law",
+    "male_preference_law"
+   ],
+   "liege_tax": 0.04036,
+   "balance": 0.9111,
+   "gold_expenses": 0.09111,
+   "succession_result_type": "none",
+   "domain_limit": 3,
+   "government": "merchant_government",
+   "ai_allowed_to_marry": "yes",
+   "at_peace_penalty": 1.5,
+   "barter_goods": [],
+   "trade_routes": [
+    818,
+    16777467
+   ],
+   "trade_competitiveness": 10,
+   "law_proposal_date": "-5000.1.1"
+  },
+  "alive_data_keys": [
+   "activity_data",
+   "fertility",
+   "gold",
+   "health",
+   "income",
+   "influence",
+   "languages",
+   "location",
+   "memories",
+   "perk",
+   "piety",
+   "prestige",
+   "variables"
+  ],
+  "company_title_20376": {
+   "type": "title_type_merchant_family",
+   "key": "x_c_merchant_678",
+   "variables": {
+    "data": [
+     {
+      "flag": "merchant_flavor_char",
+      "data": {
+       "type": "char"
+      }
+     },
+     {
+      "flag": "merchant_creation_reason",
+      "data": {
+       "type": "flag",
+       "flag": "historical"
+      }
+     },
+     {
+      "flag": "gdp_new_merchant_company",
+      "tick": 3557,
+      "data": {
+       "type": "boolean",
+       "identity": 1
+      }
+     }
+    ]
+   },
+   "holder": 74617,
+   "date": "1066.9.15",
+   "history": {
+    "1066.9.15": {
+     "type": "created",
+     "holder": 74617
+    }
+   },
+   "domicile": 2056,
+   "capital": 616,
+   "color": "rgb",
+   "definite_form": "yes",
+   "landless": "yes",
+   "noble_family": "yes",
+   "destroy_if_invalid_heir": "yes",
+   "no_automatic_claims": "yes",
+   "always_follows_primary_heir": "yes",
+   "ruler_uses_title_name": "no",
+   "coat_of_arms_id": 33146,
+   "title_name_data": {
+    "name": "Luimneach Company",
+    "article": "the "
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "company_progression": {
+    "expertise": {
+     "trade_category_clothes": 16.95,
+     "trade_category_precious_metals": 894.75
+    }
+   },
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1",
+   "": [
+    [
+     255,
+     123,
+     253
+    ]
+   ]
+  },
+  "tributary_contract": [
+   {
+    "vassal": 74617,
+    "liege": 39059,
+    "date": "1.1.1",
+    "liege_dynasty_date": "1066.9.15",
+    "levels": {
+     "0": 1,
+     "": [
+      4
+     ]
+    },
+    "contract_group": "tributary_merchant"
+   }
+  ]
+ },
+ "player_39059_landed_data": {
+  "domain": [
+   615,
+   616,
+   621,
+   617,
+   622,
+   619
+  ],
+  "vassal_contracts": [
+   8523
+  ],
+  "tributary_contracts": [
+   16777216
+  ],
+  "units": [
+   66
+  ],
+  "wars": [
+   0
+  ],
+  "became_ruler_date": "1066.9.15",
+  "laws": [
+   "crown_authority_0",
+   "confederate_partition_succession_law",
+   "male_preference_law",
+   "top_liege_redirected_to_border_wars_law"
+  ],
+  "current_strength": 675,
+  "strength": 675,
+  "strength_without_hires": 675,
+  "power": 17020,
+  "max_power": 17020,
+  "levy": 471,
+  "balance": 2.46455,
+  "gold_expenses": 2.30604,
+  "succession_result_type": "inheritance_child_line",
+  "succession": [
+   44256,
+   37790,
+   43295,
+   43480,
+   47687,
+   39450,
+   44049,
+   44434,
+   38791,
+   44048,
+   45152,
+   45577,
+   40399,
+   45578,
+   35641,
+   42752,
+   44047,
+   44432,
+   44729,
+   42655,
+   46757,
+   47248,
+   47872,
+   40185,
+   46614,
+   46849,
+   47020,
+   40440,
+   42807,
+   47079,
+   47249,
+   43224,
+   43225,
+   46253,
+   46582,
+   39860,
+   47882,
+   45658,
+   32866,
+   39057,
+   43613
+  ],
+  "domain_limit": 5,
+  "vassal_limit": 20,
+  "vassals_towards_limit": 1,
+  "government": "feudal_government",
+  "realm_capital": 617,
+  "council": [
+   2699,
+   2700,
+   2701,
+   2702,
+   2703,
+   50344397
+  ],
+  "diplo_centers": [
+   484,
+   3404
+  ],
+  "barter_goods": [],
+  "trade_competitiveness": 10,
+  "law_proposal_date": "-5000.1.1"
+ },
+ "player_prestige_gold": {
+  "1066.9.25": [
+   {
+    "currency": 1300,
+    "accumulated": 1400
+   },
+   {
+    "value": 116
+   }
+  ],
+  "1066.12.17": [
+   {
+    "currency": 1109.5667,
+    "accumulated": 1409.5667
+   },
+   {
+    "value": 150.03837
+   }
+  ]
+ },
+ "council_tasks": {
+  "2699": {
+   "type": "task_foreign_affairs",
+   "owner": 35641,
+   "court_owner": 39059
+  },
+  "2700": {
+   "type": "task_collect_taxes",
+   "owner": 37894,
+   "court_owner": 39059
+  },
+  "2701": {
+   "type": "task_organize_levies",
+   "owner": 39450,
+   "court_owner": 39059
+  },
+  "2702": {
+   "type": "task_disrupt_schemes",
+   "owner": 32866,
+   "court_owner": 39059
+  },
+  "2703": {
+   "type": "task_religious_relations",
+   "owner": 66577,
+   "court_owner": 39059
+  },
+  "50344397": {
+   "type": "task_spouse_default",
+   "owner": 40400,
+   "court_owner": 39059
+  }
+ },
+ "titles": {
+  "615": {
+   "type": "title_type_default_static",
+   "key": "d_munster",
+   "de_jure_liege": 558,
+   "de_jure_vassals": [
+    616,
+    621,
+    624,
+    628
+   ],
+   "holder": 39059,
+   "date": "1063.7.1",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    44256,
+    37790,
+    43295,
+    43480,
+    47687,
+    39450,
+    44049,
+    44434,
+    38791,
+    44048,
+    45152,
+    45577,
+    40399,
+    45578,
+    35641,
+    42752,
+    44047,
+    44432,
+    44729,
+    42655
+   ],
+   "claim": [
+    32866,
+    35641,
+    37790,
+    39450
+   ],
+   "history": {
+    "978.7.1": 27986,
+    "1014.4.23": {
+     "type": "destroyed"
+    },
+    "1024.7.1": 33013,
+    "1063.7.1": 39059
+   },
+   "capital": 616,
+   "coat_of_arms_id": 214,
+   "title_name_data": {
+    "name": "Munster",
+    "adj": "Munsterian",
+    "title_history_names": [
+     {
+      "date": "978.7.1",
+      "name": "d_munster"
+     }
+    ]
+   },
+   "treasury": [],
+   "nomad_name_type": "default",
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "616": {
+   "type": "title_type_default_static",
+   "key": "c_thomond",
+   "de_facto_liege": 615,
+   "de_jure_liege": 615,
+   "de_jure_vassals": [
+    617,
+    618,
+    619,
+    620
+   ],
+   "holder": 39059,
+   "date": "1063.7.1",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    44256,
+    37790,
+    43295,
+    43480,
+    47687,
+    39450,
+    44049,
+    44434,
+    38791,
+    44048,
+    45152,
+    45577,
+    40399,
+    45578,
+    35641,
+    42752,
+    44047,
+    44432,
+    44729,
+    42655
+   ],
+   "claim": [
+    32866,
+    35641,
+    37790,
+    39450
+   ],
+   "history": {
+    "370.1.1": 1868,
+    "420.1.1": 2233,
+    "450.1.1": 2803,
+    "490.1.1": 3001,
+    "492.1.1": 3141,
+    "520.1.1": 3288,
+    "551.1.1": 3956,
+    "562.1.1": 4382,
+    "580.1.1": 3982,
+    "590.1.1": 4041,
+    "594.1.1": 4797,
+    "617.1.1": 5196,
+    "628.1.1": 4882,
+    "641.1.1": 6059,
+    "679.1.1": 6564,
+    "696.1.1": 6654,
+    "701.1.1": 6525,
+    "721.1.1": 7127,
+    "733.1.1": 7588,
+    "742.1.1": 8244,
+    "786.1.1": 9269,
+    "793.1.1": 9884,
+    "821.1.1": 14414,
+    "851.1.1": 14340,
+    "861.1.1": 14162,
+    "872.1.1": 19658,
+    "888.1.1": 20187,
+    "895.1.1": 22186,
+    "902.1.1": 23175,
+    "922.1.1": 23174,
+    "930.1.1": 23172,
+    "951.7.1": 26469,
+    "976.7.1": 27986,
+    "1014.4.23": 27839,
+    "1024.7.1": 33013,
+    "1063.7.1": 39059
+   },
+   "capital": 616,
+   "history_government": "feudal_government",
+   "coat_of_arms_id": 215,
+   "title_name_data": {
+    "name": "Thomond",
+    "adj": "Thomondian",
+    "title_history_names": [
+     {
+      "date": "370.1.1",
+      "name": "c_thomond"
+     }
+    ]
+   },
+   "treasury": [],
+   "nomad_name_type": "default",
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "621": {
+   "type": "title_type_default_static",
+   "key": "c_ennis",
+   "de_facto_liege": 615,
+   "de_jure_liege": 615,
+   "de_jure_vassals": [
+    622,
+    623
+   ],
+   "holder": 39059,
+   "date": "1063.7.1",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    44256,
+    37790,
+    43295,
+    43480,
+    47687,
+    39450,
+    44049,
+    44434,
+    38791,
+    44048,
+    45152,
+    45577,
+    40399,
+    45578,
+    35641,
+    42752,
+    44047,
+    44432,
+    44729,
+    42655
+   ],
+   "claim": [
+    32866,
+    35641,
+    37790,
+    39450
+   ],
+   "history": {
+    "370.1.1": 1868,
+    "420.1.1": 2233,
+    "450.1.1": 2803,
+    "490.1.1": 3001,
+    "492.1.1": 3141,
+    "520.1.1": 3288,
+    "551.1.1": 3956,
+    "562.1.1": 4382,
+    "580.1.1": 3982,
+    "590.1.1": 4041,
+    "594.1.1": 4797,
+    "617.1.1": 5196,
+    "628.1.1": 4882,
+    "641.1.1": 6059,
+    "679.1.1": 6564,
+    "696.1.1": 6654,
+    "701.1.1": 6525,
+    "721.1.1": 7127,
+    "733.1.1": 7588,
+    "742.1.1": 8244,
+    "786.1.1": 9269,
+    "793.1.1": 9884,
+    "821.1.1": 14414,
+    "851.1.1": 14340,
+    "861.1.1": 14162,
+    "872.1.1": 19658,
+    "888.1.1": 20187,
+    "895.1.1": 22186,
+    "902.1.1": 23175,
+    "922.1.1": 23174,
+    "930.1.1": 23172,
+    "951.7.1": 26469,
+    "976.7.1": 27986,
+    "1014.4.23": 27839,
+    "1024.7.1": 33013,
+    "1063.7.1": 39059
+   },
+   "capital": 621,
+   "history_government": "feudal_government",
+   "coat_of_arms_id": 8563,
+   "title_name_data": {
+    "name": "Ennis",
+    "adj": "Ennisian",
+    "title_history_names": [
+     {
+      "date": "370.1.1",
+      "name": "c_ennis"
+     }
+    ]
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "617": {
+   "type": "title_type_default_static",
+   "key": "b_limerick",
+   "de_facto_liege": 616,
+   "de_jure_liege": 616,
+   "holder": 39059,
+   "date": "1066.9.15",
+   "capital_barony": "yes",
+   "duchy_capital_barony": "yes",
+   "capital": 616,
+   "coat_of_arms_id": 8484,
+   "title_name_data": {
+    "name": "Luimneach",
+    "adj": "Luimneachian"
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "trade_market": 23,
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "619": {
+   "type": "title_type_default_static",
+   "key": "b_roscrea",
+   "de_facto_liege": 616,
+   "de_jure_liege": 616,
+   "holder": 39059,
+   "date": "1062.8.26",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    44256,
+    37790,
+    43295,
+    43480,
+    47687,
+    39450,
+    44049,
+    44434,
+    38791,
+    44048,
+    45152,
+    45577,
+    40399,
+    45578,
+    35641,
+    42752,
+    44047,
+    44432,
+    44729,
+    42655
+   ],
+   "capital": 616,
+   "theocratic_lease": "yes",
+   "coat_of_arms_id": 8502,
+   "title_name_data": {
+    "name": "Ros Cré",
+    "adj": "Ros Créan"
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "trade_market": 23,
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "622": {
+   "type": "title_type_default_static",
+   "key": "b_ennis",
+   "de_facto_liege": 621,
+   "de_jure_liege": 621,
+   "holder": 39059,
+   "date": "1066.9.15",
+   "capital_barony": "yes",
+   "capital": 621,
+   "coat_of_arms_id": 8597,
+   "title_name_data": {
+    "name": "Inis",
+    "adj": "Inisian"
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "trade_market": 23,
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "624": {
+   "type": "title_type_default_static",
+   "key": "c_ormond",
+   "de_facto_liege": 615,
+   "de_jure_liege": 615,
+   "de_jure_vassals": [
+    625,
+    626,
+    627
+   ],
+   "holder": 37894,
+   "date": "1038.7.1",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    47854
+   ],
+   "claim": [
+    34729
+   ],
+   "history": {
+    "370.1.1": 1868,
+    "420.1.1": 2233,
+    "450.1.1": 2859,
+    "492.1.1": 3182,
+    "533.1.1": 3203,
+    "544.1.1": 3573,
+    "560.1.1": 4079,
+    "600.1.1": 5052,
+    "619.1.1": 5115,
+    "639.1.1": 5495,
+    "662.1.1": 5793,
+    "678.1.1": 6353,
+    "701.1.1": 7126,
+    "713.1.1": 7277,
+    "752.1.1": 9586,
+    "795.1.1": 12257,
+    "820.1.1": 12735,
+    "847.1.1": 16363,
+    "853.1.1": 16607,
+    "859.1.1": 19658,
+    "888.1.1": 20187,
+    "895.1.1": 22186,
+    "902.1.1": 20616,
+    "908.1.1": 23175,
+    "922.1.1": 23174,
+    "954.1.1": 25697,
+    "957.1.1": 24417,
+    "961.1.1": 25837,
+    "963.1.1": 28394,
+    "1000.7.1": 31270,
+    "1022.7.1": 31484,
+    "1035.7.1": 31456,
+    "1038.7.1": 37894
+   },
+   "capital": 624,
+   "history_government": "feudal_government",
+   "coat_of_arms_id": 216,
+   "title_name_data": {
+    "name": "Ormond",
+    "adj": "Ormondian",
+    "title_history_names": [
+     {
+      "date": "370.1.1",
+      "name": "c_ormond"
+     }
+    ]
+   },
+   "treasury": [],
+   "nomad_name_type": "default",
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "625": {
+   "type": "title_type_default_static",
+   "key": "b_waterford",
+   "de_facto_liege": 624,
+   "de_jure_liege": 624,
+   "holder": 37894,
+   "date": "1066.9.15",
+   "capital_barony": "yes",
+   "capital": 624,
+   "coat_of_arms_id": 8619,
+   "title_name_data": {
+    "name": "Vedrafjord",
+    "adj": "Vedrafjorder"
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "trade_market": 23,
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  },
+  "626": {
+   "type": "title_type_default_static",
+   "key": "b_emly",
+   "de_facto_liege": 624,
+   "de_jure_liege": 624,
+   "holder": 37894,
+   "date": "1046.7.18",
+   "succession_result_type": "inheritance_child_line",
+   "heir": [
+    47854
+   ],
+   "capital": 624,
+   "theocratic_lease": "yes",
+   "coat_of_arms_id": 8636,
+   "title_name_data": {
+    "name": "Emly"
+   },
+   "default_coa": "no",
+   "treasury": [],
+   "nomad_name_type": "default",
+   "trade_market": 23,
+   "confederation": 4294967295,
+   "voting_session_ended": "-5000.1.1"
+  }
+ },
+ "note_prestige": "Commissioning cost the player 200 prestige (user confirmed): 1300 -> 1109.6 with ~9.6 earned."
+}

@@ -64,7 +64,12 @@ class GameState:
 
         self.vassal_contracts: dict = raw.get("vassal_contracts", {}).get("database", {})
         self.active_relations: list = _ensure_list(raw.get("relations", {}).get("active_relations", []))
-        self.factions: dict      = raw.get("faction_manager", {}).get("factions", {})
+        # An empty block parses as [] (e.g. no factions yet at game start).
+        self.factions: dict      = raw.get("faction_manager", {}).get("factions") or {}
+
+        # 1.21+ trade (absent in older saves; empty blocks parse as []).
+        self.trade_markets: dict = raw.get("trade_markets", {}).get("database") or {}
+        self.trade_routes: dict  = raw.get("trade_routes", {}).get("database") or {}
 
         self.activities: dict    = raw.get("activity_manager", {}).get("database", {})
         self.travel_plans: dict  = raw.get("travel_plans", {}).get("database", {})
