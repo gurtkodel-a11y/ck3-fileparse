@@ -101,6 +101,14 @@ class Council:
                 self.gs, self.char_id, self.relationships_report).report()
         return self._reports["faith"]
 
+    @property
+    def market_report(self):
+        """MarketReport — trade markets in the realm, used by Steward."""
+        if "market" not in self._reports:
+            from ck3.evaluators.market import MarketEvaluator
+            self._reports["market"] = MarketEvaluator(self.gs, self.char_id).report()
+        return self._reports["market"]
+
     # ── Advisor access ────────────────────────────────────────────────────── #
 
     @property

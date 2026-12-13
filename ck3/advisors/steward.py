@@ -5,6 +5,7 @@ Steward advisor — domain management, development, and buildings.
 
 Draws on:
   - TerrainReport   (holdings, dev, control, terrain, building categories)
+  - MarketReport    (realm trade markets: shortages, commissions)
 
 Uses TerrainReport query methods for targeted follow-up:
   - holdings_by_type(), holdings_with_category(), holdings_by_terrain()
@@ -13,6 +14,7 @@ Uses TerrainReport query methods for targeted follow-up:
 from __future__ import annotations
 from dataclasses import dataclass, field
 
+from ck3 import trade_data as td
 from ck3.advisors.base import BaseAdvisor, Priority
 
 
@@ -52,6 +54,9 @@ class StewardBrief:
     # 1.21 economy/trade posture (empty on older saves)
     trade_notes: list[str] = field(default_factory=list)
     uses_prosperity: bool = False
+
+    # Trade (empty for saves without trade markets)
+    market_lines: list[str] = field(default_factory=list)
 
     def summary(self) -> str:
         lines = [
@@ -113,6 +118,11 @@ class StewardBrief:
             lines.append("\n--- Trade & Economy ---")
             for n in self.trade_notes:
                 lines.append(f"  {n}")
+
+        # ── Trade ─────────────────────────────────────────────────────────── #
+        if self.market_lines:
+            lines.append("\n--- Trade ---")
+            lines.extend(f"  {line}" for line in self.market_lines)
 
         # ── Observations & priorities ─────────────────────────────────────── #
         if self.observations:
@@ -260,6 +270,32 @@ class StewardAdvisor(BaseAdvisor):
 
         trade_notes = self._trade_notes(priorities, observations)
 
+        # ── Trade ─────────────────────────────────────────────────────────── #
+        trade = self.council.market_report
+        market_lines: list[str] = []
+        for m in trade.markets:
+            short = ", ".join(f"{n} {a:.0f}" for n, a in m.shortages()) or "none"
+            market_lines.append(
+                f"{m.name} (owner: {m.owner_name}, {td.toll_name(m.toll_level)} tolls)"
+            )
+            market_lines.append(f"  Shortages: {short}")
+        for r in trade.commissions:
+            goods = ", ".join(td.good_label(g) for g in r.goods)
+            delivered = sum(t.amount for t in r.transactions if t.kind == "sell")
+            market_lines.append(
+                f"Commission: {goods} from {r.owner_label}, "
+                f"{delivered:.1f} delivered last month, until {r.expires}"
+            )
+
+        commissioned = {r.owner_id for r in trade.commissions}
+        idle = [label for cid, label in trade.clients if cid not in commissioned]
+        if idle and any(m.shortages() for m in trade.markets):
+            priorities.append(Priority(
+                f"Consider commissioning {', '.join(idle)} to cover a market shortage.",
+                "low",
+                "Costs prestige; the contract runs 10 years.",
+            ))
+
         return StewardBrief(
             char_name=ter.char_name,
             game_date=ter.game_date,
@@ -280,6 +316,8 @@ class StewardAdvisor(BaseAdvisor):
             priorities=priorities,
             trade_notes=trade_notes,
             uses_prosperity=bool(prosperity),
+
+            market_lines=market_lines,
         )
 
     # ── 1.21 trade / economy ──────────────────────────────────────────────── #
