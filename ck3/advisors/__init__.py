@@ -8,8 +8,9 @@ Each advisor mirrors one seat on the CK3 council:
   Marshal     — military strategy: strength, threats, wars, knights
   Chancellor  — diplomacy: vassals, alliances, external relations, hooks
   Steward     — domain management: development, buildings, control
-  Councilor   — religious affairs: faith, fervor, nearby faiths, holy wars
+  Councilor   — religious affairs: rite, personal tenets, clerical regions, holy wars
   Spymaster   — intrigue: leverage, enemies, schemes, factions
+  Consort     — household: spouse's council seat, kin ties, heirs
 
 The Council class owns the GameState and lazily builds evaluator reports,
 sharing them across all advisors so each report is computed only once.
@@ -33,7 +34,7 @@ from __future__ import annotations
 from ck3.gamestate import GameState
 
 
-_ALL_ADVISORS = ["marshal", "chancellor", "steward", "councilor", "spymaster"]
+_ALL_ADVISORS = ["marshal", "chancellor", "steward", "councilor", "spymaster", "consort"]
 
 
 class Council:
@@ -67,6 +68,22 @@ class Council:
             from ck3.evaluators.culture import CultureEvaluator
             self._reports["culture"] = CultureEvaluator(self.gs, self.char_id).report()
         return self._reports["culture"]
+
+    @property
+    def religion_report(self):
+        """ReligionReport — rites, personal tenets, clerical regions; used by Councilor."""
+        if "religion" not in self._reports:
+            from ck3.evaluators.religion import ReligionEvaluator
+            self._reports["religion"] = ReligionEvaluator(self.gs, self.char_id).report()
+        return self._reports["religion"]
+
+    @property
+    def consort_report(self):
+        """ConsortReport — household, consort seat, heirs; used by Consort."""
+        if "consort" not in self._reports:
+            from ck3.evaluators.consort import ConsortEvaluator
+            self._reports["consort"] = ConsortEvaluator(self.gs, self.char_id).report()
+        return self._reports["consort"]
 
     @property
     def relationships_report(self):
@@ -124,6 +141,12 @@ class Council:
         from ck3.advisors.spymaster import SpymasterAdvisor
         return SpymasterAdvisor(self)
 
+    @property
+    def consort(self):
+        """Consort — household, spouse's council seat, heirs."""
+        from ck3.advisors.consort import ConsortAdvisor
+        return ConsortAdvisor(self)
+
     # ── Full council brief ────────────────────────────────────────────────── #
 
     def brief(self, advisors: list[str] | None = None) -> str:
@@ -132,8 +155,8 @@ class Council:
 
         Args:
             advisors: subset of ["marshal", "chancellor", "steward",
-                                  "councilor", "spymaster"].
-                      Defaults to all five in that order.
+                                  "councilor", "spymaster", "consort"].
+                      Defaults to all six in that order.
         """
         selected = advisors or _ALL_ADVISORS
         divider = "\n" + "=" * 72 + "\n"

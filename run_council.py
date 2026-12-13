@@ -5,7 +5,7 @@ run_council.py — Generate council advisor briefs for a CK3 save file.
 Usage:
     python3 run_council.py <gamestate.txt> [char_id] [--advisors ADVISOR ...]
 
-Advisors: marshal, chancellor, steward, councilor, spymaster  (default: all)
+Advisors: marshal, chancellor, steward, councilor, spymaster, consort  (default: all)
 
 Examples:
     python3 run_council.py save.txt
@@ -24,7 +24,7 @@ from parse_gamestate import parse
 from ck3.gamestate import GameState
 from ck3.advisors import Council
 
-ALL_ADVISORS = ["marshal", "chancellor", "steward", "councilor", "spymaster"]
+ALL_ADVISORS = ["marshal", "chancellor", "steward", "councilor", "spymaster", "consort"]
 
 
 def _char_display(gs: GameState, char_id: int) -> str:

@@ -211,6 +211,19 @@ ck3/
                             necessarily the war leader; de jure cascades are not recorded.
     military.py             MilitaryEvaluator  → MilitaryReport
     culture.py              CultureEvaluator   → CultureReport
+    religion.py             ReligionEvaluator  → ReligionReport (1.21 rite model): personal rite/tenets/
+                            spiritual fulfillment, rites of your faith (tenet/doctrine diffs vs the main
+                            rite — a PROXY, the game's Divergence score is not in saves), realm composition by
+                            county rite, clerical regions + archbishops, chaplain, holy sites/orders. Feeds the
+                            Councilor. By God Alone state (Christian Church situation, divergence, puppets) is
+                            read if present but absent from all current saves — the player doesn't own the DLC.
+                            See mechanics/by_god_alone.md.
+    consort.py              ConsortEvaluator   → ConsortReport: spouses/concubines/children as assets —
+                            council-seat task vs skills, faith/rite/culture fit, kin ties (house head's title),
+                            claims, hooks, bonds, temporary opinions, pregnancy (`pregnant` trait), succession.
+                            The six spouse tasks (Assist Ruler, Court Politics, Chivalry, Manage Domain,
+                            Court Intrigue, Patronage) are in SPOUSE_TASKS; only the default has "spouse" in
+                            its key (character.py and council_dossier.py had missed the other five).
     relationships.py        RelationshipsEvaluator → RelationshipsReport
     terrain.py              TerrainEvaluator   → TerrainReport
     market.py               MarketEvaluator    → MarketReport (realm markets, commissions,
@@ -766,8 +779,9 @@ structured around the five CK3 council roles.
 | Marshal | `MarshalAdvisor` | Military, Terrain | Power posture, threats, wars, knights, defensibility |
 | Chancellor | `ChancellorAdvisor` | Relationships, Military, Culture | Vassals, alliances, external relations, hooks, heritage affinities |
 | Steward | `StewardAdvisor` | Terrain | Domain dev, building gaps, control, vassal domain summary |
-| Councilor | `CouncilorAdvisor` | Culture | Faith fervor, nearby hostile/pagan faiths, holy wars |
+| Councilor | `CouncilorAdvisor` | Culture, Religion | Rite & personal tenets, fulfillment, realm rites, clerical regions, chaplain, holy sites, fervor, nearby faiths, holy wars |
 | Spymaster | `SpymasterAdvisor` | Relationships | Hook inventory, enemies, crime opinions, factions |
+| Consort | `ConsortAdvisor` | Consort | Spouse's council task fit, faith/culture fit, kin ties, claims, heirs |
 
 ### Output structure
 
@@ -800,7 +814,7 @@ python3 run_report.py sample-saves/extracted/<save>.txt --modules military
 python3 run_report.py sample-saves/extracted/<save>.txt 18269 --modules culture relationships
 ```
 
-Available modules: `military`, `culture`, `relationships`, `terrain`, `market` (default: all five).
+Available modules: `military`, `culture`, `religion`, `consort`, `relationships`, `terrain`, `market` (default: all seven).
 Parse/load progress goes to stderr; report content to stdout.
 
 ```bash
@@ -810,7 +824,7 @@ python3 run_council.py sample-saves/extracted/<save>.txt 18269
 python3 run_council.py sample-saves/extracted/<save>.txt --advisors marshal chancellor
 ```
 
-Available advisors: `marshal`, `chancellor`, `steward`, `councilor`, `spymaster` (default: all five).
+Available advisors: `marshal`, `chancellor`, `steward`, `councilor`, `spymaster`, `consort` (default: all six).
 
 **Windows (gaming PC) — convenience workflow:**
 

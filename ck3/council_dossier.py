@@ -30,6 +30,7 @@ from dataclasses import dataclass, field, asdict
 from ck3.gamestate import GameState, _ensure_list
 from ck3.names import decode_name, char_label
 from ck3.evaluators.character import character_profile, _council_role_label
+from ck3.evaluators.consort import SPOUSE_TASKS
 
 # seat -> (task type, effective-skill key, skill label)
 SEATS: list[tuple[str, str, str, str]] = [
@@ -245,7 +246,7 @@ def build_dossier(gs: GameState, char_id: int, *, relationships_report=None) -> 
 
     consort_seat = None
     for t in tasks:
-        if "spouse" in str(t.get("type")) and isinstance(t.get("owner"), int):
+        if str(t.get("type")) in SPOUSE_TASKS and isinstance(t.get("owner"), int):
             consort_seat = ctx.person(t["owner"])
 
     # --- finances

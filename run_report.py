@@ -5,7 +5,7 @@ run_report.py — Generate human-readable reports for a CK3 save file.
 Usage:
     python3 run_report.py <gamestate.txt> [char_id] [--modules MODULE ...]
 
-Modules: military, culture, relationships  (default: all)
+Modules: military, culture, religion, consort, relationships, terrain, market  (default: all)
 
 Examples:
     python3 run_report.py save.txt                        # all modules
@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from parse_gamestate import parse
 from ck3.gamestate import GameState
 
-ALL_MODULES = ["military", "culture", "relationships", "terrain", "market"]
+ALL_MODULES = ["military", "culture", "religion", "consort", "relationships", "terrain", "market"]
 
 
 def _char_display(gs: GameState, char_id: int) -> str:
@@ -107,6 +107,16 @@ def main():
         from ck3.evaluators.culture import CultureEvaluator
         print(divider)
         print(CultureEvaluator(gs, char_id).report().summary())
+
+    if "religion" in modules:
+        from ck3.evaluators.religion import ReligionEvaluator
+        print(divider)
+        print(ReligionEvaluator(gs, char_id).report().summary())
+
+    if "consort" in modules:
+        from ck3.evaluators.consort import ConsortEvaluator
+        print(divider)
+        print(ConsortEvaluator(gs, char_id).report().summary())
 
     if "relationships" in modules:
         from ck3.evaluators.relationships import RelationshipsEvaluator

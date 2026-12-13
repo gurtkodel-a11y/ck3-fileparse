@@ -48,6 +48,13 @@ _COUNCIL_TASK_LABELS: dict[str, str] = {
     "task_disrupt_schemes":          "Spymaster",
     "task_religious_relations":      "Court Chaplain",
     "task_spouse_default":           "Consort (Council)",
+    # The other five councillor_spouse tasks (common/council_tasks/00_spouse_tasks.txt);
+    # only the default has "spouse" in its key, so the prefix fallback misses them.
+    "task_court_politics":           "Consort (Council)",
+    "task_chivalry":                 "Consort (Council)",
+    "task_manage_domain":            "Consort (Council)",
+    "task_court_intrigue":           "Consort (Council)",
+    "task_patronage":                "Consort (Council)",
     "task_chancellor_default":       "Chancellor",
     "task_marshal_default":          "Marshal",
     "task_steward_default":          "Steward",

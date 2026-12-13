@@ -88,7 +88,7 @@ def main():
         from ck3.advisors import Council
         council = Council(gs, char_id)
         parts = ["# Evaluator reports\n"]
-        for mod in ("military", "culture", "relationships", "terrain", "market"):
+        for mod in ("military", "culture", "religion", "consort", "relationships", "terrain", "market"):
             try:
                 parts.append("```\n" + getattr(council, f"{mod}_report").summary() + "\n```\n")
                 note(f"{mod} report ok")
@@ -96,7 +96,7 @@ def main():
                 parts.append(f"## {mod}: FAILED — {e!r}\n")
                 log.append(f"ERROR {mod} evaluator: {e!r}")
         parts.append("# Advisor briefs\n")
-        for adv in ("marshal", "chancellor", "steward", "councilor", "spymaster"):
+        for adv in ("marshal", "chancellor", "steward", "councilor", "spymaster", "consort"):
             try:
                 parts.append("```\n" + getattr(council, adv).advise().summary() + "\n```\n")
                 note(f"{adv} brief ok")
