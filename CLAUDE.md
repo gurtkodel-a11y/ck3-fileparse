@@ -26,6 +26,10 @@ from each evaluator's `summary()` method.  Layer 5 (Advise) is the council
 advisor layer in `ck3/advisors/`, which interprets evaluator output and
 produces strategic briefs structured around the five CK3 council roles.
 
+**Planning docs:** `ROADMAP.md` (phased long-term plan and working agreement),
+`VALIDATION.md` (running list of in-game checks; add items as you ship changes,
+raise only blocking ones to the user), `ideas/ideas.txt` (idea cupboard).
+
 ---
 
 ## DLC Coverage
@@ -193,12 +197,12 @@ ck3/
                             good_balances index), categories, toll rates, road distances
   maa_data.py               Static MaA type definitions loader: MaaDef, maa_class_label(),
                             load_maa_definitions() — reads game/common/men_at_arms_types/
-  trade_data.py             1.21 trade loader: goods (file-order index → `good_balances` ids, UNVERIFIED),
-                            categories (partial in the reference snapshot), trader tasks + aptitude
-                            estimator, toll labels.  Falls back to mechanics/ck3_1_21_reference/trade/
-                            until `game/common/trade/` exists.
   religion_data.py          1.21 religion tables: spiritual-fulfillment tiers (Christian, from the dev
                             diary — NOT yet checked against game files), tenet/doctrine labels
+  game_data.py              Key vocabularies derived from game/ files (contract groups, scripted
+                            relations, governments) + bond/background relation classification
+  unknowns.py               Registry of save data met but not modelled; run_report.py prints
+                            its summary as a final "Data coverage notes" block
   trait_data.py             Static trait loader: _parse_traits() single-pass → categories +
                             skill bonuses; load_trait_categories(), load_trait_skill_bonuses(),
                             trait_category(key), trait_skill_bonus(key)

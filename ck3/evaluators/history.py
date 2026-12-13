@@ -27,6 +27,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Optional
 
+from ck3 import unknowns
 from ck3.gamestate import GameState
 from ck3.names import decode_name
 
@@ -70,6 +71,10 @@ _TYPE_LABEL = {
     "destroyed":           "title destroyed",
     "succession":          "succession",
 }
+
+_KNOWN_TRANSFER_TYPES = (
+    _WAR_TYPES | _FACTION_TYPES | _PEACEFUL_TYPES | frozenset(_TYPE_LABEL) | {"unknown"}
+)
 
 _TIER_ORDER = "ekdcb"
 
@@ -303,6 +308,10 @@ class HistoryEvaluator:
                     new_holder_id = entry
                 elif isinstance(entry, dict):
                     transfer_type = entry.get("type", "unknown")
+                    if transfer_type not in _KNOWN_TRANSFER_TYPES:
+                        # e.g. a new DLC mechanic (mandate/investiture-style
+                        # transfers); falls outside war/peaceful classification.
+                        unknowns.note("title_transfer_type", str(transfer_type), key)
                     new_holder_id = entry.get("holder")
                     if new_holder_id is None:
                         # destroyed / no holder — record if notable tier
